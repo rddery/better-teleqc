@@ -1,0 +1,1789 @@
+# --- fragment PromotionalBannerFragment  (blocks-Cm47mFyX.js)
+fragment PromotionalBannerFragment on ArtisanBlocksPromotionalBanner {
+    blockConfiguration {
+      promotionalBanners {
+        id
+        promotionalBannerType
+        additionalInformation {
+          icon
+          label
+        }
+        title
+        description
+        descriptionMobile
+        teaser
+
+        image(size: { width: 2000 }) {
+          url
+          alternateText
+        }
+
+        imageMobile(size: { width: 800 }) {
+          url
+          alternateText
+        }
+
+        channel {
+          name
+          slug
+        }
+
+        product {
+          additionalPromotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+          additionalRendezVous: additionalInformation(key: RENDEZ_VOUS)
+          slug
+          productType
+          mediaType
+
+          logo {
+            url
+            alternateText
+            orientation
+          }
+
+          collection {
+            slug
+            shortSummary
+            teaser
+          }
+
+          season {
+            trailer {
+              id
+            }
+            shortSummary
+            teaser
+          }
+
+          trailer {
+            id
+          }
+
+          teaser
+          shortSummary
+        }
+
+        playableProduct {
+          id
+          productType
+          seasonNumber
+          episodeNumber
+        }
+
+        season {
+          trailer {
+            id
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment StripFragment  (blocks-Cm47mFyX.js)
+fragment StripFragment on ArtisanBlocksStrip {
+    blockConfiguration {
+      isFeatured
+      ctaUrl
+      fetchStrategy
+
+      stripTheme {
+        slug
+      }
+
+      productSet {
+        id
+        title
+        description
+        slug
+        requestEndpoint
+
+        image: imageByType(type: BANNER_IMAGE, size: { width: 1920 }) {
+          alternateText
+          url
+        }
+
+        imageMobile: imageByType(type: LANDSCAPE_IMAGE, size: { width: 800 }) {
+          alternateText
+          url
+        }
+
+        affiliates {
+          affiliate {
+            name
+            colorImage {
+              alternateText
+              url
+            }
+            monochromeImage {
+              alternateText
+              url
+            }
+          }
+          type
+        }
+
+        paginatedItems {
+          entries {
+            product {
+              adviceSupplements
+              brand
+              duration
+              episodeNumber
+              id
+              mediaType
+              productType
+              promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+              seasonCount
+              seasonNumber
+              shortSummary
+              slug
+              teaser
+              title
+
+              portraitWithLogoImage: image(type: PORTRAIT_WITH_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              portraitWithoutLogoImage: image(type: PORTRAIT_WITHOUT_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              landscapeWithLogoImage: image(type: LANDSCAPE_WITH_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              squareImage: image(type: SQUARE_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              squareWithLogoImage: image(type: SQUARE_WITH_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              rating {
+                name
+              }
+
+              season {
+                teaser
+                shortSummary
+              }
+
+              collection {
+                adviceSupplements
+                shortSummary
+                slug
+                teaser
+                title
+              }
+
+              trailerParent {
+                slug
+                collection {
+                  slug
+                }
+              }
+
+              affiliates {
+                affiliate {
+                  id
+                  name
+                }
+                type
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment ProductBannerFragment  (blocks-Cm47mFyX.js)
+fragment ProductBannerFragment on ArtisanBlocksProductBanner {
+    blockConfiguration {
+      rootProduct {
+        additionalInformation(key: RENDEZ_VOUS)
+        adviceSupplements
+        affiliates {
+          id
+          type
+          affiliate {
+            id
+            name
+            url
+            monochromeImage {
+              url
+              alternateText
+            }
+          }
+        }
+        availabilityStatus
+        brand
+        channel {
+          slug
+          name
+        }
+        contentId
+        duration
+        editorialDescription
+        editorialTexts {
+          description
+        }
+        externalKey
+        genres {
+          name
+        }
+        subgenres {
+          name
+        }
+        id
+
+        landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE) {
+          url
+          alternateText
+        }
+
+        logo {
+          url
+          alternateText
+          orientation
+        }
+
+        mediaType
+
+        portraitWithoutLogoImage: image(type: PORTRAIT_WITHOUT_LOGO_IMAGE) {
+          url
+          alternateText
+        }
+
+        productionYear
+        productType
+        promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+
+        rating {
+          name
+        }
+
+        seasonCount
+        seasonType
+        shortSummary
+        slug
+
+        squareImage: image(type: SQUARE_IMAGE) {
+          url
+          alternateText
+        }
+
+        squareWithLogoImage: image(type: SQUARE_WITH_LOGO_IMAGE) {
+          url
+          alternateText
+        }
+
+        target {
+          name
+        }
+
+        title
+        trailer {
+          id
+        }
+      }
+
+      season {
+        id
+        brand
+        contentId
+        editorialDescription
+        editorialTexts {
+          description
+        }
+        externalKey
+
+        genres {
+          name
+        }
+
+        subgenres {
+          name
+        }
+
+        productType
+
+        rating {
+          id
+          name
+        }
+
+        seasonNumber
+        shortSummary
+
+        trailer {
+          id
+        }
+
+        target {
+          name
+        }
+
+        affiliates {
+          id
+          type
+          affiliate {
+            id
+            name
+            url
+            monochromeImage {
+              url
+              alternateText
+            }
+          }
+        }
+      }
+
+      seasons {
+        id
+        seasonNumber
+        rating {
+          id
+          name
+        }
+      }
+
+      playableProduct {
+        adviceSupplements
+        affiliates {
+          id
+          type
+          affiliate {
+            id
+            name
+            url
+            monochromeImage {
+              url
+              alternateText
+            }
+          }
+        }
+        available
+        availabilityStatus
+        brand
+        contentId
+        editorialDescription
+        editorialTexts {
+          description
+        }
+        episodeNumber
+        externalKey
+
+        genres {
+          name
+        }
+
+        subgenres {
+          name
+        }
+
+        id
+        isAvailableLiveOnly
+        productType
+        promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+        seasonNumber
+        shortSummary
+        slug
+        target {
+          name
+        }
+        title
+      }
+    }
+  }
+
+# --- fragment ProductSetBannerFragment  (blocks-Cm47mFyX.js)
+fragment ProductSetBannerFragment on ArtisanBlocksProductSetBanner {
+    blockConfiguration {
+      productSet {
+        title
+        description
+        brand
+        categorizationKind {
+          name
+        }
+
+        affiliates {
+          id
+          type
+          affiliate {
+            id
+            name
+            url
+            monochromeImage {
+              url
+              alternateText
+            }
+          }
+        }
+
+        image: imageByType(type: IMAGE) {
+          url
+          alternateText
+        }
+
+        logo: imageByType(type: LOGO) {
+          url
+          alternateText
+        }
+
+        imageMobile: imageByType(type: PORTRAIT_IMAGE, size: { width: 450 }) {
+          url
+          alternateText
+        }
+      }
+    }
+  }
+
+# --- fragment ProductPlayableProductsStripFragment  (blocks-Cm47mFyX.js)
+fragment ProductPlayableProductsStripFragment on ArtisanBlocksProductPlayableProductsStrip {
+    blockConfiguration {
+      rootProduct {
+        slug
+        seasonType
+        productType
+        mediaType
+      }
+
+      seasons {
+        seasonNumber
+      }
+
+      season {
+        id
+        seasonNumber
+        teaser
+        shortSummary
+      }
+
+      products(latestFirst: false) {
+        availableSubtitleLanguagesForVod
+        adviceSupplements
+        affiliates {
+          id
+          type
+          affiliate {
+            id
+            name
+            url
+            monochromeImage {
+              url
+              alternateText
+            }
+          }
+        }
+        duration
+        episodeNumber
+        id
+        originalAiringDate
+        productType
+        seasonNumber
+        shortSummary
+        slug
+        title
+        videoDescriptionAvailableForVod
+
+        collection {
+          slug
+          teaser
+          shortSummary
+        }
+
+        landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 600 }) {
+          alternateText
+          url
+        }
+
+        squareImage: image(type: SQUARE_IMAGE, size: { width: 160 }) {
+          alternateText
+          url
+        }
+
+        squareWithLogoImage: image(type: SQUARE_WITH_LOGO_IMAGE, size: { width: 160 }) {
+          alternateText
+          url
+        }
+
+        rating {
+          name
+        }
+
+        trailer {
+          slug
+        }
+
+        viewedProgress {
+          timestamp
+        }
+      }
+    }
+  }
+
+# --- fragment ProductSetGridFragment  (blocks-Cm47mFyX.js)
+fragment ProductSetGridFragment on ArtisanBlocksProductSetGrid {
+    blockConfiguration {
+      productSet {
+        id
+        title
+
+        paginatedItems(page: $productSetGridPage, limit: $productSetGridLimit) {
+          entries {
+            id
+
+            product {
+              affiliates {
+                id
+                type
+                affiliate {
+                  id
+                  name
+                  url
+                  monochromeImage {
+                    url
+                    alternateText
+                  }
+                }
+              }
+
+              adviceSupplements
+              brand
+              duration
+              episodeNumber
+              id
+              mediaType
+              originalAiringDate
+              seasonCount
+              seasonNumber
+              shortSummary
+              slug
+              teaser
+              title
+              productType
+              promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+
+              landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              landscapeWithLogoImage: image(type: LANDSCAPE_WITH_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              squareImage: image(type: SQUARE_IMAGE, size: { width: 160 }) {
+                alternateText
+                url
+              }
+
+              squareWithLogoImage: image(type: SQUARE_WITH_LOGO_IMAGE, size: { width: 160 }) {
+                alternateText
+                url
+              }
+
+              rating {
+                id
+                name
+              }
+
+              genres {
+                id
+                slug
+                name
+              }
+
+              trailerParent {
+                slug
+                collection {
+                  slug
+                }
+              }
+
+              season {
+                teaser
+                shortSummary
+              }
+
+              collection {
+                slug
+                teaser
+                shortSummary
+                title
+
+                genres {
+                  id
+                  slug
+                  name
+                }
+              }
+            }
+          }
+
+          metadata {
+            totalEntries
+            nextPage
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment ProductSetListFragment  (blocks-Cm47mFyX.js)
+fragment ProductSetListFragment on ArtisanBlocksProductSetList {
+    blockConfiguration {
+      title
+
+      productSets {
+        title
+        slug
+      }
+    }
+  }
+
+# --- fragment PlayerPageFragment  (blocks-Cm47mFyX.js)
+fragment PlayerPageFragment on ArtisanBlocksVideoPlayer {
+    blockConfiguration {
+      playerId
+      podcastPlayerId
+      ssaiConfigId
+      gptAdUnitPath
+      gptAdSizes
+      gptTargeting
+      product {
+        ... on Product {
+          id
+          title
+          contentId
+          collection {
+            title
+          }
+          externalKey
+          duration
+          seasonNumber
+          episodeNumber
+          mediaType
+          productType
+          brand
+          target {
+            id
+            name
+          }
+          genres {
+            id
+            name
+          }
+          viewedProgress {
+            timestamp
+          }
+          nextViewableProduct {
+            title
+            slug
+            collection {
+              slug
+            }
+            episodeNumber
+            mediaType
+            seasonNumber
+
+            landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 300 }) {
+              alternateText
+              url
+            }
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment ProductFragment  (blocks-Cm47mFyX.js)
+fragment ProductFragment on Product {
+    productionCompany
+    productionCountry
+    productionYear
+    productType
+    summary
+    themes
+    title
+
+    videoDescriptionAvailableForVod
+    availableSubtitleLanguagesForVod
+
+    target {
+      name
+    }
+
+    adviceSupplements
+    rating {
+      name
+    }
+
+    genres {
+      name
+    }
+
+    subgenres {
+      name
+    }
+
+    hosts: persons(feature: ANIMATOR) {
+      id
+      firstName
+      lastName
+    }
+
+    actors: persons(feature: ACTOR) {
+      id
+      firstName
+      lastName
+    }
+
+    directors: persons(feature: DIRECTOR) {
+      id
+      firstName
+      lastName
+    }
+
+    producers: persons(feature: PRODUCER) {
+      firstName
+      id
+      lastName
+    }
+
+    screenwriters: persons(feature: SCREENWRITER) {
+      firstName
+      id
+      lastName
+    }
+
+    thematics {
+      name
+
+      children {
+        name
+      }
+    }
+  }
+
+# --- fragment ProductAdditionalInformationFragment  (blocks-Cm47mFyX.js)
+fragment ProductAdditionalInformationFragment on ArtisanBlocksProductAdditionalInformation {
+    blockConfiguration {
+      product {
+        ...ProductFragment
+
+        season {
+          ...ProductFragment
+        }
+
+        collection {
+          ...ProductFragment
+        }
+      }
+    }
+  }
+
+  ${ph}
+
+# --- fragment ChannelFragment  (blocks-Cm47mFyX.js)
+fragment ChannelFragment on Channel {
+    id
+    name
+
+    dailyPrograms(scheduleDate: $scheduleDate, hoursOffset: 5) {
+      id
+      startsAt
+      endsAt
+      videoDescription
+      availableSubtitleLanguages
+
+      product {
+        adviceSupplements
+        available
+        episodeNumber
+        mediaType
+        productType
+        seasonNumber
+        slug
+        title
+
+        image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 200 }) {
+          alternateText
+          url
+        }
+
+        rating {
+          name
+        }
+
+        target {
+          name
+        }
+
+        genres {
+          name
+        }
+
+        collection {
+          adviceSupplements
+          title
+          slug
+          image(size: { width: 200 }, type: LANDSCAPE_WITHOUT_LOGO_IMAGE) {
+            alternateText
+            url
+          }
+
+          rating {
+            name
+          }
+
+          target {
+            name
+          }
+        }
+
+        season {
+          adviceSupplements
+
+          image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 200 }) {
+            alternateText
+            url
+          }
+
+          rating {
+            name
+          }
+
+          target {
+            name
+          }
+        }
+      }
+    }
+    activeLinearProgram {
+      id
+      startsAt
+      endsAt
+    }
+  }
+
+# --- fragment ScheduleFragment  (blocks-Cm47mFyX.js)
+fragment ScheduleFragment on ArtisanBlocksSchedule {
+    id
+    blockType
+    blockConfiguration {
+      title
+
+      channel {
+        ...ChannelFragment
+      }
+    }
+  }
+
+  ${Ah}
+
+# --- fragment PageMetaDataFragment  (blocks-Cm47mFyX.js)
+fragment PageMetaDataFragment on ArtisanBlocksPageMetaData {
+    blockConfiguration {
+      pageMetaDataConfiguration {
+        title
+        description
+        keywords
+        language
+        geoRegion
+        geoPlacename
+        canonicalUrl
+        robots
+        jsonLd
+        ogTags {
+          property
+          content
+        }
+      }
+    }
+  }
+
+# --- fragment GamePlayerFragment  (blocks-Cm47mFyX.js)
+fragment GamePlayerFragment on ArtisanBlocksGamePlayer {
+    blockConfiguration {
+      product {
+        id
+        productType
+        title
+        gameUrl
+        gameRatio
+      }
+    }
+  }
+
+# --- fragment ScheduleLiveStreamHeaderFragment  (blocks-Cm47mFyX.js)
+fragment ScheduleLiveStreamHeaderFragment on ArtisanBlocksScheduleLiveStreamHeader {
+    id
+    blockType
+    blockConfiguration {
+      title
+
+      channel {
+        slug
+        name
+        activeLinearProgram {
+          id
+          startsAt
+          endsAt
+
+          product {
+            id
+            title
+            seasonNumber
+            episodeNumber
+            shortSummary
+            slug
+            mediaType
+
+            adviceSupplements
+            rating {
+              name
+            }
+
+            image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 600 }) {
+              url
+              alternateText
+            }
+
+            season {
+              image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 600 }) {
+                url
+                alternateText
+              }
+            }
+
+            collection {
+              title
+              slug
+              image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 600 }) {
+                url
+                alternateText
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment SearchResultsFragment  (blocks-Cm47mFyX.js)
+fragment SearchResultsFragment on ArtisanBlocksSearchResults {
+    blockConfiguration {
+      entries {
+        ... on Product {
+          id
+          slug
+          duration
+          seasonNumber
+          episodeNumber
+          shortSummary
+          seasonCount
+          title
+          promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+          brand
+          mediaType
+          productType
+          teaser
+          adviceSupplements
+
+          rating {
+            name
+          }
+
+          season {
+            teaser
+            shortSummary
+          }
+
+          collection {
+            title
+            slug
+            teaser
+            shortSummary
+          }
+
+          affiliates {
+            affiliate {
+              id
+              name
+            }
+            type
+          }
+
+          portraitWithoutLogoImage: image(type: PORTRAIT_WITHOUT_LOGO_IMAGE, size: { width: 450 }) {
+            alternateText
+            url
+          }
+
+          portraitWithLogoImage: image(type: PORTRAIT_WITH_LOGO_IMAGE, size: { width: 450 }) {
+            alternateText
+            url
+          }
+
+          landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 450 }) {
+            alternateText
+            url
+          }
+
+          landscapeWithLogoImage: image(type: LANDSCAPE_WITH_LOGO_IMAGE, size: { width: 450 }) {
+            alternateText
+            url
+          }
+        }
+      }
+
+      stripTheme {
+        maxProductCount
+        slug
+      }
+
+      metadata {
+        totalEntries
+      }
+    }
+  }
+
+# --- fragment ProductSimilarProductsStripFragment  (blocks-Cm47mFyX.js)
+fragment ProductSimilarProductsStripFragment on ArtisanBlocksProductSimilarProductsStrip {
+    blockConfiguration {
+      stripTheme {
+        slug
+      }
+      products {
+        title
+        landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE) {
+          alternateText
+          url
+        }
+        landscapeWithLogoImage: image(type: LANDSCAPE_WITH_LOGO_IMAGE) {
+          alternateText
+          url
+        }
+        affiliates {
+          affiliate {
+            id
+            name
+          }
+          type
+        }
+        promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+        duration
+        rating {
+          id
+          name
+        }
+        teaser
+        shortSummary
+        id
+        slug
+        seasonNumber
+        episodeNumber
+        brand
+        mediaType
+        productType
+        genres {
+          id
+          name
+          slug
+        }
+        collection {
+          title
+          slug
+          genres {
+            id
+            name
+            slug
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment CharactersStripFragment  (blocks-Cm47mFyX.js)
+fragment CharactersStripFragment on ArtisanBlocksCharactersStrip {
+    blockConfiguration {
+      title
+      characters {
+        borderColor
+        name
+        image {
+          url
+          alternateText
+        }
+        product {
+          slug
+          title
+          seasonNumber
+          episodeNumber
+          mediaType
+
+          collection {
+            title
+            slug
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment DiscoverBannerFragment  (blocks-Cm47mFyX.js)
+fragment DiscoverBannerFragment on ArtisanBlocksDiscoverBanner {
+    blockConfiguration {
+      title
+    }
+  }
+
+# --- fragment FavoritesGridFragment  (blocks-Cm47mFyX.js)
+fragment FavoritesGridFragment on ArtisanBlocksFavoritesGrid {
+    blockConfiguration {
+      __typename
+    }
+  }
+
+# --- fragment FavoritesBannerFragment  (blocks-Cm47mFyX.js)
+fragment FavoritesBannerFragment on ArtisanBlocksFavoritesBanner {
+    blockConfiguration {
+      title
+    }
+  }
+
+# --- fragment DynamicAdsFragment  (blocks-Cm47mFyX.js)
+fragment DynamicAdsFragment on ArtisanBlocksDynamicAds {
+    id
+    blockType
+    blockConfiguration {
+      sizeMapping
+      targeting
+      dfpAdUnitPath
+      dfpId
+    }
+  }
+
+# --- fragment CustomHtmlFragment  (blocks-Cm47mFyX.js)
+fragment CustomHtmlFragment on ArtisanBlocksCustomHtml {
+    blockConfiguration {
+      url
+      height
+    }
+  }
+
+# --- fragment EditorialStripFragment  (blocks-Cm47mFyX.js)
+fragment EditorialStripFragment on ArtisanBlocksEditorialStrip {
+    blockConfiguration {
+      productSet {
+        id
+        title
+        requestEndpoint
+
+        affiliates {
+          affiliate {
+            name
+            colorImage {
+              alternateText
+              url
+            }
+            monochromeImage {
+              alternateText
+              url
+            }
+          }
+          type
+        }
+
+        paginatedItems {
+          entries {
+            tileImage(size: { width: 450 }) {
+              alternateText
+              url
+            }
+
+            product {
+              adviceSupplements
+              brand
+              duration
+              episodeNumber
+              id
+              mediaType
+              productType
+              promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+              seasonCount
+              seasonNumber
+              shortSummary
+              slug
+              teaser
+              title
+
+              landscapeWithoutLogoImage: image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              landscapeWithLogoImage: image(type: LANDSCAPE_WITH_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              rating {
+                name
+              }
+
+              season {
+                teaser
+                shortSummary
+                trailer {
+                  id
+                }
+              }
+
+              trailer {
+                id
+              }
+
+              collection {
+                adviceSupplements
+                shortSummary
+                slug
+                teaser
+                title
+              }
+
+              trailerParent {
+                slug
+                collection {
+                  slug
+                }
+              }
+
+              affiliates {
+                affiliate {
+                  id
+                  name
+                }
+                type
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment PromotionalCtaFragment  (blocks-Cm47mFyX.js)
+fragment PromotionalCtaFragment on ArtisanBlocksPromotionalCta {
+    blockConfiguration {
+      promotionalCtaTitle: title
+      promotionalCtaDescription: description
+
+      destination {
+        label
+        externalUrl
+        pageSlug
+      }
+
+      landscapeImage: image(type: LANDSCAPE_IMAGE, size: { width: 1920 }) {
+        url
+        alternateText
+      }
+
+      portraitImage: image(type: PORTRAIT_IMAGE, size: { width: 800 }) {
+        url
+        alternateText
+      }
+    }
+  }
+
+# --- fragment HighlightedProductFragment  (blocks-Cm47mFyX.js)
+fragment HighlightedProductFragment on ArtisanBlocksHighlightedProduct {
+    blockConfiguration {
+      title
+      description
+
+      landscapeImage: image(type: LANDSCAPE_IMAGE, size: { width: 1920 }) {
+        url
+        alternateText
+      }
+
+      portraitImage: image(type: PORTRAIT_IMAGE, size: { width: 800 }) {
+        url
+        alternateText
+      }
+
+      product {
+        title
+        slug
+        teaser
+        shortSummary
+        mediaType
+        logo {
+          url
+          alternateText
+        }
+
+        collection {
+          slug
+        }
+
+        season {
+          trailer {
+            id
+          }
+        }
+
+        trailer {
+          id
+        }
+      }
+
+      playableProduct {
+        id
+        productType
+        seasonNumber
+        episodeNumber
+      }
+
+      season {
+        trailer {
+          id
+        }
+      }
+    }
+  }
+
+# --- fragment UserFavoriteProductsStripFragment  (blocks-Cm47mFyX.js)
+fragment UserFavoriteProductsStripFragment on ArtisanBlocksUserFavoriteProductsStrip {
+    blockConfiguration {
+      title
+
+      stripTheme {
+        slug
+      }
+    }
+  }
+
+# --- fragment UserViewedProductsStripFragment  (blocks-Cm47mFyX.js)
+fragment UserViewedProductsStripFragment on ArtisanBlocksUserViewedProductsStrip {
+    blockConfiguration {
+      __typename
+    }
+  }
+
+# --- fragment LivePlayerPageFragment  (blocks-Cm47mFyX.js)
+fragment LivePlayerPageFragment on ArtisanBlocksLivePlayer {
+    blockConfiguration {
+      channel {
+        brightcoveAccountId
+        brightcovePlayerId
+        brightcoveMediaId
+        ssaiConfigIdWeb
+        gptAdUnitPath
+        gptAdSizes
+        gptTargeting
+        name
+        activeLinearProgram {
+          product {
+            title
+            seasonNumber
+            episodeNumber
+            collection {
+              title
+            }
+          }
+          startsAt
+          endsAt
+        }
+      }
+    }
+  }
+
+# --- fragment ShowcasesStripFragment  (blocks-Cm47mFyX.js)
+fragment ShowcasesStripFragment on ArtisanBlocksShowcasesStrip {
+    blockConfiguration {
+      title
+      items {
+        name
+        slug
+        image(type: FULL_TILE_IMAGE) {
+          url
+          alternateText
+        }
+        description
+      }
+    }
+  }
+
+# --- fragment TopProductsStripFragment  (blocks-Cm47mFyX.js)
+fragment TopProductsStripFragment on ArtisanBlocksTopProductsStrip {
+    blockConfiguration {
+      stripTitle: title
+
+      fetchStrategy
+
+      productSet {
+        id
+        requestEndpoint
+
+        paginatedItems(limit: $topProductsStripLimit) {
+          entries {
+            product {
+              adviceSupplements
+              brand
+              duration
+              episodeNumber
+              id
+              mediaType
+              productType
+              promotionalLabel: additionalInformation(key: PROMOTIONAL_LABEL)
+              seasonCount
+              seasonNumber
+              shortSummary
+              slug
+              teaser
+              title
+
+              portraitWithLogoImage: image(type: PORTRAIT_WITH_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              portraitWithoutLogoImage: image(type: PORTRAIT_WITHOUT_LOGO_IMAGE, size: { width: 450 }) {
+                alternateText
+                url
+              }
+
+              rating {
+                name
+              }
+
+              season {
+                teaser
+                shortSummary
+              }
+
+              collection {
+                adviceSupplements
+                shortSummary
+                slug
+                teaser
+                title
+              }
+
+              trailerParent {
+                slug
+                collection {
+                  slug
+                }
+              }
+
+              affiliates {
+                affiliate {
+                  id
+                  name
+                }
+                type
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment EditorialTextFragment  (blocks-Cm47mFyX.js)
+fragment EditorialTextFragment on ArtisanBlocksEditorialText {
+    blockConfiguration {
+      editorialText {
+        title
+        body
+        bodyExcerpt
+
+        portraitImage: image(type: PORTRAIT_IMAGE, size: { width: 800 }) {
+          url
+          alternateText
+        }
+
+        product {
+          title
+          slug
+          productionYear
+          productType
+          seasonNumber
+          episodeNumber
+          mediaType
+          adviceSupplements
+
+          portraitWithLogoImage: image(type: PORTRAIT_WITH_LOGO_IMAGE, size: { width: 800 }) {
+            url
+            alternateText
+          }
+
+          genres {
+            name
+          }
+
+          subgenres {
+            name
+          }
+
+          rating {
+            name
+          }
+
+          target {
+            name
+          }
+
+          collection {
+            slug
+          }
+        }
+      }
+    }
+  }
+
+# --- fragment EditorialTextIntroductionFragment  (blocks-Cm47mFyX.js)
+fragment EditorialTextIntroductionFragment on ArtisanBlocksEditorialTextIntroduction {
+    blockConfiguration {
+      description
+      date
+
+      author {
+        id
+        fullName
+        title
+
+        image(size: { width: 200 }) {
+          url
+          alternateText
+        }
+      }
+    }
+  }
+
+# --- fragment EditorialTextBannerFragment  (blocks-Cm47mFyX.js)
+fragment EditorialTextBannerFragment on ArtisanBlocksEditorialTextBanner {
+    blockConfiguration {
+      title
+      description
+
+      landscapeImage(size: { width: 1920 }) {
+        url
+        alternateText
+      }
+
+      affiliates {
+        id
+        type
+        affiliate {
+          id
+          name
+          url
+          monochromeImage {
+            url
+            alternateText
+          }
+        }
+      }
+    }
+  }
+
+# --- query WebQuickGlobalSearch  (fixed-DhkZbgj8.js)
+query WebQuickGlobalSearch($query: String!, $limit: Int!) {
+    globalSearch(
+      query: $query
+      resultDefinitions: [
+        { resultsType: ROOT_PRODUCTS, size: $limit }
+        { resultsType: PLAYABLE_EPISODES, size: $limit }
+      ]
+    ) {
+      type
+
+      entries {
+        ... on Product {
+          __typename
+          id
+          productTitle: title
+          seasonNumber
+          episodeNumber
+          mediaType
+          productType
+          slug
+
+          category {
+            id
+            label
+          }
+
+          image(type: LANDSCAPE_WITHOUT_LOGO_IMAGE, size: { width: 224 }) {
+            alternateText
+            url
+          }
+
+          collection {
+            title
+            slug
+          }
+
+          season {
+            seasonNumber
+          }
+        }
+
+        ... on ProductSet {
+          __typename
+          id
+          productSetTitle: title
+          description
+          slug
+
+          image: imageByType(type: LANDSCAPE_IMAGE, size: { width: 224 }) {
+            alternateText
+            url
+          }
+        }
+      }
+
+      metadata {
+        totalPages
+        currentPage
+        totalEntries
+      }
+    }
+  }
+
+# --- fragment ChannelListItemFragment  (fixed-DhkZbgj8.js)
+fragment ChannelListItemFragment on Channel {
+    logo {
+      url
+    }
+
+    slug
+    name
+
+    activeLinearProgram {
+      startsAt
+      endsAt
+
+      product {
+        title
+        collection {
+          title
+          image(size: { width: 512 }, type: LANDSCAPE_WITH_LOGO_IMAGE) {
+            url
+          }
+        }
+        image(size: { width: 512 }, type: LANDSCAPE_WITH_LOGO_IMAGE) {
+          url
+        }
+      }
+    }
+  }
+
+# --- query WebChannelListItem  (fixed-DhkZbgj8.js)
+query WebChannelListItem($channelSlug: String!) {
+    channelBySlug(slug: $channelSlug) {
+      ...ChannelListItemFragment
+    }
+  }
+  ${F1}
+
+# --- fragment ShowcaseBannerFragment  (fragment-BHyP5nSM.js)
+fragment ShowcaseBannerFragment on ArtisanBlocksShowcaseBanner {
+    blockConfiguration {
+      showcase {
+        id
+        name
+        description
+        slug
+        brand
+        kind {
+          name
+        }
+
+        logoImage: image(type: LOGO_IMAGE) {
+          url
+          alternateText
+          orientation
+        }
+
+        image(type: IMAGE, size: { width: 1920 }) {
+          url
+          alternateText
+        }
+
+        portraitImage: image(type: PORTRAIT_IMAGE, size: { width: 450 }) {
+          url
+          alternateText
+        }
+
+        affiliates {
+          id
+          type
+          affiliate {
+            id
+            name
+            url
+            monochromeImage {
+              url
+              alternateText
+            }
+          }
+        }
+      }
+
+      productSets {
+        id
+        title
+        slug
+      }
+    }
+  }
+
+# --- query WebSearchPage  (search-VWTZnmiu.js)
+query WebSearchPage($keywords: String!, $limit: Int!) {
+    searchPage(
+      keywords: $keywords
+      resultDefinitions: [
+        { resultsType: ROOT_PRODUCTS, size: $limit }
+        { resultsType: PLAYABLE_EPISODES, size: $limit }
+      ]
+    ) {
+      id
+      slug
+      blocks {
+        id
+        blockType
+
+        ...DynamicAdsFragment
+        ...SearchResultsFragment
+        ...ProductSetListFragment
+        ...PageMetaDataFragment
+        ...PromotionalCtaFragment
+      }
+    }
+  }
+
+  ${F}
+  ${A}
+  ${I}
+  ${L}
+  ${$}
+
