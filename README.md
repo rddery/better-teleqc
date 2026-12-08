@@ -27,21 +27,32 @@ infrastructure are being set up. There is no installable release yet. See
 Distribution is sideload only, via signed APKs on GitHub Releases. The app also
 has an in-app update check.
 
-First, on the Fire TV: **Settings → My Fire TV → Developer options**, then turn on
-**ADB debugging** and **Apps from unknown sources** (the exact menu names vary
-slightly between Fire OS versions).
+**Unlock Developer options** (hidden by default on recent Fire OS):
+**Settings → My Fire TV → About**, then press **Select** on the device name
+7 times until "You are now a developer" appears. **Developer options** then
+shows up under **Settings → My Fire TV**.
 
-**a) Downloader app**
-1. Install *Downloader* from the Amazon Appstore on the Fire TV.
-2. Enter the APK URL from the latest GitHub Release
+**a) Downloader app** (no computer needed)
+1. Search for *Downloader* (by AFTVnews) in the Fire TV search and install it.
+   This is the only thing installed from the Amazon Appstore.
+2. Allow it to install APKs: **Settings → My Fire TV → Developer options →
+   Install unknown apps → Downloader → On**. (Fire OS 7+ grants this per app;
+   there is no global "unknown sources" switch any more.)
+3. In Downloader, enter the APK URL from the latest GitHub Release
    (`better-teleqc-X.Y.Z.apk`) and follow the install prompts.
 
-**b) adb**
+**b) adb** (from a computer on the same network)
+1. Turn on **Settings → My Fire TV → Developer options → ADB debugging**.
+2. Find the IP under **Settings → My Fire TV → About → Network**, then:
 ```bash
 adb connect <ip>:5555
 adb install -r better-teleqc-X.Y.Z.apk
 ```
-`<ip>` is shown under Settings → My Fire TV → About → Network.
+Accept the "Allow USB debugging?" prompt on the TV the first time.
+
+Updates: the app checks GitHub Releases at startup and offers to download the
+new APK; Android keeps your settings as long as the APK is signed with the same
+key (always the case for official releases).
 
 ## Build from source
 

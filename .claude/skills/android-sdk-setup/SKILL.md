@@ -1,6 +1,6 @@
 ---
 name: android-sdk-setup
-description: Install the Android SDK (cmdline-tools, platform-tools, platform 36, build-tools 36) in this Claude Code cloud container or any Linux box so Gradle can build and unit-test the better-teleqc Fire TV app. Use it before the first `./gradlew` call of a session, whenever Gradle says "SDK location not found", ANDROID_HOME is empty, `adb`/`sdkmanager` is missing, or someone asks how to build the app here.
+description: Install the Android SDK (cmdline-tools, platform-tools, platform 37.2, build-tools 37.0.0) in this Claude Code cloud container or any Linux box so Gradle can build and unit-test the better-teleqc Fire TV app. Use it before the first `./gradlew` call of a session, whenever Gradle says "SDK location not found", ANDROID_HOME is empty, `adb`/`sdkmanager` is missing, or someone asks how to build the app here.
 ---
 
 # Android SDK setup

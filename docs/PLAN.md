@@ -50,7 +50,7 @@ run Android apps), downloads/offline, phone/tablet layouts, Chromecast sender.
 | API | **`applicaster/v1/tv/`** feeds if they answer for our `platform`, else `applicaster/v1/mobile/`. Web GraphQL as a third option. | REST feeds are what the official app uses and are page-shaped already. Decided in Phase 1. |
 | Networking | OkHttp + Retrofit + kotlinx.serialization (`ignoreUnknownKeys`) | Mature on Android. One interceptor owns the `platform` / `languageLocale` / token headers. |
 | DI / images / storage | Hilt · Coil 3 · DataStore (settings) + Room (local progress, favourites, EPG cache) | Standard, testable. |
-| SDK levels | `minSdk 28` (Fire OS 7), `targetSdk 35`, `compileSdk 36` | Decided 2026-12-08. Fire OS 6 / API 25 dropped. Fire TV Stick Lite (Fire OS 7, 1 GB RAM) is the low-memory reference device. |
+| SDK levels | `minSdk 28` (Fire OS 7), `targetSdk 35`, `compileSdk 37.2` (AndroidX requires 37.1+) | Decided 2026-12-08. Fire OS 6 / API 25 dropped. Fire TV Stick Lite (Fire OS 7, 1 GB RAM) is the low-memory reference device. |
 | ABI | Pure Kotlin, so one universal APK | Most Fire sticks run 32-bit userspace; avoid native libs. |
 | Package id | `ca.betterteleqc.tv` (`.debug` suffix for debug) | Must not look official (open decision, assumed OK; see §10). |
 | Distribution | **Sideload only**: signed APK on GitHub Releases + in-app update check; install via adb or the *Downloader* app | Decided 2026-12-08. No Amazon Appstore. |

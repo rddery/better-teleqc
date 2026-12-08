@@ -16,3 +16,6 @@ build/
 __pycache__/
 *.pyc
 .kotlin/
+
+# Claude Code agent worktrees
+.claude/worktrees/
