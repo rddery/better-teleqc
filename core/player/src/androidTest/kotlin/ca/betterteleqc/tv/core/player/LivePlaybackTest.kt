@@ -6,6 +6,7 @@ import android.util.Log
 import androidx.media3.common.C
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.Timeline
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -89,15 +90,40 @@ class LivePlaybackTest {
                 .isTrue()
             error.get()?.let { throw AssertionError("$videoId failed: ${it.errorCodeName}", it) }
 
-            val start = onMain { player.currentPosition }
+            val start = onMain { player.programTimeMs() }
             Thread.sleep(PLAY_FOR_MS)
-            val end = onMain { player.currentPosition }
+            val end = onMain { player.programTimeMs() }
             error.get()?.let { throw AssertionError("$videoId failed while playing: ${it.errorCodeName}", it) }
-            Log.i(TAG, "$videoId advanced ${end - start} ms in $PLAY_FOR_MS ms")
-            assertWithMessage("$videoId position advanced").that(end - start).isAtLeast(PLAY_FOR_MS / 2)
+            Log.i(
+                TAG,
+                "$videoId advanced ${end - start} ms in $PLAY_FOR_MS ms (window moved ${end.windowMoveFrom(start)})",
+            )
+            assertWithMessage("$videoId programme time advanced").that(end - start).isAtLeast(PLAY_FOR_MS / 2)
         } finally {
             instrumentation.runOnMainSync { player.release() }
         }
+    }
+
+    /**
+     * Wall-clock time of the frame being played. For live, [Player.getCurrentPosition] is relative to the start of
+     * the timeshift window, which slides one segment (6 s) at a time, so it can go backwards while playing.
+     */
+    private fun ExoPlayer.programTimeMs(): ProgramTime {
+        val window = currentTimeline.getWindow(currentMediaItemIndex, Timeline.Window())
+        assertWithMessage(
+            "live window has a wall-clock start",
+        ).that(window.windowStartTimeMs).isNotEqualTo(C.TIME_UNSET)
+        return ProgramTime(window.windowStartTimeMs, currentPosition)
+    }
+
+    private data class ProgramTime(
+        val windowStartMs: Long,
+        val positionMs: Long,
+    ) {
+        operator fun minus(other: ProgramTime): Long =
+            (windowStartMs + positionMs) - (other.windowStartMs + other.positionMs)
+
+        fun windowMoveFrom(other: ProgramTime): Long = windowStartMs - other.windowStartMs
     }
 
     private fun <T> onMain(block: () -> T): T {

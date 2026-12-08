@@ -96,4 +96,7 @@ updater reads that release feed.
 - Use `--max-workers=2` in small containers: parallel Robolectric + R8 runs were OOM-killed.
 - Media3 `@UnstableApi` needs `@OptIn(UnstableApi::class)` (`androidx.annotation.OptIn`) or lint fails.
 - `hiltViewModel` comes from `androidx.hilt.lifecycle.viewmodel.compose` (the navigation one is deprecated).
+- Live position: `player.currentPosition` is relative to the live window start and jumps back ~6 s (one
+  segment) when the 30 s timeshift window slides. Use `window.windowStartTimeMs + currentPosition` to measure
+  live progress. The CI `android-tv` emulator images have Widevine L3, so DRM live playback runs there.
 

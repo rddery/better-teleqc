@@ -114,7 +114,8 @@ Sizes: S ≈ one session, M ≈ 2–3 sessions, L ≈ a week of sessions.
 - [x] `docs/testing/device-checklist.md`
 - [x] README with sideload instructions
 - [x] Release build: R8 + shrinkResources, unsigned APK 1.6 MB without `TQ_*` signing env vars
-- [ ] Verify `emulator.yml` on GitHub (needs a PR to `main` or a manual run) and add the `TQ_KEYSTORE_*` release secrets
+- [x] Verify `emulator.yml` on GitHub (manual run on `main`, 2026-12-08: API 28/30/34 images all boot and run instrumented tests)
+- [ ] Add the `TQ_KEYSTORE_*` release secrets
 
 Exit: `./gradlew ciCheck` is green in the container and CI; a "hello TV" screen runs on the CI emulator and shows a screenshot artifact.
 
@@ -139,6 +140,7 @@ Highest-risk item, so do it before building screens.
 - [x] `PlayerFactory`: stock Media3, OkHttp for manifests/segments/licenses, decoder fallback, smaller buffers for the 1 GB stick (to tune), audio focus
 - [x] `feature/player`: `PlayerViewModel` (player released on stop, recreated at the same position on start; live re-joins the edge on `BEHIND_LIVE_WINDOW`), `PlayerView` controls + `MediaSession` (remote media keys), French error screen with retry; debug-only **Labo de lecture**
 - [x] Live plays without a token (Playback API, from the US). On-device playback: `LivePlaybackTest` (emulator CI, skipped if the image has no Widevine) and the device checklist
+- [x] `LivePlaybackTest` passes end to end on the CI emulators (Google `android-tv` x86 images have **Widevine L3**): both live channels resolve, license, decode and advance ≥ 2.5 s of programme time. Live progress is measured as window start + position: `currentPosition` alone is relative to the 30 s timeshift window and drops ~6 s when the window slides one segment.
 - [ ] **Test on a real Fire TV in Québec** with `docs/testing/device-checklist.md` § Phase 2: VOD start, seek, captions, SSAI ads, both live channels
 - [ ] Fallback trial: Brightcove Android SDK — only if the device test fails on DRM/SSAI
 
