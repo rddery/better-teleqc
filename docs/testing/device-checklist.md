@@ -4,6 +4,31 @@ Run before every release on at least one Fire OS 7 and one Fire OS 8 device.
 Record model, Fire OS version (`tv.sh info`), app version and result in the
 release notes. Attach screenshots (`tv.sh shot`) for any failure.
 
+## Phase 2 — playback lab (go / no-go)
+
+Debug build only. Install the `debug-apk` artifact from the latest CI run (or `./gradlew :app:assembleDebug`),
+open the app, press **OK** on **Labo de lecture**, then try each line. Test from **Québec** (VOD is
+geo-blocked outside Canada). Note the device model and Fire OS version
+(*Settings → My Fire TV → About*).
+
+| Line | Expect | Result |
+|---|---|---|
+| Télé-Québec en direct | Video within ~5 s, sound, no error; play/pause key works | |
+| Télé-Québec jeunesse en direct | Same | |
+| Épique · S1 Épisode 1 | Pre-roll ad (SSAI) then the episode; seek works; captions offered in the controls (CC) | |
+| Épique · S1 Épisode 1 (diagnostic) | Same episode without the ad configuration (to tell an SSAI problem from a playback problem) | |
+| Le prince des marées (film) | Film plays with ads | |
+
+Also check: Home button then back into the app resumes (VOD at the same position, live at the live edge);
+**Back** leaves the player; with Wi-Fi off, an error message with *Réessayer* appears and recovers.
+
+If something fails, capture logs while reproducing (computer on the same network):
+```bash
+.claude/skills/firetv-build-test/scripts/tv.sh connect <fire-tv-ip>
+.claude/skills/firetv-build-test/scripts/tv.sh log > playback.log
+```
+and note the message shown on screen (it includes the error code).
+
 ## Install and launch
 - [ ] `tv.sh install` (or `adb install -r`) over an older version keeps progress and favourites
 - [ ] In-app update check finds a newer GitHub Release, downloads it and hands it to the installer (sideload only, no store)

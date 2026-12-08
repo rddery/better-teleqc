@@ -105,8 +105,8 @@ jobs:
         with:
           name: android-test-reports-api${{ matrix.api-level }}
           path: |
-            app/build/reports/androidTests/**
-            app/build/outputs/androidTest-results/**
+            **/build/reports/androidTests/**
+            **/build/outputs/androidTest-results/**
           if-no-files-found: ignore
 
       - name: Upload screenshot and logcat

@@ -30,7 +30,8 @@ import ca.betterteleqc.tv.core.model.CardItem
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    items: List<CardItem> = PlaceholderItems,
+    items: List<CardItem> = HomePlaceholderItems,
+    onItemClick: (CardItem) -> Unit = {},
 ) {
     val firstCard = remember { FocusRequester() }
     Surface(modifier = modifier.fillMaxSize()) {
@@ -53,7 +54,7 @@ fun HomeScreen(
                 itemsIndexed(items, key = { _, item -> item.id }) { index, item ->
                     val focusModifier = if (index == 0) Modifier.focusRequester(firstCard) else Modifier
                     Card(
-                        onClick = {},
+                        onClick = { onItemClick(item) },
                         modifier =
                             focusModifier
                                 .width(240.dp)
@@ -79,7 +80,7 @@ object HomeTestTags {
     fun card(id: String) = "home_card_$id"
 }
 
-internal val PlaceholderItems =
+val HomePlaceholderItems =
     listOf(
         CardItem("en-direct", "En direct"),
         CardItem("series", "Séries"),

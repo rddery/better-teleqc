@@ -34,8 +34,8 @@ class HomeScreenTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private val first = HomeTestTags.card(PlaceholderItems[0].id)
-    private val second = HomeTestTags.card(PlaceholderItems[1].id)
+    private val first = HomeTestTags.card(HomePlaceholderItems[0].id)
+    private val second = HomeTestTags.card(HomePlaceholderItems[1].id)
 
     private fun launch() = composeRule.setContent { TeleQcTheme { HomeScreen() } }
 

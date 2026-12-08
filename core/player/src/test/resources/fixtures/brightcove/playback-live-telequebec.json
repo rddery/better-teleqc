@@ -1,0 +1,78 @@
+{
+  "description": null,
+  "tags": [],
+  "cue_points": [],
+  "custom_fields": {},
+  "account_id": "6150020952001",
+  "sources": [
+    {
+      "codecs": "mp4a,avc1",
+      "ext_x_version": "6",
+      "key_systems": {
+        "com.apple.fps.1_0": {
+          "certificate_url": "https://license.live.brightcove.com/cert/fp?token=TEST_JWT",
+          "key_request_url": "https://license.live.brightcove.com/lic/fp?token=TEST_JWT"
+        }
+      },
+      "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/TEST_JWT/playlist-hls.m3u8",
+      "type": "application/x-mpegURL"
+    },
+    {
+      "codecs": "mp4a,avc1",
+      "ext_x_version": "6",
+      "key_systems": {
+        "com.widevine.alpha": {
+          "license_url": "https://license.live.brightcove.com/lic/wv?token=TEST_JWT"
+        }
+      },
+      "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/TEST_JWT/playlist-hls.m3u8",
+      "type": "application/x-mpegURL"
+    },
+    {
+      "codecs": "mp4a,avc1",
+      "ext_x_version": "6",
+      "key_systems": {
+        "com.microsoft.playready": {
+          "license_url": "https://license.live.brightcove.com/lic/pr?token=TEST_JWT"
+        }
+      },
+      "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/TEST_JWT/playlist-hls.m3u8",
+      "type": "application/x-mpegURL"
+    },
+    {
+      "codecs": "mp4a,avc1",
+      "key_systems": {
+        "com.widevine.alpha": {
+          "license_url": "https://license.live.brightcove.com/lic/wv?token=TEST_JWT"
+        }
+      },
+      "profiles": "urn:mpeg:dash:profile:isoff-live:2011",
+      "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/TEST_JWT/playlist-dash.mpd",
+      "type": "application/dash+xml"
+    },
+    {
+      "codecs": "mp4a,avc1",
+      "key_systems": {
+        "com.microsoft.playready": {
+          "license_url": "https://license.live.brightcove.com/lic/pr?token=TEST_JWT"
+        }
+      },
+      "profiles": "urn:mpeg:dash:profile:isoff-live:2011",
+      "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/TEST_JWT/playlist-dash.mpd",
+      "type": "application/dash+xml"
+    }
+  ],
+  "name": "Télé-Québec en direct",
+  "reference_id": null,
+  "long_description": null,
+  "duration": -1,
+  "economics": "AD_SUPPORTED",
+  "text_tracks": [],
+  "published_at": "2026-10-12T13:09:21.563Z",
+  "created_at": "2026-10-12T13:09:21.563Z",
+  "updated_at": "2026-10-22T14:27:52.859Z",
+  "offline_enabled": false,
+  "link": null,
+  "id": "6406690553112",
+  "ad_keys": null
+}

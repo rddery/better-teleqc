@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_loading">Chargement…</string>
+    <string name="player_retry">Réessayer</string>
+    <string name="player_back">Retour</string>
+    <string name="player_error_geo">Cette vidéo est offerte seulement au Canada.</string>
+    <string name="player_error_not_found">Cette vidéo n’est plus disponible.</string>
+    <string name="player_error_no_source">Cet appareil ne peut pas lire cette vidéo (protection Widevine non prise en charge).</string>
+    <string name="player_error_network">Problème de connexion. Vérifiez le réseau, puis réessayez.</string>
+    <string name="player_error_drm">La licence de lecture (DRM) a été refusée.</string>
+    <string name="player_error_other">La vidéo n’a pas pu être lue (%1$s).</string>
+    <string name="lab_title">Labo de lecture</string>
+    <string name="lab_subtitle">Flux de test pour valider la lecture sur l’appareil (version de débogage).</string>
+</resources>

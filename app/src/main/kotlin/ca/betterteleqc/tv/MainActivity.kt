@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import ca.betterteleqc.tv.core.designsystem.TeleQcTheme
-import ca.betterteleqc.tv.feature.home.HomeScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -13,7 +12,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             TeleQcTheme {
-                HomeScreen()
+                TeleQcNavHost()
             }
         }
     }

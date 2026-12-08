@@ -35,7 +35,7 @@ Say which lanes you couldn't run (emulator, device) instead of implying they pas
 | HTTP contract | container, CI | MockWebServer: headers sent (`platform`, `languageLocale`; no auth header, the app has no login), error mapping, retries |
 | Robolectric UI | container, CI | Compose screens under `@Config(qualifiers = TvTesting.QUALIFIERS, sdk = [35])` + `@GraphicsMode(NATIVE)` (`"w960dp-h540dp-land-television-xhdpi"`; order matters). Use the **v2** rules `androidx.compose.ui.test.junit4.v2.createComposeRule` (v1 is deprecated, warnings are errors). Drive focus with `pressDpadDown()` etc. from `:core:testing` and assert `assertIsFocused()`. Every screen needs an initial-focus test and a "back returns focus to the originating card" test |
 | Screenshots | container, CI | Roborazzi goldens at 1080p TV size: focused and unfocused cards, empty, error and loading states. `recordRoborazziDebug` after an intended UI change; commit the PNGs |
-| Instrumented | CI emulator | Navigation smoke, player start/stop with a local test stream, process death, deep links |
+| Instrumented | CI emulator (`./gradlew connectedDebugAndroidTest`, all modules) | Navigation smoke; `core/player` `LivePlaybackTest` plays both live channels end to end (real Brightcove API, Widevine; skipped when the image has no Widevine, logs `securityLevel`); process death, deep links |
 | Macrobenchmark / baseline profile | CI emulator, real device | Cold start, rail scroll jank; `:app:generateBaselineProfile` before releases |
 | Live smoke | manual / nightly, opt-in | `TQ_LIVE=1 ./gradlew :core:network:liveTest`: real feeds still parse. Needs the user's go-ahead (see the `teleqc-api` skill) |
 | Device | user's Fire TV | `docs/testing/device-checklist.md` before each release |
@@ -87,3 +87,13 @@ Signing values come from environment variables or CI secrets, never from the rep
 Tag `vX.Y.Z` to have `release.yml` build, sign and attach the APK to a GitHub
 release. Distribution is sideload only (GitHub Releases, no store); the in-app
 updater reads that release feed.
+
+## Build gotchas (seen in this project)
+
+- `ksp.incremental=false` in `gradle.properties` is deliberate: incremental KSP 2.3.15 fails with "Number of loaded
+  files in snapshots differs" after a file is added or removed in a Hilt module. Do not re-enable without re-testing
+  that sequence.
+- Use `--max-workers=2` in small containers: parallel Robolectric + R8 runs were OOM-killed.
+- Media3 `@UnstableApi` needs `@OptIn(UnstableApi::class)` (`androidx.annotation.OptIn`) or lint fails.
+- `hiltViewModel` comes from `androidx.hilt.lifecycle.viewmodel.compose` (the navigation one is deprecated).
+

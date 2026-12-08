@@ -2,6 +2,7 @@ plugins {
     id("teleqc.android.application")
     id("teleqc.android.compose")
     id("teleqc.hilt")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 // Release version comes from the git tag in CI: ./gradlew assembleRelease -PversionName=1.2.3
@@ -22,6 +23,9 @@ android {
         versionCode = appVersionCode
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
+
+    // BuildConfig.DEBUG gates the playback lab.
+    buildFeatures { buildConfig = true }
 
     signingConfigs {
         create("release") {
@@ -51,6 +55,9 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:designsystem"))
     implementation(project(":feature:home"))
+    implementation(project(":feature:player"))
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.profileinstaller)

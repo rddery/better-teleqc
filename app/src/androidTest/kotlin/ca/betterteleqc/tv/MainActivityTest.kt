@@ -18,8 +18,8 @@ class MainActivityTest {
 
     @Test
     fun firstCardIsFocusedAndDpadRightMovesFocus() {
-        composeRule.onNodeWithTag(HomeTestTags.card("en-direct")).assertIsFocused()
+        composeRule.onNodeWithTag(HomeTestTags.card(HomeItems[0].id)).assertIsFocused()
         composeRule.pressDpadRight()
-        composeRule.onNodeWithTag(HomeTestTags.card("series")).assertIsFocused()
+        composeRule.onNodeWithTag(HomeTestTags.card(HomeItems[1].id)).assertIsFocused()
     }
 }

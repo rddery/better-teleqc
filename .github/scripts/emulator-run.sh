@@ -6,10 +6,11 @@
 set +e
 api="${1:?api level required}"
 
-./gradlew :app:connectedDebugAndroidTest --stacktrace
+./gradlew connectedDebugAndroidTest --stacktrace
 status=$?
 
 adb exec-out screencap -p > "emulator-api${api}.png" || true
 adb logcat -d > "logcat-api${api}.txt" || true
+grep -E "LivePlaybackTest|MediaDrm|Widevine" "logcat-api${api}.txt" | tail -40 || true
 
 exit "${status}"

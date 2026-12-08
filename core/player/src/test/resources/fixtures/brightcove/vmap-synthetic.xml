@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic, from the structure in https://ssai.support.brightcove.com/vod/guides/ssai-non-bc-players.html.
+     Replace with a real VMAP captured from Canada. -->
+<vmap:VMAP xmlns:vmap="http://www.iab.net/videosuite/vmap" version="1.0">
+  <vmap:AdBreak breakType="linear" breakId="preroll" timeOffset="00:00:00.000">
+    <vmap:AdSource allowMultipleAds="true" followRedirects="true" id="1">
+      <vmap:VASTAdData><VAST version="3.0"/></vmap:VASTAdData>
+    </vmap:AdSource>
+  </vmap:AdBreak>
+  <vmap:AdBreak breakType="linear" breakId="midroll-1" timeOffset="00:12:30.500">
+    <vmap:AdSource allowMultipleAds="true" followRedirects="true" id="2">
+      <vmap:VASTAdData><VAST version="3.0"/></vmap:VASTAdData>
+    </vmap:AdSource>
+  </vmap:AdBreak>
+  <vmap:Extensions>
+    <vmap:Extension type="bc">
+      <bc:Brightcove xmlns:bc="urn:brightcove:ssai:vmap:extensions">
+        <bc:contenturi>https://ssai.api.brightcove.com/playback/v1/accounts/6150020952001/session/TEST/master.m3u8</bc:contenturi>
+        <bc:contentlength>2695.0</bc:contentlength>
+        <bc:payloadlength>2785.0</bc:payloadlength>
+      </bc:Brightcove>
+    </vmap:Extension>
+  </vmap:Extensions>
+</vmap:VMAP>

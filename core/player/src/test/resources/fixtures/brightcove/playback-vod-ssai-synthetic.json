@@ -1,0 +1,64 @@
+{
+  "_synthetic": "Hand-written from Brightcove's documented Playback API format (VOD with ad_config_id). Replace with a real capture from Canada (tools/brightcove_probe.py ref:100771740 --ad-config-id ...).",
+  "id": "6300000000001",
+  "reference_id": "100771740",
+  "name": "Épique – S1 Épisode 1",
+  "duration": 2695000,
+  "poster": "https://cf-images.ca-central-1.prod.boltdns.net/v1/static/6150020952001/poster.jpg",
+  "sources": [
+    {
+      "src": "http://manifest.prod.boltdns.net/manifest/v1/hls/v4/clear/6150020952001/00000000-0000-0000-0000-000000000001/10s/master.m3u8?fastly_token=TEST",
+      "type": "application/x-mpegURL",
+      "ext_x_version": "4",
+      "vmap": "http://ssai.api.brightcove.com/playback/v1/accounts/6150020952001/vmap?token=TEST"
+    },
+    {
+      "src": "https://manifest.prod.boltdns.net/manifest/v1/hls/v4/clear/6150020952001/00000000-0000-0000-0000-000000000001/10s/master.m3u8?fastly_token=TEST",
+      "type": "application/x-mpegURL",
+      "ext_x_version": "4",
+      "vmap": "https://ssai.api.brightcove.com/playback/v1/accounts/6150020952001/vmap?token=TEST"
+    },
+    {
+      "src": "https://manifest.prod.boltdns.net/manifest/v1/dash/live-baseurl/bccenc/6150020952001/00000000-0000-0000-0000-000000000001/2s/manifest.mpd?fastly_token=TEST",
+      "type": "application/dash+xml",
+      "profiles": "urn:mpeg:dash:profile:isoff-live:2011",
+      "key_systems": {
+        "com.widevine.alpha": {"license_url": "https://manifest.prod.boltdns.net/license/v1/cenc/widevine/6150020952001/00000000-0000-0000-0000-000000000001/TEST"}
+      },
+      "vmap": "https://ssai.api.brightcove.com/playback/v1/accounts/6150020952001/vmap?token=TEST2"
+    },
+    {
+      "src": "https://bcbolt446c5271-a.akamaihd.net/media/v1/pmp4/static/clear/6150020952001/00000000/high.mp4?akamai_token=TEST",
+      "container": "MP4",
+      "codec": "H264",
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "text_tracks": [
+    {
+      "src": "https://manifest.prod.boltdns.net/thumbnail/v1/6150020952001/thumbnails.vtt",
+      "srclang": null,
+      "label": "thumbnails",
+      "kind": "metadata",
+      "mime_type": "text/vtt",
+      "default": false
+    },
+    {
+      "src": "https://cf-media.prod.boltdns.net/v1/static/6150020952001/captions-fr.vtt",
+      "srclang": "fr",
+      "label": "Français (sous-titres codés)",
+      "kind": "captions",
+      "mime_type": "text/vtt",
+      "default": false
+    },
+    {
+      "src": "http://cf-media.prod.boltdns.net/v1/static/6150020952001/captions-fr.vtt",
+      "srclang": "fr",
+      "label": "Français (http)",
+      "kind": "captions",
+      "mime_type": "text/vtt",
+      "default": false
+    }
+  ]
+}
