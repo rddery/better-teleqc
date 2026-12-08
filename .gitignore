@@ -1,0 +1,5 @@
+# never commit binaries or decompiled third-party code
+*.apk
+*.apks
+*.hbc
+*.dex

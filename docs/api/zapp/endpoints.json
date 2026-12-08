@@ -1,0 +1,408 @@
+{
+  "endpoints": {
+    "\thttps://api-staging.pc-cms.tele.quebec/api/applicaster/v1/mobile/pages/product/seasons/1/episodes?rootProductSlug=epique": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "pipesv2://local_storage_favourites_action": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://mocki.io/v1/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://webhook.site/cf79a593-9b4d-489f-b3a6-40f7bb1d9b35": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [
+        "TestJPMT"
+      ],
+      "context_obj": [
+        {
+          "key": "TestJPMT",
+          "mapper": null,
+          "type": "ctx",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://assets-production.applicaster.com/zapp/assets/accounts/687e5d5ee1a8aa488017f628/static_feeds/feed-9a6e4e67-dacc-4a7e-a1de-159475ab35c3.json": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://applicaster.telequebec.tv/api/json/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://applicaster.telequebec.tv/api/Favorites/": {
+      "method": "post",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": true
+        }
+      ],
+      "tags": ""
+    },
+    "https://api-qa.pc-cms.tele.quebec/api/applicaster/v1/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "platform",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "languageLocale",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://static.web-prod.telequebec.tv/applicaster/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://api.pc-cms.tele.quebec/api/applicaster/v1/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "platform",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "languageLocale",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://api-staging.pc-cms.tele.quebec/api/applicaster/v1/tv/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://api.pc-cms.tele.quebec/api/applicaster/v1/mobile/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "platform",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "languageLocale",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://api-qa.pc-cms.tele.quebec/api/applicaster/v1/tv/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "platform",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "languageLocale",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://api-qa.pc-cms.tele.quebec/api/applicaster/v1/mobile/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "platform",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "languageLocale",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://api-staging.pc-cms.tele.quebec/api/applicaster/v1/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://pipes2-server-example.herokuapp.com/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://assets-production.applicaster.com/zapp/assets/accounts/617fe94bd22a630012a76496/static_feeds/feed-443f0a86-0ae7-4d64-8964-e9e837a0a2a5.json": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://assets-production.applicaster.com": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://api-staging.pc-cms.tele.quebec/api/applicaster/v1/mobile/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://pipes2-server-example.herokuapp.com/movies-preset": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [
+        "country_code"
+      ],
+      "context_obj": [
+        {
+          "key": "country_code",
+          "mapper": null,
+          "type": "ctx",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://assets-production.applicaster.com/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://assets-production.applicaster.com/zapp/assets/accounts/5ae06cef8fba0f00084bd3c6/static_feeds/feed-d928b8b0-4ea9-4012-a1bb-5d0d42248e2f.json": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://api.pc-cms.tele.quebec/api/applicaster/v1/events": {
+      "method": "post",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://sso-stag.telequebec.tv/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://applicasterproxy.web-stag.telequebec.tv/oauth/": {
+      "method": "post",
+      "mime_type": "application/x-www-form-urlencoded",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://api-staging.pc-cms.tele.quebec/api/applicaster/v1/account/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": true
+        },
+        {
+          "key": "user_account.profile_id",
+          "mapper": "x-profile-id",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://api-staging.pc-cms.tele.quebec/api/applicaster/v1/events": {
+      "method": "post",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": true
+        }
+      ],
+      "tags": ""
+    },
+    "https://applicasterproxy.telequebec.tv/oauth/": {
+      "method": "post",
+      "mime_type": "application/x-www-form-urlencoded",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [
+        {
+          "key": "platform",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "languageLocale",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "signedDeviceInfoToken",
+          "mapper": null,
+          "type": "header",
+          "required": false
+        },
+        {
+          "key": "quick-brick-login-flow.access_token",
+          "mapper": "x-authentication-token",
+          "type": "header",
+          "required": false
+        }
+      ],
+      "tags": ""
+    },
+    "https://api-uat.pc-cms.tele.quebec/api/applicaster/v1/": {
+      "method": "get",
+      "mime_type": "application/json",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://applicasterproxy.web-stag.telequebec.tv/logout/": {
+      "method": "post",
+      "mime_type": "application/x-www-form-urlencoded",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://applicasterproxy.telequebec.tv/logout/": {
+      "method": "post",
+      "mime_type": "application/x-www-form-urlencoded",
+      "context_keys": [],
+      "context_obj": [],
+      "tags": ""
+    },
+    "https://assets-production.applicaster.com/zapp/assets/accounts/687e5d5ee1a8aa488017f628/static_feeds/": {
+      "method": "get",
+      "context_keys": [],
+      "context_obj": []
+    }
+  }
+}
