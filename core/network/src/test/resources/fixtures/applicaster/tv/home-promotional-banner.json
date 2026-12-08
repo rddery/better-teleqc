@@ -1,0 +1,342 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "additional_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/regarder/la-guerre-des-tuques",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "91001100199",
+          "tq_produit_ref_id": "100004185",
+          "tq_timestamp": "2026-12-08T18:10:41Z",
+          "tq_user_id": "",
+          "tq_video_audience": "Jeunesse",
+          "tq_video_brand": "jeunesse",
+          "tq_video_duration": "5460",
+          "tq_video_genre": "Fiction",
+          "tq_video_title": "La guerre des tuques",
+          "tq_video_type": "film"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100004185"
+        },
+        "episode_number": null,
+        "play_label": "Regarder",
+        "promotional_label": null,
+        "rendez_vous": null,
+        "root_product_slug": "la-guerre-des-tuques",
+        "season_number": null,
+        "title": null,
+        "trailer_feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/trailers/32889"
+      },
+      "id": "100004185",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "logo",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_3x2_Logo.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A476%2C%22height%22%3A322%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540106"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FNVH6UNav8Uyj5iTV2t54hQ.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FNVH6UNav8Uyj5iTV2t54hQ.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FNVH6UNav8Uyj5iTV2t54hQ.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FNVH6UNav8Uyj5iTV2t54hQ.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FNVH6UNav8Uyj5iTV2t54hQ.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FtxKkQZqs8nxtox7Cnr5a0w.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FtxKkQZqs8nxtox7Cnr5a0w.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Pendant les vacances d'hiver, des jeunes jouent à la petite guerre. Un classique des Contes pour tous!",
+      "title": "La guerre des tuques",
+      "type": {
+        "value": "produitunique"
+      }
+    },
+    {
+      "extensions": {
+        "additional_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "tele-quebec",
+          "tq_page_location": "https://telequebec.tv/regarder/curieux-begin/19/13",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "P0000763381",
+          "tq_produit_ref_id": "100907805",
+          "tq_timestamp": "2026-12-08T18:10:41Z",
+          "tq_user_id": "",
+          "tq_video_audience": "Grand public",
+          "tq_video_brand": "tele-quebec",
+          "tq_video_duration": "2695",
+          "tq_video_genre": "Magazine",
+          "tq_video_title": "Spéciale Noël",
+          "tq_video_type": "episode"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100907805"
+        },
+        "chapter_markers": {
+          "chapters": [
+            {
+              "actions": [
+                {
+                  "options": {},
+                  "type": "show_play_next"
+                }
+              ],
+              "end_time": "44:55",
+              "id": "play_next",
+              "start_time": "44:50",
+              "title": "Play Next"
+            }
+          ]
+        },
+        "episode_number": 13,
+        "overlay_timestamp": 5,
+        "play_label": "Regarder S19 Épisode 13",
+        "play_next_feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/vod-play-next/31804",
+        "promotional_label": null,
+        "rendez_vous": null,
+        "root_product_slug": "curieux-begin",
+        "season_number": 19,
+        "title": "Curieux Bégin des Fêtes",
+        "trailer_feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/trailers/32193"
+      },
+      "id": "100907805",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwzh-C3QBhLD5DMLEKGbeSg.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwzh-C3QBhLD5DMLEKGbeSg.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwzh-C3QBhLD5DMLEKGbeSg.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwzh-C3QBhLD5DMLEKGbeSg.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwzh-C3QBhLD5DMLEKGbeSg.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FF2uQ_vzvlzETmZDmtOMy2A.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A720%2C%22left%22%3A1200%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FF2uQ_vzvlzETmZDmtOMy2A.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A720%2C%22left%22%3A1200%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Christian accueille Noël avec un festin 100 % fruits de mer.",
+      "title": "Curieux Bégin des Fêtes",
+      "type": {
+        "value": "video"
+      }
+    },
+    {
+      "extensions": {
+        "additional_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "tele-quebec",
+          "tq_page_location": "https://telequebec.tv/regarder/coucou-passe-partout-le-spectacle",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "P0000787127",
+          "tq_produit_ref_id": "100951742",
+          "tq_timestamp": "2026-12-08T18:10:41Z",
+          "tq_user_id": "",
+          "tq_video_audience": "Jeunesse",
+          "tq_video_brand": "tele-quebec",
+          "tq_video_duration": "3384",
+          "tq_video_genre": "Événement spécial",
+          "tq_video_title": "Coucou Passe-Partout, le spectacle",
+          "tq_video_type": "film"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100951742"
+        },
+        "episode_number": null,
+        "play_label": "Regarder",
+        "promotional_label": null,
+        "rendez_vous": null,
+        "root_product_slug": "coucou-passe-partout-le-spectacle",
+        "season_number": null,
+        "title": null,
+        "trailer_feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/trailers/34092"
+      },
+      "id": "100951742",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "logo",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_3x2_Logo.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A640%2C%22height%22%3A192%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586533"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Passe-Partout, Passe-Carreau, Passe-Montagne s'amusent sur scène avec le public!",
+      "title": "Coucou Passe-Partout, le spectacle",
+      "type": {
+        "value": "produitunique"
+      }
+    },
+    {
+      "extensions": {
+        "additional_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/contenu/le-super-noel-de-ti-guili",
+          "tq_page_state": "active",
+          "tq_page_type": "serie",
+          "tq_produit_public_id": "P0000787120",
+          "tq_produit_ref_id": "100951729",
+          "tq_timestamp": "2026-12-08T18:10:41Z",
+          "tq_user_id": ""
+        },
+        "chapter_markers": {
+          "chapters": [
+            {
+              "actions": [
+                {
+                  "options": {},
+                  "type": "show_play_next"
+                }
+              ],
+              "end_time": "01:01",
+              "id": "play_next",
+              "start_time": "00:56",
+              "title": "Play Next"
+            }
+          ]
+        },
+        "episode_number": null,
+        "overlay_timestamp": 5,
+        "play_label": "Regarder S1 Épisode 1",
+        "play_next_feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/vod-play-next/34207",
+        "promotional_label": null,
+        "rendez_vous": null,
+        "root_product_slug": "le-super-noel-de-ti-guili",
+        "season_number": null,
+        "title": null
+      },
+      "id": "100951645",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "logo",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_3x2_Logo.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A320%2C%22height%22%3A354%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540528"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787070_Serie_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787070_Serie_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787070_Serie_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787070_Serie_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787070_Serie_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787070_Serie_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=90&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787070_Serie_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Chaque jour, un nouveau tour: Léon a 24 jours pour démasquer Ti-Guili.",
+      "title": "Le super Noël de Ti-Guili",
+      "type": {
+        "value": "serie"
+      }
+    }
+  ],
+  "id": "/pages/747/blocks/1",
+  "title": "PromotionalBanner",
+  "type": {
+    "value": "feed"
+  }
+}

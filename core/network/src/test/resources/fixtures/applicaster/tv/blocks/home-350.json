@@ -1,0 +1,306 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "affiliate_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/regarder/le-petit-prince",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "P0000338899",
+          "tq_produit_ref_id": "100409775",
+          "tq_timestamp": "2026-12-08T18:11:00Z",
+          "tq_user_id": "",
+          "tq_video_audience": "",
+          "tq_video_brand": "jeunesse",
+          "tq_video_duration": "6322",
+          "tq_video_genre": "",
+          "tq_video_title": "Le petit prince",
+          "tq_video_type": "film"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100409775"
+        },
+        "episode_number": null,
+        "promotional_label": null,
+        "root_product_slug": "le-petit-prince",
+        "season_number": null,
+        "secondary_title": null
+      },
+      "id": "100409775",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "brand_logo",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/brands/jeunesse.png"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505728"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505728"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505728"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505728"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505728"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505728"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505730"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000338899_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792505730"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "Le petit prince",
+      "type": {
+        "value": "produitunique"
+      }
+    },
+    {
+      "extensions": {
+        "affiliate_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/regarder/la-guerre-des-tuques",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "91001100199",
+          "tq_produit_ref_id": "100004185",
+          "tq_timestamp": "2026-12-08T18:11:00Z",
+          "tq_user_id": "",
+          "tq_video_audience": "",
+          "tq_video_brand": "jeunesse",
+          "tq_video_duration": "5460",
+          "tq_video_genre": "",
+          "tq_video_title": "La guerre des tuques",
+          "tq_video_type": "film"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100004185"
+        },
+        "episode_number": null,
+        "promotional_label": null,
+        "root_product_slug": "la-guerre-des-tuques",
+        "season_number": null,
+        "secondary_title": null
+      },
+      "id": "100004185",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "brand_logo",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/brands/jeunesse.png"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540103"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540103"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540103"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540103"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540103"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540103"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540105"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100199_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540105"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "La guerre des tuques",
+      "type": {
+        "value": "produitunique"
+      }
+    },
+    {
+      "extensions": {
+        "affiliate_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/regarder/grenouille-et-la-bal",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "91001100200",
+          "tq_produit_ref_id": "100004186",
+          "tq_timestamp": "2026-12-08T18:11:00Z",
+          "tq_user_id": "",
+          "tq_video_audience": "",
+          "tq_video_brand": "jeunesse",
+          "tq_video_duration": "5553",
+          "tq_video_genre": "",
+          "tq_video_title": "La grenouille et la baleine",
+          "tq_video_type": "film"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100004186"
+        },
+        "episode_number": null,
+        "promotional_label": null,
+        "root_product_slug": "grenouille-et-la-bal",
+        "season_number": null,
+        "secondary_title": null
+      },
+      "id": "100004186",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "brand_logo",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/brands/jeunesse.png"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540106"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540106"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540106"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540106"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540106"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540106"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540107"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2F91001100200_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1781540107"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "La grenouille et la baleine",
+      "type": {
+        "value": "produitunique"
+      }
+    },
+    {
+      "extensions": {
+        "slug": "cine-cadeau"
+      },
+      "id": "catalog_cine-cadeau",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/strip/see-more/2x3_315x473.jpg"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/strip/see-more/16x9_496x279.jpg"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/strip/see-more/16x9_702x395.jpg"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": " ",
+      "type": {
+        "value": "collection"
+      }
+    }
+  ],
+  "extensions": {
+    "affiliate_label": "Présenté par"
+  },
+  "id": "/pages/747/blocks/350",
+  "media_group": [
+    {
+      "media_item": [
+        {
+          "key": "affiliate_image_390x49",
+          "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FXSOn78YLaKCG5tE8lRn0TA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A780%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A98%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A49%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+        },
+        {
+          "key": "affiliate_image_1242x54",
+          "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fby1thjw3ZJeXnvLUU3hpDQ.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2484%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A108%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1242%2C%22height%22%3A54%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+        },
+        {
+          "key": "affiliate_image_1920x64",
+          "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fnw_aRvgZWdoKqUXMSJuD1g.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A3840%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A128%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A64%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+        },
+        {
+          "key": "image_16x9_400x225",
+          "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2F5MWECTfYXw04QRta8D253g.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1919%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+        },
+        {
+          "key": "image_16x9_496x279",
+          "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2F5MWECTfYXw04QRta8D253g.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1919%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+        },
+        {
+          "key": "image_16x9_818x460",
+          "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2F5MWECTfYXw04QRta8D253g.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1919%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+        }
+      ],
+      "type": "image"
+    }
+  ],
+  "title": "Ciné-cadeau",
+  "type": {
+    "value": "collection"
+  }
+}

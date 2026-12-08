@@ -1,0 +1,95 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/regarder/grizzy-et-les-lemmings/4/15",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "P0000590374",
+          "tq_produit_ref_id": "100661250",
+          "tq_timestamp": "2026-12-08T18:10:58Z",
+          "tq_user_id": "",
+          "tq_video_audience": "Jeunesse",
+          "tq_video_brand": "jeunesse",
+          "tq_video_duration": "420",
+          "tq_video_genre": "Fiction",
+          "tq_video_title": "Biens mérités",
+          "tq_video_type": "episode"
+        },
+        "brightcove": {
+          "video_id": "6391090845112"
+        },
+        "content_title": "Grizzy et les Lemmings",
+        "episode_number": 15,
+        "episode_title": "S4 Épisode 15 - Biens mérités",
+        "rating_icon_url": "https://api.pc-cms.tele.quebec/images/applicaster/rating/g.svg",
+        "root_product_slug": "grizzy-et-les-lemmings",
+        "season_number": 4,
+        "starts_at": "2026-12-08T18:07:25Z",
+        "subtitle_icon_url": null,
+        "upnext": "À venir",
+        "upnext_content_title": "Les aventures de Ladybug et Chat Noir",
+        "upnext_episode_number": 5,
+        "upnext_episode_title": "S2 Épisode 5 - Pire Noël",
+        "upnext_rating_icon_url": "https://api.pc-cms.tele.quebec/images/applicaster/rating/g.svg",
+        "upnext_root_product_slug": "les-aventures-de-ladybug-et-chat-noir",
+        "upnext_season_number": 2,
+        "upnext_starts_at": "2026-12-08T18:14:25Z",
+        "upnext_subtitle_icon_url": null
+      },
+      "id": "146797",
+      "live": true,
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FF0210424_tq_video_image.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1768344399"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FF0210424_tq_video_image.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1768344399"
+            },
+            {
+              "key": "image_16x9_621x349",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FF0210424_tq_video_image.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A621%2C%22height%22%3A349%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1768344399"
+            },
+            {
+              "key": "image_16x9_1242x699",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FF0210424_tq_video_image.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1242%2C%22height%22%3A699%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1768344399"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FF0210424_tq_video_image.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1768344399"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000590327_Serie_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1768341722"
+            },
+            {
+              "key": "image_2x3_1080x1620",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000590327_Serie_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1080%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1768341722"
+            },
+            {
+              "key": "play_icon",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/schedule/play-icon.png"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Un nouveau conflit éclate entre Grizzy et les Lemmings, provoquant un accident de traineau du père Noël. Les Lemmings se rendent sur les lieux de l'écrasement et mettent la main sur sa hotte magique. Alors que Grizzy remet en ordre la cabane après leur dispute, il s'étonne de voir les Lemmings revenir vers lui doux et assagis. Les rongeurs entonnent des chants de Noël et lui préparent un délicieux goûter avant de filer. Suspicieux, Grizzy les suit... et découvre que la hotte récompense ceux qui formulent des souhaits à la hauteur de leur bonté.",
+      "title": "Grizzy et les Lemmings",
+      "type": {
+        "value": "video"
+      }
+    }
+  ],
+  "id": "/schedule/jeunesse",
+  "title": "Télé-Québec jeunesse en direct",
+  "type": {
+    "value": "feed"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/contenu/les-aventures-de-ladybug-et-chat-noir",
+          "tq_page_state": "active",
+          "tq_page_type": "serie",
+          "tq_produit_public_id": "P0000468220",
+          "tq_produit_ref_id": "100539096",
+          "tq_timestamp": "2026-12-08T18:11:18Z",
+          "tq_user_id": ""
+        },
+        "border_color": "#7A59DA",
+        "episode_number": null,
+        "root_product_slug": "les-aventures-de-ladybug-et-chat-noir",
+        "season_number": null
+      },
+      "id": "10",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image",
+              "src": "https://uploaded-assets.pc-cms.tele.quebec/webapp-assets/t7tPoMLKTT356GVaEdxStw.png"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "Les aventures de Ladybug et Chat Noir",
+      "type": {
+        "value": "serie"
+      }
+    },
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/contenu/bluey",
+          "tq_page_state": "active",
+          "tq_page_type": "serie",
+          "tq_produit_public_id": "P0000757384",
+          "tq_produit_ref_id": "100899340",
+          "tq_timestamp": "2026-12-08T18:11:18Z",
+          "tq_user_id": ""
+        },
+        "border_color": "#90DAE4",
+        "episode_number": null,
+        "root_product_slug": "bluey",
+        "season_number": null
+      },
+      "id": "15",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image",
+              "src": "https://uploaded-assets.pc-cms.tele.quebec/webapp-assets/nw2IjLfJRSov2MwbW9xL5A.png"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "Bluey",
+      "type": {
+        "value": "serie"
+      }
+    },
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/contenu/mystery-lane-enquetes-extraordinaires",
+          "tq_page_state": "active",
+          "tq_page_type": "serie",
+          "tq_produit_public_id": "P0000592757",
+          "tq_produit_ref_id": "100663633",
+          "tq_timestamp": "2026-12-08T18:11:18Z",
+          "tq_user_id": ""
+        },
+        "border_color": "#7A59DA",
+        "episode_number": null,
+        "root_product_slug": "mystery-lane-enquetes-extraordinaires",
+        "season_number": null
+      },
+      "id": "16",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image",
+              "src": "https://uploaded-assets.pc-cms.tele.quebec/webapp-assets/PmkOUtzXaf4BzfrGm7DWHA.png"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "Mystery Lane",
+      "type": {
+        "value": "serie"
+      }
+    },
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/contenu/la-patpatrouille",
+          "tq_page_state": "active",
+          "tq_page_type": "serie",
+          "tq_produit_public_id": "P0000468349",
+          "tq_produit_ref_id": "100539225",
+          "tq_timestamp": "2026-12-08T18:11:18Z",
+          "tq_user_id": ""
+        },
+        "border_color": "#FF6A5B",
+        "episode_number": null,
+        "root_product_slug": "la-patpatrouille",
+        "season_number": null
+      },
+      "id": "1",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image",
+              "src": "https://uploaded-assets.pc-cms.tele.quebec/webapp-assets/_tW4bpVm4p1CMHuPuk8Pag.png"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "La Pat'Patrouille",
+      "type": {
+        "value": "serie"
+      }
+    }
+  ],
+  "id": "/pages/748/blocks/104",
+  "title": "Tes héros préférés",
+  "type": {
+    "value": "collection"
+  }
+}

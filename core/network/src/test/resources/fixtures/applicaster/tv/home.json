@@ -1,0 +1,72 @@
+{
+  "entry": [
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/350?",
+      "preset_name": "strip_portrait"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/user-viewed-products?limit=10",
+      "preset_name": "user_viewed_products_strip"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/390?",
+      "preset_name": "editorial_strip"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/353?",
+      "preset_name": "strip_landscape_large"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/363?",
+      "preset_name": "strip_landscape_medium"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/285?",
+      "preset_name": "strip_landscape_medium"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/375?",
+      "preset_name": "strip_landscape_medium"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/favorites/list?limit=10",
+      "preset_name": "user_favorite_products_strip"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/360?",
+      "preset_name": "strip_landscape_medium"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/379?",
+      "preset_name": "promotional_cta"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/108?",
+      "preset_name": "showcases_strip"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/206?",
+      "preset_name": "strip_landscape_large"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/374?",
+      "preset_name": "strip_landscape_medium"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/166?",
+      "preset_name": "strip_landscape_large"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/359?",
+      "preset_name": "strip_landscape_medium"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/387?",
+      "preset_name": "strip_landscape_large"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/291?",
+      "preset_name": "strip_landscape_medium"
+    }
+  ]
+}

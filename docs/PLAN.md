@@ -118,13 +118,19 @@ Sizes: S ≈ one session, M ≈ 2–3 sessions, L ≈ a week of sessions.
 
 Exit: `./gradlew ciCheck` is green in the container and CI; a "hello TV" screen runs on the CI emulator and shows a screenshot artifact.
 
-### Phase 1 — API contract (S, needs your go-ahead for live calls)
-- [ ] Capture fixtures with `tools/capture_fixtures.py` for `mobile` and `tv` flavours and several `platform` values (`android`, `amazon`, `android_tv`)
-- [ ] Record which flavour/platform combo works, and decide (`docs/api/ENDPOINTS.md` §7.1–7.2)
-- [ ] Document the real feed shape: entries, types, images, `extensions.brightcove`, pagination; trim fixtures to representative samples and commit them
-- [ ] Brightcove: call the Playback API for one VOD `video_id` (from a fixture) and one live media id; record sources (HLS/DASH), DRM (Widevine?), text tracks, geo error format
+### Phase 1 — API contract (S) — done 2026-12-08
+- [x] Capture fixtures with `tools/capture_fixtures.py` for `mobile` and `tv` flavours and `platform` = `android`, `amazon`, `android_tv`, `amazon_fire_tv`
+- [x] Decide flavour/platform: **`/v1/tv/` + `platform: amazon`**; `platform` is ignored by the server, `signedDeviceInfoToken` not required (ENDPOINTS.md §1.1)
+- [x] Document the real feed shape (pages → blocks → entries, types, navigation keys, images, product types, no pagination); fixtures trimmed (`--max-entries 4 --sample-blocks`) and committed under `core/network/src/test/resources/fixtures/applicaster/`
+- [x] Brightcove (`tools/brightcove_probe.py`): VOD geo-blocked outside Canada (`403 CLIENT_GEO`); live plays anonymously, DASH + Widevine, no token; `ad_config_id` breaks live (ENDPOINTS.md §2.1)
+- [x] Live DASH manifest committed and parsed by Media3 in a contract test (`core/player` `LiveManifestContractTest`: Widevine on every track, 720p max)
 
-Exit: fixtures committed for every route in §3; one paragraph per open item in ENDPOINTS.md §7 answered or turned into a tracked risk.
+Exit met: every route captured (200, except the documented 500 for movie episodes); ENDPOINTS.md §7 rewritten with what is still open (VOD from Canada, described-video track, play-next/trailer mapping).
+
+Consequences for later phases:
+- Phase 2: live is testable from anywhere (DASH + Widevine); VOD needs a device in Canada. Never send `ad_config_id` for live.
+- Phase 3: pages need a two-step load (page → blocks, parallel, ordered); branch on `product_type` (`MOVIE` has no seasons); non-JSON 500 bodies are errors; hide empty personal blocks.
+- Phase 4+: map `preset_name` to rail styles; use the image proxy for exact TV sizes.
 
 ### Phase 2 — Playback spike (M) — **go / no-go**
 Highest-risk item, so do it before building screens.

@@ -1,0 +1,51 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "tele-quebec",
+          "tq_page_location": "https://telequebec.tv/contenu/epique/saison/2",
+          "tq_page_state": "active",
+          "tq_page_type": "saison",
+          "tq_produit_public_id": "P0000719860",
+          "tq_produit_ref_id": "100829589",
+          "tq_timestamp": "2026-12-08T18:10:56Z",
+          "tq_user_id": ""
+        },
+        "root_product_slug": "epique",
+        "season_number": 2
+      },
+      "id": "7017",
+      "title": "Saison 2",
+      "type": {
+        "value": "saison"
+      }
+    },
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "tele-quebec",
+          "tq_page_location": "https://telequebec.tv/contenu/epique/saison/1",
+          "tq_page_state": "active",
+          "tq_page_type": "saison",
+          "tq_produit_public_id": "P0000682661",
+          "tq_produit_ref_id": "100757998",
+          "tq_timestamp": "2026-12-08T18:10:56Z",
+          "tq_user_id": ""
+        },
+        "root_product_slug": "epique",
+        "season_number": 1
+      },
+      "id": "1996",
+      "title": "Saison 1",
+      "type": {
+        "value": "saison"
+      }
+    }
+  ],
+  "id": "epique-seasons",
+  "title": "Seasons",
+  "type": {
+    "value": "feed"
+  }
+}

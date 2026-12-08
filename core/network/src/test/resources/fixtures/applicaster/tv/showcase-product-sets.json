@@ -1,0 +1,82 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "slug": "jeunesse"
+      },
+      "id": "featured-01234",
+      "title": " En vedette",
+      "type": {
+        "value": "onglet-section-en-vedette"
+      }
+    },
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_genre": "JEUNESSE",
+          "tq_page_location": "https://telequebec.tv/collection/jeunesse-2-5-ans",
+          "tq_page_state": "active",
+          "tq_page_type": "collection",
+          "tq_produit_public_id": "",
+          "tq_produit_ref_id": "",
+          "tq_timestamp": "2026-12-08T18:10:47Z",
+          "tq_user_id": ""
+        },
+        "slug": "jeunesse-2-5-ans"
+      },
+      "id": "79",
+      "title": " 2 à 5 ans ",
+      "type": {
+        "value": "onglet-section"
+      }
+    },
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_genre": "JEUNESSE",
+          "tq_page_location": "https://telequebec.tv/collection/jeunesse-6-8-ans",
+          "tq_page_state": "active",
+          "tq_page_type": "collection",
+          "tq_produit_public_id": "",
+          "tq_produit_ref_id": "",
+          "tq_timestamp": "2026-12-08T18:10:47Z",
+          "tq_user_id": ""
+        },
+        "slug": "jeunesse-6-8-ans"
+      },
+      "id": "80",
+      "title": " 6 à 8 ans ",
+      "type": {
+        "value": "onglet-section"
+      }
+    },
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_genre": "JEUNESSE",
+          "tq_page_location": "https://telequebec.tv/collection/jeunesse-9-12-ans",
+          "tq_page_state": "active",
+          "tq_page_type": "collection",
+          "tq_produit_public_id": "",
+          "tq_produit_ref_id": "",
+          "tq_timestamp": "2026-12-08T18:10:47Z",
+          "tq_user_id": ""
+        },
+        "slug": "jeunesse-9-12-ans"
+      },
+      "id": "81",
+      "title": " 9 à 12 ans",
+      "type": {
+        "value": "onglet-section"
+      }
+    }
+  ],
+  "id": "jeunesse-product-sets",
+  "title": "Regroupements de contenu",
+  "type": {
+    "value": "feed"
+  }
+}

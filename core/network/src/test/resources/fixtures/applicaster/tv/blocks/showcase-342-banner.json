@@ -1,0 +1,55 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "boutondetails": "Découvrir la collection"
+      },
+      "id": "banner_emissions-de-noel",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image_4x1_400x100",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwsx2UPwk8mB2IQqpisauDA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1440%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A360%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A100%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_4x1_496x124",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwsx2UPwk8mB2IQqpisauDA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1440%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A360%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A124%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_4x1_621x154",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwsx2UPwk8mB2IQqpisauDA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1440%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A360%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A621%2C%22height%22%3A154%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_4x1_702x174",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwsx2UPwk8mB2IQqpisauDA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1440%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A360%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A174%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_4x1_818x204",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwsx2UPwk8mB2IQqpisauDA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1440%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A360%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A204%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_4x1_1242x310",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwsx2UPwk8mB2IQqpisauDA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1440%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A360%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1242%2C%22height%22%3A310%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_4x1_1920x480",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fwsx2UPwk8mB2IQqpisauDA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1440%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A360%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A480%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Des aventures pour fêter entre amis !",
+      "title": "Tes héros se préparent pour Noël",
+      "type": {
+        "value": "collection"
+      }
+    }
+  ],
+  "id": "/pages/748/blocks/342",
+  "title": "Tes héros se préparent pour Noël",
+  "type": {
+    "value": "feed"
+  }
+}

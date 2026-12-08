@@ -1,0 +1,35 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "actors": "",
+        "advice_supplements": null,
+        "available_subtitle_languages_for_vod": "",
+        "directors": "Réalisation : Brian Desgagné",
+        "genres": "Genre : Compétition",
+        "hosts": "Animation : Eve Côté",
+        "producers": "Producteurs : Catherine Bureau, Julie Gaumond, Brigitte Lemonde, Corine Trudel",
+        "product_type": "SEASON",
+        "production_company": "Maison de production : Zone3-V inc.",
+        "production_country": "Pays d'origine : Canada, Québec",
+        "production_year": "Sortie : 2025",
+        "rating": "Classification : G",
+        "screenwriters": "",
+        "target": "Cible : Grand public",
+        "themes": "",
+        "video_description_available_for_vod": true
+      },
+      "id": "7017",
+      "summary": "La compétition d'aventure Épique revient! Des trios parcourent six régions du Québec et relèvent des défis physiques et cognitifs. Après douze semaines, un seul trio remportera le grand prix de 60 000 $.",
+      "title": "Épique",
+      "type": {
+        "value": "product_additional_information"
+      }
+    }
+  ],
+  "id": "/pages/306/blocks/16",
+  "title": "ProductAdditionalInformation",
+  "type": {
+    "value": "feed"
+  }
+}

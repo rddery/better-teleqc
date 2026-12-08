@@ -1,0 +1,95 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/regarder/10-jours-encore-sans-maman",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "P0000707138",
+          "tq_produit_ref_id": "100804981",
+          "tq_timestamp": "2026-12-08T18:10:57Z",
+          "tq_user_id": "",
+          "tq_video_audience": "Jeunesse",
+          "tq_video_brand": "jeunesse",
+          "tq_video_duration": "5760",
+          "tq_video_genre": "Fiction",
+          "tq_video_title": "10 jours encore sans maman",
+          "tq_video_type": "film"
+        },
+        "brightcove": {
+          "video_id": "6406690553112"
+        },
+        "content_title": "10 jours encore sans maman",
+        "episode_number": null,
+        "episode_title": null,
+        "rating_icon_url": "https://api.pc-cms.tele.quebec/images/applicaster/rating/g.svg",
+        "root_product_slug": null,
+        "season_number": null,
+        "starts_at": "2026-12-08T17:00:08Z",
+        "subtitle_icon_url": null,
+        "upnext": "À venir",
+        "upnext_content_title": "Jette pas ça!",
+        "upnext_episode_number": 4,
+        "upnext_episode_title": "S1 Épisode 4 - Grille de BBQ rouillée",
+        "upnext_rating_icon_url": "https://api.pc-cms.tele.quebec/images/applicaster/rating/g.svg",
+        "upnext_root_product_slug": "jette-pas-ca",
+        "upnext_season_number": 1,
+        "upnext_starts_at": "2026-12-08T18:44:36Z",
+        "upnext_subtitle_icon_url": null
+      },
+      "id": "128027",
+      "live": true,
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000707138_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792084543"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000707138_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792084543"
+            },
+            {
+              "key": "image_16x9_621x349",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000707138_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A621%2C%22height%22%3A349%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792084543"
+            },
+            {
+              "key": "image_16x9_1242x699",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000707138_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1242%2C%22height%22%3A699%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792084543"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000707138_Unique_16x9_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A4000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A2250%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792084543"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000707138_Unique_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792084544"
+            },
+            {
+              "key": "image_2x3_1080x1620",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000707138_Unique_2x3_SansLogo.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2000%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A3000%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1080%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1792084544"
+            },
+            {
+              "key": "play_icon",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/schedule/play-icon.png"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Un chômeur, père à la maison, qui avait prévu partir en ski seul pour 10 jours se voit contraint d'y aller avec ses quatre enfants lorsque sa femme avocate ne peut se libérer.",
+      "title": "10 jours encore sans maman",
+      "type": {
+        "value": "video"
+      }
+    }
+  ],
+  "id": "/schedule/telequebec",
+  "title": "Télé-Québec en direct",
+  "type": {
+    "value": "feed"
+  }
+}

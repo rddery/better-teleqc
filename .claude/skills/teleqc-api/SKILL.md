@@ -20,8 +20,10 @@ and which claims are still unverified.
 | Web-only extras (GraphQL, image proxy, EPG fields) | §6, `docs/api/web-graphql-documents.graphql` |
 | Which feed each official screen uses | `docs/api/zapp/summary-<version>.md` |
 
-Headers for feed calls: `platform` (phone app: likely `android`; TV value to be
-confirmed, candidates `amazon`, `android_tv`), `languageLocale: fr-CA`. The app
+Use the **`/v1/tv/`** flavour with headers `platform: amazon` and
+`languageLocale: fr-CA` (verified 2026-12-08: the server ignores `platform`, and
+`signedDeviceInfoToken` is not needed). Pages return blocks (`feed_url` +
+`preset_name`), not content: see ENDPOINTS.md §1.1 for the observed contract. The app
 has no login, so it never sends `x-authentication-token`. Keep these in one OkHttp
 interceptor (`core/network`) so a change is a one-line fix.
 
@@ -33,11 +35,21 @@ python3 -I tools/zapp_config.py --version <x.y.z> --out <scratchpad>/zapp-<x.y.z
 ```
 Diff its output against `docs/api/zapp/summary-*.md` to spot new routes or keys.
 
-**Capture fixtures** (live API calls; ask the user first, because the session's
-permission classifier blocked direct API probing before):
+**Capture fixtures** (live API calls; the user approved them on 2026-12-08 for
+Phase 1; ask again before a new kind of probing):
 ```bash
-python3 -I tools/capture_fixtures.py --out core/network/src/test/resources/fixtures/applicaster
-python3 -I tools/capture_fixtures.py --flavour tv --platform amazon --out <scratchpad>/tv-probe
+F=core/network/src/test/resources/fixtures/applicaster
+python3 -I tools/capture_fixtures.py --follow --sample-blocks --max-entries 4 --out $F/tv
+python3 -I tools/capture_fixtures.py --series le-prince-des-marees --max-entries 4 \
+  --only product-banner product-informations product-seasons product-season-1-episodes --out $F/tv-movie
+python3 -I tools/capture_fixtures.py --follow --out <scratchpad>/full   # untrimmed, all blocks, for analysis
+```
+`--series/--section/--collection` pick the sample slugs. Page files are never trimmed.
+
+**Probe Brightcove** (writes raw responses with signed URLs to `--out`; only the
+redacted `summary.json` may be committed):
+```bash
+python3 -I tools/brightcove_probe.py 6406690553112 6391090845112 ref:100771740 --out <scratchpad>/bc
 ```
 Then:
 - Check `_index.json` for non-200 routes.
@@ -50,15 +62,18 @@ commit the output, or to export a HAR from the official app through a proxy
 
 ## Things that bite
 
-- **Geo-blocking**: Brightcove may restrict playback to Canada. A playback
-  failure from the cloud container or a US CI runner can mean "wrong country", not
-  "bug". Playback end-to-end checks belong on a device in Québec.
-- **Feed format**: responses are assumed to be Applicaster feeds (`entry[]`,
-  `type.value`, `extensions.brightcove.video_id`, `media_group`) until fixtures
-  prove it. Parse defensively (`ignoreUnknownKeys`, nullable fields) and let
-  fixture tests pin the real shape.
-- **Live streams** on the web need a server-generated `livePlaybackToken`; the
-  app's mechanism is still unknown (ENDPOINTS.md §7).
+- **Geo-blocking**: VOD is restricted to Canada (`403 ACCESS_DENIED`,
+  `error_subcode: CLIENT_GEO`, `client_geo: "us"` from this container). Live is
+  not. VOD end-to-end checks belong on a device in Québec.
+- **Live + `ad_config_id`** = `502 VIDEO_URLS_RETRIEVE_FAILURE`. Send it for VOD only.
+- **Movies** (`product_type: MOVIE`) have no seasons; `seasons/1/episodes`
+  returns a plain-text 500.
+- **Feed format**: confirmed Applicaster feeds (`entry[]`, `type.value`,
+  `extensions.brightcove.video_id`, `media_group[0].media_item[]`). Many
+  extension fields are `null` or absent per type; parse defensively
+  (`ignoreUnknownKeys`, nullable fields) and pin shapes with fixture tests.
+- **Live streams** need no token in the app: the Playback API returns DASH +
+  Widevine with the license URL inline (the web's `livePlaybackToken` is web-only).
 - Never commit user tokens, cookies or HARs containing `Authorization` /
   `x-authentication-token`. Public client values (Brightcove policy key, Auth0
   client id) are fine; they ship inside the official app.

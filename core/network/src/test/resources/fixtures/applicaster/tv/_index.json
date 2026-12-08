@@ -1,0 +1,473 @@
+{
+  "base": "https://api.pc-cms.tele.quebec/api/applicaster/v1",
+  "flavour": "tv",
+  "platform": "amazon",
+  "captured_at": "2026-12-08T18:10:39Z",
+  "samples": {
+    "series": "epique",
+    "section": "jeunesse",
+    "collection": "succes-quebecois"
+  },
+  "routes": {
+    "home": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/home",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 2191,
+      "top_level_keys": [
+        "entry"
+      ],
+      "entries": 17
+    },
+    "home-promotional-banner": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/home/promotional-banner",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 47626,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 10,
+      "entries_kept": 4
+    },
+    "parcourir": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/parcourir",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 283,
+      "top_level_keys": [
+        "entry"
+      ],
+      "entries": 2
+    },
+    "search": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/search?q=passe",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 103312,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 20,
+      "entries_kept": 4
+    },
+    "showcase": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/showcase?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 3509,
+      "top_level_keys": [
+        "entry"
+      ],
+      "entries": 23
+    },
+    "showcase-banner": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/showcase/banner?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 4524,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "showcase-product-sets": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/showcase/product-sets?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 2337,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 6,
+      "entries_kept": 4
+    },
+    "product-set-grid": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product-set/grid?slug=succes-quebecois",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 101556,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "next",
+        "title",
+        "type"
+      ],
+      "entries": 20,
+      "entries_kept": 4
+    },
+    "product-banner": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product/banner?rootProductSlug=epique",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 6083,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "product-informations": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product/informations?rootProductSlug=epique",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1014,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "product-recommendations": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product/recommendations?rootProductSlug=epique",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 4800,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "product-season-1-episodes": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product/seasons/1/episodes?rootProductSlug=epique",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 67572,
+      "top_level_keys": [
+        "entry",
+        "extensions",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 12,
+      "entries_kept": 4
+    },
+    "product-seasons": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/product/seasons?rootProductSlug=epique",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 915,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 2,
+      "entries_kept": 2
+    },
+    "schedule-telequebec": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/schedule/telequebec",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5336,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "schedule-jeunesse": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/schedule/jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5744,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "blocks/home-350": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/350?",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 55227,
+      "preset_name": "strip_portrait",
+      "top_level_keys": [
+        "entry",
+        "extensions",
+        "id",
+        "media_group",
+        "title",
+        "type"
+      ],
+      "entries": 11,
+      "entries_kept": 4
+    },
+    "blocks/home-user-viewed-products": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/user-viewed-products?limit=10",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 94,
+      "preset_name": "user_viewed_products_strip",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 0,
+      "entries_kept": 0
+    },
+    "blocks/home-390": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/390?",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 53613,
+      "preset_name": "editorial_strip",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 17,
+      "entries_kept": 4
+    },
+    "blocks/home-353": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/353?",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 53878,
+      "preset_name": "strip_landscape_large",
+      "top_level_keys": [
+        "entry",
+        "extensions",
+        "id",
+        "media_group",
+        "title",
+        "type"
+      ],
+      "entries": 11,
+      "entries_kept": 4
+    },
+    "blocks/home-363": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/363?",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 38196,
+      "preset_name": "strip_landscape_medium",
+      "top_level_keys": [
+        "entry",
+        "extensions",
+        "id",
+        "media_group",
+        "title",
+        "type"
+      ],
+      "entries": 8,
+      "entries_kept": 4
+    },
+    "blocks/home-favorites-list": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/favorites/list?limit=10",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 73,
+      "preset_name": "user_favorite_products_strip",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 0,
+      "entries_kept": 0
+    },
+    "blocks/home-379": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/379?",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 106,
+      "preset_name": "promotional_cta",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 0,
+      "entries_kept": 0
+    },
+    "blocks/home-108": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/108?",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 29186,
+      "preset_name": "showcases_strip",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 7,
+      "entries_kept": 4
+    },
+    "blocks/parcourir-92": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/568/blocks/92?",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 29180,
+      "preset_name": "showcase_and_product_set_strip",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 7,
+      "entries_kept": 4
+    },
+    "blocks/showcase-70": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/70?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 49727,
+      "preset_name": "strip_portrait_section",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 11,
+      "entries_kept": 4
+    },
+    "blocks/showcase-392": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/392?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 45799,
+      "preset_name": "strip_landscape_large_section",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 10,
+      "entries_kept": 4
+    },
+    "blocks/showcase-342-banner": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/342?slug=jeunesse&type=banner",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 3517,
+      "preset_name": "strip_featured_landscape_large_banner_section",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "blocks/showcase-342": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/342?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 55027,
+      "preset_name": "strip_featured_landscape_large_grid_section",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "media_group",
+        "title",
+        "type"
+      ],
+      "entries": 11,
+      "entries_kept": 4
+    },
+    "blocks/showcase-406": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/406?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 42127,
+      "preset_name": "strip_landscape_medium_section",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 9,
+      "entries_kept": 4
+    },
+    "blocks/showcase-104": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/104?slug=jeunesse",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 9659,
+      "preset_name": "characters_strip_section",
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 15,
+      "entries_kept": 4
+    },
+    "linked/trailer": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/trailers/32889",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 759,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "linked/play-next": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/vod-play-next/31804",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5422,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    }
+  }
+}

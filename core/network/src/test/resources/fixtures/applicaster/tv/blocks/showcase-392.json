@@ -1,0 +1,248 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "affiliate_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/contenu/le-super-noel-de-ti-guili",
+          "tq_page_state": "active",
+          "tq_page_type": "serie",
+          "tq_produit_public_id": "P0000787120",
+          "tq_produit_ref_id": "100951729",
+          "tq_timestamp": "2026-12-08T18:11:13Z",
+          "tq_user_id": ""
+        },
+        "episode_number": null,
+        "promotional_label": null,
+        "root_product_slug": "le-super-noel-de-ti-guili",
+        "season_number": null,
+        "secondary_title": null
+      },
+      "id": "100951729",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "brand_logo",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/brands/jeunesse.png"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540527"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540527"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540527"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540527"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540527"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540527"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540528"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787120_Collection_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795540528"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "Le super Noël de Ti-Guili",
+      "type": {
+        "value": "serie"
+      }
+    },
+    {
+      "extensions": {
+        "affiliate_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_location": "https://telequebec.tv/contenu/mon-amie-maisy",
+          "tq_page_state": "active",
+          "tq_page_type": "serie",
+          "tq_produit_public_id": "P0000763424",
+          "tq_produit_ref_id": "100907849",
+          "tq_timestamp": "2026-12-08T18:11:13Z",
+          "tq_user_id": ""
+        },
+        "episode_number": null,
+        "promotional_label": "Nouveauté",
+        "root_product_slug": "mon-amie-maisy",
+        "season_number": null,
+        "secondary_title": null
+      },
+      "id": "100907849",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "brand_logo",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/brands/jeunesse.png"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709746"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709746"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709746"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709746"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709746"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709746"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709747"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000763424_Collection_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1795709747"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "Mon amie Maisy",
+      "type": {
+        "value": "serie"
+      }
+    },
+    {
+      "extensions": {
+        "affiliate_label": null,
+        "analyticsCustomProperties": {
+          "tq_page_brand": "tele-quebec",
+          "tq_page_location": "https://telequebec.tv/regarder/coucou-passe-partout-le-spectacle",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "P0000787127",
+          "tq_produit_ref_id": "100951742",
+          "tq_timestamp": "2026-12-08T18:11:13Z",
+          "tq_user_id": "",
+          "tq_video_audience": "",
+          "tq_video_brand": "tele-quebec",
+          "tq_video_duration": "3384",
+          "tq_video_genre": "",
+          "tq_video_title": "Coucou Passe-Partout, le spectacle",
+          "tq_video_type": "film"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100951742"
+        },
+        "episode_number": null,
+        "promotional_label": null,
+        "root_product_slug": "coucou-passe-partout-le-spectacle",
+        "season_number": null,
+        "secondary_title": null
+      },
+      "id": "100951742",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586532"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586532"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586532"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586532"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586532"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_16x9_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586532"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586533"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fs3.ca-central-1.amazonaws.com%2Ftelequebec-asterix-mogador-production%2FPhotosTest%2FP0000787127_Unique_2x3_AvecLogoSansMarque.jpg&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D&timestamp=1794586533"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": "Coucou Passe-Partout, le spectacle",
+      "type": {
+        "value": "produitunique"
+      }
+    },
+    {
+      "extensions": {
+        "slug": "les-nouveautes-jeunesse"
+      },
+      "id": "catalog_les-nouveautes-jeunesse",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/strip/see-more/2x3_315x473.jpg"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/strip/see-more/16x9_496x279.jpg"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/images/applicaster/strip/see-more/16x9_702x395.jpg"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "title": " ",
+      "type": {
+        "value": "collection"
+      }
+    }
+  ],
+  "id": "/pages/748/blocks/392",
+  "title": "Nouveautés",
+  "type": {
+    "value": "collection"
+  }
+}

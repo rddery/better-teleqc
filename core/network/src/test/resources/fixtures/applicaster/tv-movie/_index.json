@@ -1,0 +1,62 @@
+{
+  "base": "https://api.pc-cms.tele.quebec/api/applicaster/v1",
+  "flavour": "tv",
+  "platform": "amazon",
+  "captured_at": "2026-12-08T18:09:39Z",
+  "samples": {
+    "series": "le-prince-des-marees",
+    "section": "jeunesse",
+    "collection": "succes-quebecois"
+  },
+  "routes": {
+    "product-banner": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product/banner?rootProductSlug=le-prince-des-marees",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 5632,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "product-informations": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product/informations?rootProductSlug=le-prince-des-marees",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 1025,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 1,
+      "entries_kept": 1
+    },
+    "product-season-1-episodes": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/product/seasons/1/episodes?rootProductSlug=le-prince-des-marees",
+      "status": 500,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 21,
+      "note": "non-JSON body"
+    },
+    "product-seasons": {
+      "url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/product/seasons?rootProductSlug=le-prince-des-marees",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 90,
+      "top_level_keys": [
+        "entry",
+        "id",
+        "title",
+        "type"
+      ],
+      "entries": 0,
+      "entries_kept": 0
+    }
+  }
+}

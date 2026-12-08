@@ -89,12 +89,76 @@ TV apps):
 | `POST https://applicasterproxy.telequebec.tv/oauth/`, `…/logout/` | OAuth proxy (probably TV device login) |
 | `GET https://applicaster.telequebec.tv/api/json/`, `POST …/api/Favorites/` | legacy |
 
-Responses are expected to be standard Applicaster feeds (JSON Feed-like:
-`entry[]` with `id`, `title`, `type.value` → one of the `content_types` below,
-`media_group` images, `content`, `extensions`) — inferred from the Quick Brick
-runtime, not yet observed. Content types → screens: `video`, `serie`, `saison`,
-`collection`, `section`, `onglet-section`, `onglet-section-en-vedette`,
-`produitunique`, `info`.
+### 1.1 Observed contract (captured 2026-12-08, anonymous)
+
+Fixtures: `core/network/src/test/resources/fixtures/applicaster/{tv,tv-movie}/`
+(`_index.json` records URL, status and entry counts; regenerate with
+`tools/capture_fixtures.py --follow --sample-blocks --max-entries 4`).
+
+**Flavour and headers.** Use **`/v1/tv/`**. It answers 200 with only
+`platform` + `languageLocale` — **`signedDeviceInfoToken` is not required** and no
+route needs `x-authentication-token` (personal blocks just come back empty). The
+`platform` value makes no difference: `amazon`, `android_tv` and `amazon_fire_tv`
+returned byte-identical bodies (timestamps aside). Compared with `/mobile/`, the
+tv flavour serves TV image sizes (`image_16x9_1920x1080` instead of `1242x699`),
+drops portrait-only art and phone-only blocks (`discover_banner`).
+
+**Pages are lists of blocks, not content.** `pages/home`, `pages/parcourir` and
+`pages/showcase?slug=` return `entry[]` of `{feed_url, preset_name}`; each
+`feed_url` (`…/tv/pages/{pageId}/blocks/{blockId}?…`) returns a feed with the
+rail's `title` and its `entry[]`. Home has ~17 blocks, so the app fetches the
+page, then the blocks (in parallel, keep order). No feed has pagination fields.
+
+```json
+{"feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/350?", "preset_name": "strip_portrait"}
+```
+
+| `preset_name` (layout hint) | entry types seen |
+|---|---|
+| `strip_portrait`, `strip_landscape_large`, `strip_landscape_medium` (+ `_section` variants inside showcases) | `serie`, `produitunique`, `collection`, `video` |
+| `editorial_strip` | `video` |
+| `showcases_strip`, `showcase_and_product_set_strip` | `section`, `collection` |
+| `characters_strip_section` | `serie` (with `border_color`) |
+| `strip_featured_landscape_large_banner/grid_section` (same block, `&type=banner`) | `collection`, `video`, `serie` |
+| `promotional_cta`, `user_viewed_products_strip`, `user_favorite_products_strip` | empty without login → hide |
+
+**Entry.** `{id, title, summary, type: {value}, media_group[0].media_item[]: {key, src}, extensions}`.
+`extensions.analyticsCustomProperties` is analytics only. Navigation per type:
+
+| `type.value` | key | goes to |
+|---|---|---|
+| `serie` | `extensions.root_product_slug` | product page (banner, informations, seasons, episodes) |
+| `produitunique` | `root_product_slug`, plus `extensions.brightcove` | product page; directly playable |
+| `video` | `extensions.brightcove.{video_id, ad_config_id}`, `root_product_slug`, `season_number`, `episode_number` | player |
+| `collection` | `extensions.slug` | `pages/product-set/grid?slug=` |
+| `section` | `extensions.slug` | `pages/showcase?slug=` (+ `/banner`, `/product-sets`) |
+| `saison` | `root_product_slug`, `season_number` | `product/seasons` items → `pages/product/seasons/{n}/episodes` |
+
+**Images.** `media_item.key` is `image_{ratio}_{W}x{H}` (ratios `16x9`, `2x3`,
+`5x2`, `4x1`) or `logo`, `brand_logo`, `play_icon`, `affiliate_image_*`. Every
+`src` goes through `https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=…&url=<original>&operations=[extract…, resize{width,height}]`,
+so any size can be requested; prefer the listed TV sizes first.
+
+**Product types.** `pages/product/informations` → `extensions.product_type`:
+`SEASON` (series) or `MOVIE`. For a `MOVIE` the banner entry is a playable
+`video` (`video_id: "ref:100695672"`, `duration` in seconds), `product/seasons`
+returns an empty `entry[]`, and `pages/product/seasons/1/episodes` returns
+**500 `text/plain` "Internal server error"** — never call it for movies, and
+treat non-JSON error bodies as errors, not parse failures.
+
+**Episodes.** `video` entries with `extensions.duration` (s), `season_number`,
+`episode_number`, `chapter_markers` (play-next at the end), `play_next_feed_url`
+(`…/tv/vod-play-next/…`), `rating_icon_url`, `subtitle_icon_url`.
+
+**Live / EPG.** `schedule/telequebec` and `schedule/jeunesse` return one entry,
+`live: true`, with the channel's Brightcove id and now/next fields:
+
+```json
+"brightcove": {"video_id": "6406690553112"}, "starts_at": "2026-12-08T17:00:08Z",
+"content_title": "10 jours encore sans maman", "upnext_content_title": "Jette pas ça!",
+"upnext_starts_at": "2026-12-08T18:44:36Z"
+```
+Live ids: Télé-Québec `6406690553112`, Télé-Québec jeunesse `6391090845112`.
 
 ## 2. Video – Brightcove
 
@@ -124,6 +188,30 @@ Accept: application/json;pk=<player_policy_key>
 ```
 `video_id` is either a numeric id or `ref:<Product.externalKey>` (the web player uses `ref:`).
 Ads: Google IMA (client-side) + Brightcove SSAI (`ad_config_id`, see web §6).
+
+### 2.1 Playback API probe (2026-12-08, from a US cloud container)
+
+Evidence: `docs/api/brightcove/probe-2026-12-08.json` (redacted), produced by
+`tools/brightcove_probe.py`.
+
+- **VOD is geo-blocked outside Canada**: `ref:100771740` →
+  `403 ACCESS_DENIED / CLIENT_GEO, "client_geo": "us"`, with or without
+  `?ad_config_id=`. VOD source format, DRM and text tracks must be checked from
+  Québec (Phase 2, on a device). Show a clear "only available in Canada" message
+  for this error.
+- **Live needs no token and is not geo-blocked at the API**: both channel ids
+  return 200 anonymously. Sources: HLS (FairPlay / Widevine / PlayReady) and
+  **DASH + Widevine** (`com.widevine.alpha`, license URL
+  `https://license.live.brightcove.com/lic/wv?token=…` included in the
+  response). Use DASH + Widevine with Media3 on Fire TV.
+- **Do not send `ad_config_id` for live**: it makes the live request fail
+  with `502 VIDEO_URLS_RETRIEVE_FAILURE`.
+- The live DASH manifest downloads from the US (`200 application/dash+xml`),
+  is `type="dynamic"`, 6 s segments, 30 s timeshift, video 360p/540p/720p
+  (avc1, 30 fps), two French AAC audio tracks (probably one is described video).
+  ContentProtection uses DASH 5th-edition `refId`/`ref`; Media3 1.11.1 resolves it
+  (`core/player` `LiveManifestContractTest` parses the captured manifest).
+
 
 ## 3. Authentication – Auth0 (OIDC, PKCE)
 
@@ -198,10 +286,13 @@ Web BFF routes (cookie session, web-only): `/api/strip-products`,
 
 ## 7. Open items / next steps
 
-1. Capture real responses of `applicaster/v1/tv/*` and `mobile/*` (shape of
-   `entry`, `extensions.brightcove`, images, pagination) and of `schedule/*`.
-2. Confirm the `platform` header value expected for TV (`amazon` / `android_tv`)
-   and whether `signedDeviceInfoToken` is required.
-3. Check whether the live channels need a playback token (web: `livePlaybackToken`)
-   and where the app gets it.
-4. Decide auth for Fire TV (Auth0 device flow vs Applicaster pairing).
+Resolved 2026-12-08 (§1.1, §2.1): response shapes, TV flavour and headers
+(`signedDeviceInfoToken` not needed, `platform` ignored), live playback without
+a token, auth not needed (no-login decision).
+
+1. VOD playback from Canada: source types, Widevine or clear, text tracks
+   (WebVTT?), described-video audio, SSAI behaviour (Phase 2, real Fire TV in Québec).
+2. Which of the two live audio tracks is described video (labels/roles in the
+   manifest or the HLS variant).
+3. `play_next_feed_url` and `trailer_feed_url` payloads are captured
+   (`linked/`) but not yet mapped.

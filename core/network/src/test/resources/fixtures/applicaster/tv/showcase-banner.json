@@ -1,0 +1,76 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "affiliate_label": null,
+        "affiliates": [],
+        "analyticsCustomProperties": {
+          "tq_page_brand": "jeunesse",
+          "tq_page_genre": "Fiction",
+          "tq_page_location": "https://telequebec.tv/section/jeunesse",
+          "tq_page_state": "active",
+          "tq_page_type": "section",
+          "tq_produit_public_id": "",
+          "tq_produit_ref_id": "",
+          "tq_timestamp": "2026-12-08T18:10:46Z",
+          "tq_user_id": ""
+        },
+        "title": null
+      },
+      "id": "1",
+      "media_group": [
+        {
+          "media_item": [
+            {
+              "key": "logo",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2FjvhVGij7lF01BHp5vKICTQ.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A2176%2C%22height%22%3A1969%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_400x225",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fd754_UULCAF1LLRXkTEzRA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A400%2C%22height%22%3A225%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_496x279",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fd754_UULCAF1LLRXkTEzRA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A496%2C%22height%22%3A279%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_702x395",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fd754_UULCAF1LLRXkTEzRA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A702%2C%22height%22%3A395%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_818x460",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fd754_UULCAF1LLRXkTEzRA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A818%2C%22height%22%3A460%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_16x9_1920x1080",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fd754_UULCAF1LLRXkTEzRA.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1920%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A1080%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_5x2_1920x768",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fo4kO6w4cbvkGNbLZtUZf7g.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1700%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A680%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A1920%2C%22height%22%3A768%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_315x473",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fi1LNBfbdXp5q5vXlNPslHg.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A315%2C%22height%22%3A473%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            },
+            {
+              "key": "image_2x3_390x585",
+              "src": "https://api.pc-cms.tele.quebec/imageproxy/pipeline?quality=75&url=https%3A%2F%2Fuploaded-assets.pc-cms.tele.quebec%2Fwebapp-assets%2Fi1LNBfbdXp5q5vXlNPslHg.png&operations=%5B%7B%22params%22%3A%7B%22width%22%3A1080%2C%22left%22%3A0%2C%22top%22%3A0%2C%22height%22%3A1620%7D%2C%22operation%22%3A%22extract%22%7D%2C%7B%22params%22%3A%7B%22width%22%3A390%2C%22height%22%3A585%7D%2C%22operation%22%3A%22resize%22%7D%5D"
+            }
+          ],
+          "type": "image"
+        }
+      ],
+      "summary": "Suis les aventures exaltantes de tes héros favoris!",
+      "title": "Jeunesse",
+      "type": {
+        "value": "section"
+      }
+    }
+  ],
+  "id": "/pages/748/blocks/25",
+  "title": "ShowcaseBanner",
+  "type": {
+    "value": "feed"
+  }
+}

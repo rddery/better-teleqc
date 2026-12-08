@@ -1,0 +1,38 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "analyticsCustomProperties": {
+          "tq_page_brand": "tele-quebec",
+          "tq_page_location": "https://telequebec.tv/regarder/la-guerre-des-tuques/bande-annonce/32889",
+          "tq_page_state": "active",
+          "tq_page_type": "video-player",
+          "tq_produit_public_id": "P0000777326",
+          "tq_produit_ref_id": "100933370",
+          "tq_timestamp": "2026-12-08T18:11:19Z",
+          "tq_user_id": "",
+          "tq_video_audience": "",
+          "tq_video_brand": "tele-quebec",
+          "tq_video_duration": "507",
+          "tq_video_genre": "",
+          "tq_video_title": "La guerre des tuques",
+          "tq_video_type": "bande-annonce"
+        },
+        "brightcove": {
+          "ad_config_id": "ff956be5-e11d-40d7-adf1-08df7cb81b12",
+          "video_id": "ref:100933370"
+        }
+      },
+      "id": "32889",
+      "title": "La guerre des tuques",
+      "type": {
+        "value": "video"
+      }
+    }
+  ],
+  "id": "trailer-32889",
+  "title": "Trailer",
+  "type": {
+    "value": "feed"
+  }
+}

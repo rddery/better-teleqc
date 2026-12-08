@@ -1,0 +1,175 @@
+{
+  "captured_at": "2026-12-08",
+  "client_geo": "us (cloud container)",
+  "note": "Redacted: query strings and JWT path segments removed. Produced by tools/brightcove_probe.py.",
+  "live": [
+    {
+      "id": "6391090845112",
+      "status": 200,
+      "name": "Télé-Québec jeunesse en direct",
+      "duration_ms": -1,
+      "brightcove_id": "6391090845112",
+      "reference_id": null,
+      "custom_fields": {},
+      "tags": [],
+      "ad_keys": null,
+      "cue_points": 0,
+      "poster": null,
+      "sources": [
+        {
+          "type": "application/x-mpegURL",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": null,
+          "key_systems": {
+            "com.apple.fps.1_0": "https://license.live.brightcove.com/cert/fp?…"
+          },
+          "ext_x_version": "6",
+          "src": "https://fastly.live.brightcove.com/6391090845112/us-east-1/6150020952001/<jwt>/playlist-hls.m3u8"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": null,
+          "key_systems": {
+            "com.widevine.alpha": "https://license.live.brightcove.com/lic/wv?…"
+          },
+          "ext_x_version": "6",
+          "src": "https://fastly.live.brightcove.com/6391090845112/us-east-1/6150020952001/<jwt>/playlist-hls.m3u8"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": null,
+          "key_systems": {
+            "com.microsoft.playready": "https://license.live.brightcove.com/lic/pr?…"
+          },
+          "ext_x_version": "6",
+          "src": "https://fastly.live.brightcove.com/6391090845112/us-east-1/6150020952001/<jwt>/playlist-hls.m3u8"
+        },
+        {
+          "type": "application/dash+xml",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": "urn:mpeg:dash:profile:isoff-live:2011",
+          "key_systems": {
+            "com.widevine.alpha": "https://license.live.brightcove.com/lic/wv?…"
+          },
+          "ext_x_version": null,
+          "src": "https://fastly.live.brightcove.com/6391090845112/us-east-1/6150020952001/<jwt>/playlist-dash.mpd"
+        },
+        {
+          "type": "application/dash+xml",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": "urn:mpeg:dash:profile:isoff-live:2011",
+          "key_systems": {
+            "com.microsoft.playready": "https://license.live.brightcove.com/lic/pr?…"
+          },
+          "ext_x_version": null,
+          "src": "https://fastly.live.brightcove.com/6391090845112/us-east-1/6150020952001/<jwt>/playlist-dash.mpd"
+        }
+      ],
+      "text_tracks": []
+    },
+    {
+      "id": "6406690553112",
+      "status": 200,
+      "name": "Télé-Québec en direct",
+      "duration_ms": -1,
+      "brightcove_id": "6406690553112",
+      "reference_id": null,
+      "custom_fields": {},
+      "tags": [],
+      "ad_keys": null,
+      "cue_points": 0,
+      "poster": null,
+      "sources": [
+        {
+          "type": "application/x-mpegURL",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": null,
+          "key_systems": {
+            "com.apple.fps.1_0": "https://license.live.brightcove.com/cert/fp?…"
+          },
+          "ext_x_version": "6",
+          "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/<jwt>/playlist-hls.m3u8"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": null,
+          "key_systems": {
+            "com.widevine.alpha": "https://license.live.brightcove.com/lic/wv?…"
+          },
+          "ext_x_version": "6",
+          "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/<jwt>/playlist-hls.m3u8"
+        },
+        {
+          "type": "application/x-mpegURL",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": null,
+          "key_systems": {
+            "com.microsoft.playready": "https://license.live.brightcove.com/lic/pr?…"
+          },
+          "ext_x_version": "6",
+          "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/<jwt>/playlist-hls.m3u8"
+        },
+        {
+          "type": "application/dash+xml",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": "urn:mpeg:dash:profile:isoff-live:2011",
+          "key_systems": {
+            "com.widevine.alpha": "https://license.live.brightcove.com/lic/wv?…"
+          },
+          "ext_x_version": null,
+          "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/<jwt>/playlist-dash.mpd"
+        },
+        {
+          "type": "application/dash+xml",
+          "container": null,
+          "codecs": "mp4a,avc1",
+          "profiles": "urn:mpeg:dash:profile:isoff-live:2011",
+          "key_systems": {
+            "com.microsoft.playready": "https://license.live.brightcove.com/lic/pr?…"
+          },
+          "ext_x_version": null,
+          "src": "https://fastly.live.brightcove.com/6406690553112/us-east-1/6150020952001/<jwt>/playlist-dash.mpd"
+        }
+      ],
+      "text_tracks": []
+    }
+  ],
+  "vod_with_ad_config": [
+    {
+      "id": "ref:100771740",
+      "status": 403,
+      "errors": [
+        {
+          "error_code": "ACCESS_DENIED",
+          "error_subcode": "CLIENT_GEO",
+          "message": "Access to this resource is forbidden by access policy.",
+          "client_geo": "us"
+        }
+      ]
+    }
+  ],
+  "live_with_ad_config": [
+    {
+      "id": "6391090845112",
+      "status": 502,
+      "errors": [
+        {
+          "error_code": "VIDEO_URLS_RETRIEVE_FAILURE",
+          "message": "An error occurred while retrieving sources for this video."
+        }
+      ]
+    }
+  ]
+}

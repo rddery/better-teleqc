@@ -1,0 +1,12 @@
+{
+  "entry": [
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/568/blocks/92?",
+      "preset_name": "showcase_and_product_set_strip"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/568/blocks/93?",
+      "preset_name": "showcase_and_product_set_strip"
+    }
+  ]
+}

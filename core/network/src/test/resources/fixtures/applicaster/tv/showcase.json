@@ -1,0 +1,96 @@
+{
+  "entry": [
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/70?slug=jeunesse",
+      "preset_name": "strip_portrait_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/392?slug=jeunesse",
+      "preset_name": "strip_landscape_large_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/386?slug=jeunesse",
+      "preset_name": "strip_landscape_large_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/405?slug=jeunesse",
+      "preset_name": "strip_landscape_large_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/342?slug=jeunesse&type=banner",
+      "preset_name": "strip_featured_landscape_large_banner_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/342?slug=jeunesse",
+      "preset_name": "strip_featured_landscape_large_grid_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/406?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/301?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/71?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/381?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/104?slug=jeunesse",
+      "preset_name": "characters_strip_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/343?slug=jeunesse&type=banner",
+      "preset_name": "strip_featured_landscape_large_banner_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/343?slug=jeunesse",
+      "preset_name": "strip_featured_landscape_large_grid_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/391?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/208?slug=jeunesse",
+      "preset_name": "strip_portrait_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/78?slug=jeunesse",
+      "preset_name": "strip_landscape_large_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/72?slug=jeunesse",
+      "preset_name": "strip_landscape_large_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/73?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/155?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/105?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/302?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/303?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    },
+    {
+      "feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/748/blocks/304?slug=jeunesse",
+      "preset_name": "strip_landscape_medium_section"
+    }
+  ]
+}

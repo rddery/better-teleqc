@@ -1,0 +1,35 @@
+{
+  "entry": [
+    {
+      "extensions": {
+        "actors": "Distribution : Blythe Danner, Nick Nolte, Barbra Streisand",
+        "advice_supplements": "Violence",
+        "available_subtitle_languages_for_vod": "",
+        "directors": "Réalisation : Barbra Streisand",
+        "genres": "Genre : Fiction",
+        "hosts": "",
+        "producers": "Producteur : Barbra Streisand",
+        "product_type": "MOVIE",
+        "production_company": "Maison de production : Columbia Pictures;Barwood Films;Longfellow Pictures",
+        "production_country": "Pays d'origine : États-Unis",
+        "production_year": "Sortie : 1991",
+        "rating": "Classification : 13V",
+        "screenwriters": "Scénarisation : Pat Conroy, Becky Johnston",
+        "target": "Cible : Grand public",
+        "themes": "",
+        "video_description_available_for_vod": null
+      },
+      "id": "32630",
+      "summary": "En vue d'aider la psychiatre qui soigne sa soeur, un enseignant au chômage accepte de lui décrire le milieu familial où ils ont grandi.",
+      "title": "Le prince des marées",
+      "type": {
+        "value": "product_additional_information"
+      }
+    }
+  ],
+  "id": "/pages/306/blocks/16",
+  "title": "ProductAdditionalInformation",
+  "type": {
+    "value": "feed"
+  }
+}
