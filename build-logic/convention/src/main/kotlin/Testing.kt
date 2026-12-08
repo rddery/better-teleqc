@@ -20,6 +20,8 @@ internal fun Project.configureTesting() {
         // rate-limits the cloud proxy, so use Google's mirror of Central instead.
         systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2/")
         maxHeapSize = "2g"
+        // Modules with only a screenshots dir (or no tests yet) must not fail the build.
+        failOnNoDiscoveredTests.set(false)
         testLogging { events("failed"); showStandardStreams = false }
     }
 }
