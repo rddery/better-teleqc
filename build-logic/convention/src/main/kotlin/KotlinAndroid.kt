@@ -19,6 +19,8 @@ internal fun Project.configureKotlinAndroid(android: CommonExtension) {
         testOptions.unitTests.isReturnDefaultValues = true
         lint.apply {
             abortOnError = true
+            // ciCheck runs lintDebug; assembleRelease must not pay for a second full lint pass.
+            checkReleaseBuilds = false
             checkDependencies = false
             warningsAsErrors = false
             lintConfig = rootProject.file("config/lint/lint.xml")

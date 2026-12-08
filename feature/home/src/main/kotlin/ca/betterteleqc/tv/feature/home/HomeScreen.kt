@@ -47,10 +47,11 @@ fun HomeScreen(
                     val focusModifier = if (item == items.first()) Modifier.focusRequester(firstCard) else Modifier
                     Card(
                         onClick = {},
-                        modifier = focusModifier
-                            .width(240.dp)
-                            .aspectRatio(16f / 9f)
-                            .testTag(HomeTestTags.card(item.id)),
+                        modifier =
+                            focusModifier
+                                .width(240.dp)
+                                .aspectRatio(16f / 9f)
+                                .testTag(HomeTestTags.card(item.id)),
                     ) {
                         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                             Text(text = item.title, style = MaterialTheme.typography.titleMedium)
@@ -71,10 +72,11 @@ object HomeTestTags {
     fun card(id: String) = "home_card_$id"
 }
 
-internal val PlaceholderItems = listOf(
-    CardItem("en-direct", "En direct"),
-    CardItem("series", "Séries"),
-    CardItem("films", "Films"),
-    CardItem("jeunesse", "Jeunesse"),
-    CardItem("documentaires", "Documentaires"),
-)
+internal val PlaceholderItems =
+    listOf(
+        CardItem("en-direct", "En direct"),
+        CardItem("series", "Séries"),
+        CardItem("films", "Films"),
+        CardItem("jeunesse", "Jeunesse"),
+        CardItem("documentaires", "Documentaires"),
+    )

@@ -6,9 +6,13 @@ plugins {
 
 // Release version comes from the git tag in CI: ./gradlew assembleRelease -PversionName=1.2.3
 val appVersionName = (findProperty("versionName") as String?) ?: "0.1.0-dev"
-val appVersionCode = appVersionName.substringBefore('-').split('.').map { it.toInt() }
-    .let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
-    .coerceAtLeast(1)
+val appVersionCode =
+    appVersionName
+        .substringBefore('-')
+        .split('.')
+        .map { it.toInt() }
+        .let { (major, minor, patch) -> major * 10_000 + minor * 100 + patch }
+        .coerceAtLeast(1)
 
 android {
     namespace = "ca.betterteleqc.tv"

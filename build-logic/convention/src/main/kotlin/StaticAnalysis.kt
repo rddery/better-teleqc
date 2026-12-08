@@ -17,6 +17,10 @@ internal fun Project.configureStaticAnalysisAndCi(vararg checks: String) {
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
         parallel.set(true)
     }
+    // Slack's Compose lint rules, only where Compose is used.
+    pluginManager.withPlugin("org.jetbrains.kotlin.plugin.compose") {
+        dependencies.add("lintChecks", libs.lib("slack-compose-lint-checks"))
+    }
     tasks.register("ciCheck") {
         group = "verification"
         description = "Everything CI runs for this module."
