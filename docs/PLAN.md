@@ -106,13 +106,15 @@ Sizes: S ≈ one session, M ≈ 2–3 sessions, L ≈ a week of sessions.
 
 ### Phase 0 — Bootstrap (M) — **in progress** (started 2026-12-08)
 - [x] API reverse engineering, docs, `tools/zapp_config.py`, `tools/capture_fixtures.py`, project skills
-- [ ] *(in progress)* Gradle skeleton: version catalog, `build-logic` conventions, modules above except `benchmark/` (deferred to Phase 8), versions per §2 (AGP 9.5.3, Gradle 9.9.3, Kotlin 2.5.0), JDK 21 toolchain; `settings.gradle.kts` uses Google's Maven Central mirror first (§9)
-- [ ] *(in progress)* Fire TV manifest: `LEANBACK_LAUNCHER`, `android:banner` (320×180), `uses-feature leanback required=false`, `touchscreen required=false`; `minSdk 28`
-- [ ] *(in progress)* Static analysis: Android Lint (warnings as errors for new code), detekt, ktlint; `.editorconfig`
-- [ ] *(in progress)* Test infrastructure: JUnit 4, kotlinx-coroutines-test, Turbine, MockWebServer, Robolectric, Roborazzi, Compose UI test; `core/testing`
-- [ ] *(in progress)* CI: `ci.yml` (runs `./gradlew ciCheck`, uploads APK artifact) and `emulator.yml` (matrix, §6), with Gradle cache; `ciCheck` = assemble debug + unit/Robolectric tests + Roborazzi verify + lint + ktlint + detekt
+- [x] Gradle skeleton: version catalog, `build-logic` conventions, modules above except `benchmark/` (deferred to Phase 8), versions per §2 (AGP 9.5.3, Gradle 9.9.3, Kotlin 2.5.0), JDK 21 toolchain; `settings.gradle.kts` uses Google's Maven Central mirror first (§9)
+- [x] Fire TV manifest: `LEANBACK_LAUNCHER`, `android:banner` (320×180), `uses-feature leanback required=false`, `touchscreen required=false`; `minSdk 28`
+- [x] Static analysis: Android Lint (`abortOnError`, Slack compose-lint 1.6.1), detekt 2.0.0-alpha.7, ktlint; `.editorconfig`
+- [x] Test infrastructure: JUnit 4, kotlinx-coroutines-test, Turbine, Robolectric (TV qualifiers, D-pad helpers), Roborazzi goldens in `src/test/screenshots`, Compose UI test (v2 rules); `core/testing`. MockWebServer moves to Phase 3 with `core/network`
+- [x] CI: `ci.yml` (runs `./gradlew ciCheck`, uploads APK artifact) and `emulator.yml` (matrix, §6), with Gradle cache; `ciCheck` = assemble debug + unit/Robolectric tests + Roborazzi verify + lint + ktlint + detekt
 - [x] `docs/testing/device-checklist.md`
-- [ ] *(in progress)* README with sideload instructions (drafted)
+- [x] README with sideload instructions
+- [x] Release build: R8 + shrinkResources, unsigned APK 1.6 MB without `TQ_*` signing env vars
+- [ ] Verify `emulator.yml` on GitHub (needs a PR to `main` or a manual run) and add the `TQ_KEYSTORE_*` release secrets
 
 Exit: `./gradlew ciCheck` is green in the container and CI; a "hello TV" screen runs on the CI emulator and shows a screenshot artifact.
 

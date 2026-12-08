@@ -15,6 +15,7 @@ dependencies {
     compileOnly(libs.ksp.gradle.plugin)
     compileOnly(libs.ktlint.gradle.plugin)
     compileOnly(libs.detekt.gradle.plugin)
+    compileOnly(libs.roborazzi.gradle.plugin)
 }
 
 gradlePlugin {

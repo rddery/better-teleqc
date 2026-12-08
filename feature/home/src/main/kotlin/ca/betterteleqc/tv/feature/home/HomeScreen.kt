@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -23,6 +23,7 @@ import androidx.tv.material3.Card
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import ca.betterteleqc.tv.core.designsystem.TvSafeArea
 import ca.betterteleqc.tv.core.model.CardItem
 
 /** Phase 0 placeholder: proves D-pad focus, theming and the build end to end. */
@@ -34,17 +35,23 @@ fun HomeScreen(
     val firstCard = remember { FocusRequester() }
     Surface(modifier = modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.padding(horizontal = 48.dp, vertical = 27.dp),
+            modifier = Modifier.padding(vertical = TvSafeArea.vertical),
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
-            Text(text = "better-teleqc", style = MaterialTheme.typography.displaySmall)
+            Text(
+                text = "better-teleqc",
+                style = MaterialTheme.typography.displaySmall,
+                modifier = Modifier.padding(horizontal = TvSafeArea.horizontal),
+            )
+            // The row spans the full width and the overscan inset is content padding, so a focused
+            // card can scale up without being clipped by the row's bounds.
             LazyRow(
                 modifier = Modifier.testTag(HomeTestTags.RAIL),
-                contentPadding = PaddingValues(vertical = 8.dp),
+                contentPadding = PaddingValues(horizontal = TvSafeArea.horizontal, vertical = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                items(items, key = { it.id }) { item ->
-                    val focusModifier = if (item == items.first()) Modifier.focusRequester(firstCard) else Modifier
+                itemsIndexed(items, key = { _, item -> item.id }) { index, item ->
+                    val focusModifier = if (index == 0) Modifier.focusRequester(firstCard) else Modifier
                     Card(
                         onClick = {},
                         modifier =

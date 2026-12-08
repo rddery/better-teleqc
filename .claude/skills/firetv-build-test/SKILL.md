@@ -33,7 +33,7 @@ Say which lanes you couldn't run (emulator, device) instead of implying they pas
 |---|---|---|
 | Unit (JVM) | container, CI | Parsing against fixtures in `core/network/src/test/resources/fixtures/`, repositories with fakes, ViewModels (`kotlinx-coroutines-test` + Turbine), Brightcove source selection, EPG time maths |
 | HTTP contract | container, CI | MockWebServer: headers sent (`platform`, `languageLocale`; no auth header, the app has no login), error mapping, retries |
-| Robolectric UI | container, CI | Compose screens under `@Config(qualifiers = "television-w960dp-h540dp-xhdpi")`. Drive focus with `performKeyInput { pressKey(Key.DirectionDown) }` and assert `assertIsFocused()`. Every screen needs an initial-focus test and a "back returns focus to the originating card" test |
+| Robolectric UI | container, CI | Compose screens under `@Config(qualifiers = TvTesting.QUALIFIERS, sdk = [35])` + `@GraphicsMode(NATIVE)` (`"w960dp-h540dp-land-television-xhdpi"`; order matters). Use the **v2** rules `androidx.compose.ui.test.junit4.v2.createComposeRule` (v1 is deprecated, warnings are errors). Drive focus with `pressDpadDown()` etc. from `:core:testing` and assert `assertIsFocused()`. Every screen needs an initial-focus test and a "back returns focus to the originating card" test |
 | Screenshots | container, CI | Roborazzi goldens at 1080p TV size: focused and unfocused cards, empty, error and loading states. `recordRoborazziDebug` after an intended UI change; commit the PNGs |
 | Instrumented | CI emulator | Navigation smoke, player start/stop with a local test stream, process death, deep links |
 | Macrobenchmark / baseline profile | CI emulator, real device | Cold start, rail scroll jank; `:app:generateBaselineProfile` before releases |

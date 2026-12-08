@@ -1,7 +1,8 @@
 import com.android.build.api.dsl.CommonExtension
+import io.github.takahirom.roborazzi.RoborazziExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.file.DirectoryProperty
+import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 
 /** Compose + Compose for TV. Apply after teleqc.android.application / .library. */
@@ -11,9 +12,7 @@ class AndroidComposeConventionPlugin : Plugin<Project> {
         pluginManager.apply(libs.pluginId("roborazzi"))
         // Screenshot goldens live in <module>/src/test/screenshots and are committed.
         // Verified in CI; re-record after an intended UI change with ./gradlew recordRoborazziDebug.
-        // (Reflection: the Roborazzi plugin is not on this build-logic compile classpath.)
-        extensions.getByName("roborazzi").let { ext ->
-            val outputDir = ext.javaClass.getMethod("getOutputDir").invoke(ext) as DirectoryProperty
+        extensions.configure<RoborazziExtension> {
             outputDir.set(layout.projectDirectory.dir("src/test/screenshots"))
         }
         tasks.named("ciCheck") { dependsOn("verifyRoborazziDebug") }

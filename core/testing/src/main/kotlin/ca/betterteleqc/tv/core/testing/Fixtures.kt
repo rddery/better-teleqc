@@ -8,6 +8,7 @@ object Fixtures {
             .bufferedReader(Charsets.UTF_8)
             .use { it.readText() }
 
-    private fun open(path: String) = Thread.currentThread().contextClassLoader?.getResourceAsStream(path)
-        ?: Fixtures::class.java.classLoader?.getResourceAsStream(path)
+    private fun open(path: String) =
+        Thread.currentThread().contextClassLoader?.getResourceAsStream(path)
+            ?: Fixtures::class.java.classLoader?.getResourceAsStream(path)
 }
