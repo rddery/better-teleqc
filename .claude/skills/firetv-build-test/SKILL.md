@@ -1,0 +1,87 @@
+---
+name: firetv-build-test
+description: Build, test and run the better-teleqc Fire TV app (Kotlin, Compose for TV, Media3) — Gradle tasks, JVM and Robolectric tests with D-pad focus checks, Roborazzi TV screenshots, the CI Android TV emulator matrix, baseline profiles, and driving a real Fire TV or emulator over adb (install, remote keys, screenshots, logs). Use it for any "build the app", "run the tests", "it fails on the emulator", "try it on my Fire Stick", "update screenshots" or "why is CI red" request, and before declaring an app change done.
+---
+
+# Build & test the Fire TV app
+
+Read `docs/PLAN.md` §5 (tests) and §6 (build) for the why. This file covers the how.
+
+## 0. Environment
+
+In the cloud container, run the `android-sdk-setup` skill first (SDK, about 15 s).
+There is no `/dev/kvm` here, so **anything that needs an emulator runs in CI or on
+the user's machine**. Do not try to boot an emulator in the container.
+
+## 1. The loop before every commit
+
+```bash
+./gradlew :app:assembleDebug            # builds app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest             # unit + Robolectric Compose UI tests, all modules
+./gradlew verifyRoborazziDebug          # screenshot diffs against committed goldens
+./gradlew lintDebug detekt ktlintCheck  # static checks
+```
+Run only the affected module while iterating (`./gradlew :feature:home:testDebugUnitTest --tests '*Focus*'`),
+then the full loop at the end. A change is done only once the loop is green.
+Say which lanes you couldn't run (emulator, device) instead of implying they passed.
+
+## 2. Test lanes: what goes where
+
+| Lane | Runs on | Put here |
+|---|---|---|
+| Unit (JVM) | container, CI | Parsing against fixtures in `core/network/src/test/resources/fixtures/`, repositories with fakes, ViewModels (`kotlinx-coroutines-test` + Turbine), Brightcove source selection, EPG time maths |
+| HTTP contract | container, CI | MockWebServer: headers sent (`platform`, `languageLocale`, `x-authentication-token`), error mapping, retries |
+| Robolectric UI | container, CI | Compose screens under `@Config(qualifiers = "television-w960dp-h540dp-xhdpi")`. Drive focus with `performKeyInput { pressKey(Key.DirectionDown) }` and assert `assertIsFocused()`. Every screen needs an initial-focus test and a "back returns focus to the originating card" test |
+| Screenshots | container, CI | Roborazzi goldens at 1080p TV size: focused and unfocused cards, empty, error and loading states. `recordRoborazziDebug` after an intended UI change; commit the PNGs |
+| Instrumented | CI emulator | Navigation smoke, player start/stop with a local test stream, process death, deep links |
+| Macrobenchmark / baseline profile | CI emulator, real device | Cold start, rail scroll jank; `:app:generateBaselineProfile` before releases |
+| Live smoke | manual / nightly, opt-in | `TQ_LIVE=1 ./gradlew :core:network:liveTest`: real feeds still parse. Needs the user's go-ahead (see the `teleqc-api` skill) |
+| Device | user's Fire TV | `docs/testing/device-checklist.md` before each release |
+
+Test rules that keep this suite trustworthy:
+- No live network in normal tests; fixtures only.
+- Fakes over mocks for repositories.
+- Never `@Ignore` a failing test to get green; fix it or report it.
+
+## 3. CI emulator matrix
+
+`.github/workflows/emulator.yml` uses `reactivecircus/android-emulator-runner`
+(KVM enabled on `ubuntu-latest`) with `target: android-tv`, `arch: x86`:
+
+| API | Stands in for |
+|---|---|
+| 25 | Fire OS 6 (old sticks; lowest supported) |
+| 28 | Fire OS 7 |
+| 30 | Fire OS 8 (most current sticks); also used for baseline profiles |
+| 34 | Fire OS 14 (2026 TVs) |
+
+Amazon ships no Fire OS emulator; Android TV images are the closest stand-in.
+Fire-only behaviour (Amazon launcher, `amazon.hardware.fire_tv` feature, VoiceView,
+the remote's menu key) is checked on a real device. Vega OS sticks (Fire TV Stick 4K
+Select / HD) cannot run Android apps at all.
+
+Brightcove playback may be geo-blocked outside Canada, so CI playback tests use
+a bundled or local test stream; real Télé-Québec streams are checked on a device.
+
+## 4. Real Fire TV or local emulator over adb
+
+```bash
+S=.claude/skills/firetv-build-test/scripts/tv.sh
+$S connect 192.168.1.50        # Fire TV: Settings > My Fire TV > Developer options > ADB debugging
+$S install && $S launch
+$S keys down down right ok     # up/down/left/right/ok/back/home/menu/play/rew/ff
+$S shot screenshots/home.png   # then read the PNG to check the screen
+$S log                         # logcat for the app process only
+$S info                        # model, Android/Fire OS version, resolution
+```
+The user runs these on their own machine (the container cannot reach their LAN).
+Give them the commands, and ask for the screenshots or logs back when you need evidence.
+
+## 5. Release build
+
+```bash
+TQ_KEYSTORE=… TQ_KEYSTORE_PASSWORD=… TQ_KEY_ALIAS=… TQ_KEY_PASSWORD=… ./gradlew :app:assembleRelease
+```
+Signing values come from environment variables or CI secrets, never from the repo.
+Tag `vX.Y.Z` to have `release.yml` build, sign and attach the APK to a GitHub
+release; the in-app updater reads that release feed.
