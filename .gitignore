@@ -12,3 +12,6 @@ build/
 *.jks
 # ad-hoc device screenshots from tv.sh (Roborazzi goldens live under src/ and are committed)
 /screenshots/
+
+__pycache__/
+*.pyc
