@@ -16,13 +16,15 @@ the user's machine**. Do not try to boot an emulator in the container.
 ## 1. The loop before every commit
 
 ```bash
-./gradlew :app:assembleDebug            # builds app/build/outputs/apk/debug/app-debug.apk
-./gradlew testDebugUnitTest             # unit + Robolectric Compose UI tests, all modules
-./gradlew verifyRoborazziDebug          # screenshot diffs against committed goldens
-./gradlew lintDebug detekt ktlintCheck  # static checks
+./gradlew ciCheck    # the full pre-commit check, and the single CI entry point
 ```
-Run only the affected module while iterating (`./gradlew :feature:home:testDebugUnitTest --tests '*Focus*'`),
-then the full loop at the end. A change is done only once the loop is green.
+`ciCheck` runs assemble debug + unit/Robolectric tests + Roborazzi verify + lint +
+ktlint + detekt. For a quick build only: `./gradlew :app:assembleDebug`
+(`app/build/outputs/apk/debug/app-debug.apk`).
+
+Iterate on the affected module (`./gradlew :feature:home:testDebugUnitTest --tests '*Focus*'`,
+`./gradlew :feature:home:verifyRoborazziDebug`), then run `./gradlew ciCheck` at the
+end. A change is done only once `ciCheck` is green.
 Say which lanes you couldn't run (emulator, device) instead of implying they passed.
 
 ## 2. Test lanes: what goes where
@@ -30,7 +32,7 @@ Say which lanes you couldn't run (emulator, device) instead of implying they pas
 | Lane | Runs on | Put here |
 |---|---|---|
 | Unit (JVM) | container, CI | Parsing against fixtures in `core/network/src/test/resources/fixtures/`, repositories with fakes, ViewModels (`kotlinx-coroutines-test` + Turbine), Brightcove source selection, EPG time maths |
-| HTTP contract | container, CI | MockWebServer: headers sent (`platform`, `languageLocale`, `x-authentication-token`), error mapping, retries |
+| HTTP contract | container, CI | MockWebServer: headers sent (`platform`, `languageLocale`; no auth header, the app has no login), error mapping, retries |
 | Robolectric UI | container, CI | Compose screens under `@Config(qualifiers = "television-w960dp-h540dp-xhdpi")`. Drive focus with `performKeyInput { pressKey(Key.DirectionDown) }` and assert `assertIsFocused()`. Every screen needs an initial-focus test and a "back returns focus to the originating card" test |
 | Screenshots | container, CI | Roborazzi goldens at 1080p TV size: focused and unfocused cards, empty, error and loading states. `recordRoborazziDebug` after an intended UI change; commit the PNGs |
 | Instrumented | CI emulator | Navigation smoke, player start/stop with a local test stream, process death, deep links |
@@ -45,13 +47,12 @@ Test rules that keep this suite trustworthy:
 
 ## 3. CI emulator matrix
 
-`.github/workflows/emulator.yml` uses `reactivecircus/android-emulator-runner`
+`.github/workflows/emulator.yml` (matrix API 28/30/34) uses `reactivecircus/android-emulator-runner`
 (KVM enabled on `ubuntu-latest`) with `target: android-tv`, `arch: x86`:
 
 | API | Stands in for |
 |---|---|
-| 25 | Fire OS 6 (old sticks; lowest supported) |
-| 28 | Fire OS 7 |
+| 28 | Fire OS 7 (lowest supported; Fire TV Stick Lite, 1 GB RAM, is the low-memory reference: run a 1 GB AVD here) |
 | 30 | Fire OS 8 (most current sticks); also used for baseline profiles |
 | 34 | Fire OS 14 (2026 TVs) |
 
@@ -84,4 +85,5 @@ TQ_KEYSTORE=… TQ_KEYSTORE_PASSWORD=… TQ_KEY_ALIAS=… TQ_KEY_PASSWORD=… ./
 ```
 Signing values come from environment variables or CI secrets, never from the repo.
 Tag `vX.Y.Z` to have `release.yml` build, sign and attach the APK to a GitHub
-release; the in-app updater reads that release feed.
+release. Distribution is sideload only (GitHub Releases, no store); the in-app
+updater reads that release feed.

@@ -1,0 +1,13 @@
+# Builds upon detekt's default config (buildUponDefaultConfig = true).
+# Compose-friendly tweaks; tighten in the static-analysis pass.
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+complexity:
+  LongParameterList:
+    ignoreDefaultParameters: true
+    ignoreAnnotated: ['Composable']
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreAnnotated: ['Preview', 'Composable']

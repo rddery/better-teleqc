@@ -9,8 +9,8 @@
 set -euo pipefail
 
 ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
-PLATFORM="${TQ_PLATFORM:-platforms;android-36}"
-BUILD_TOOLS="${TQ_BUILD_TOOLS:-build-tools;36.0.0}"
+PLATFORM="${TQ_PLATFORM:-platforms;android-37.2}"
+BUILD_TOOLS="${TQ_BUILD_TOOLS:-build-tools;37.0.0}"
 REPO_XML="https://dl.google.com/android/repository/repository2-3.xml"
 EMULATOR_API=""
 

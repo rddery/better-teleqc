@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      androidx:
+        patterns:
+          - "androidx.*"
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin*"
+          - "org.jetbrains.kotlinx*"
+          - "com.google.devtools.ksp*"
+      test-libs:
+        patterns:
+          - "junit*"
+          - "org.junit*"
+          - "org.robolectric*"
+          - "io.github.takahirom.roborazzi*"
+          - "io.mockk*"
+          - "app.cash.turbine*"
+          - "com.squareup.okhttp3:mockwebserver*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"

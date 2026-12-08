@@ -1,0 +1,101 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: "43 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  zapp-config-drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compare live Zapp config with committed summary
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          committed="$(ls docs/api/zapp/summary-*.md | sort -V | tail -n 1)"
+          version="${committed##*/summary-}"
+          version="${version%.md}"
+          echo "Newest committed summary: ${committed} (version ${version})"
+
+          python3 -I tools/zapp_config.py --version "${version}" > /tmp/new.md
+
+          if diff -u "${committed}" /tmp/new.md > /tmp/drift.diff; then
+            echo "No drift."
+            exit 0
+          fi
+
+          title="Zapp config drift for ${version}"
+          {
+            echo "The live Zapp remote config differs from \`${committed}\`."
+            echo
+            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            echo
+            echo "<details><summary>Diff</summary>"
+            echo
+            echo '```diff'
+            head -c 50000 /tmp/drift.diff
+            echo
+            echo '```'
+            echo
+            echo "</details>"
+            echo
+            echo "Follow-up: use the \`apk-analysis\` skill, then refresh \`docs/api\`."
+          } > /tmp/body.md
+
+          existing="$(gh issue list --state open --search "\"${title}\" in:title" --json number,title \
+            --jq "map(select(.title == \"${title}\")) | .[0].number // empty")"
+          if [ -n "${existing}" ]; then
+            gh issue comment "${existing}" --body-file /tmp/body.md
+          else
+            gh issue create --title "${title}" --body-file /tmp/body.md
+          fi
+
+  # Playback is geo-restricted to Canada and GitHub runners are in the US, so
+  # this only checks that the JSON feeds are still reachable, not playback.
+  live-api-smoke:
+    if: ${{ vars.TQ_LIVE_SMOKE == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Capture fixtures
+        run: python3 -I tools/capture_fixtures.py --out /tmp/fixtures
+
+      - name: Fail on non-200 routes
+        run: |
+          python3 -I - <<'PY'
+          import json, sys
+          idx = json.load(open("/tmp/fixtures/_index.json"))
+          bad = {n: r["status"] for n, r in idx["routes"].items() if r["status"] != 200}
+          for n, s in bad.items():
+              print(f"::error::route {n} returned {s}")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Upload fixtures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixtures
+          path: /tmp/fixtures
+          if-no-files-found: ignore

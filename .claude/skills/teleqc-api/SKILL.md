@@ -1,6 +1,6 @@
 ---
 name: teleqc-api
-description: Reference and workflows for the Télé-Québec backend used by the better-teleqc Fire TV app — the applicaster/v1 REST feeds on api.pc-cms.tele.quebec, Brightcove playback (account 6150020952001), Auth0 login, live schedule, the web GraphQL API — plus refreshing the remote Zapp config and capturing JSON fixtures. Use it whenever code touches core/network, models, repositories, playback URLs or auth, when a feed returns something unexpected, when writing parsing/contract tests, or when someone asks which endpoint serves a screen.
+description: Reference and workflows for the Télé-Québec backend used by the better-teleqc Fire TV app — the applicaster/v1 REST feeds on api.pc-cms.tele.quebec, Brightcove playback (account 6150020952001), Auth0 login (reference only, not used by the app), live schedule, the web GraphQL API — plus refreshing the remote Zapp config and capturing JSON fixtures. Use it whenever code touches core/network, models, repositories, playback URLs or auth, when a feed returns something unexpected, when writing parsing/contract tests, or when someone asks which endpoint serves a screen.
 ---
 
 # Télé-Québec API
@@ -16,13 +16,13 @@ and which claims are still unverified.
 | Home, browse, sections, series, seasons, episodes, search | `GET https://api.pc-cms.tele.quebec/api/applicaster/v1/{mobile\|tv}/…` (ENDPOINTS.md §1) |
 | Live TV guide | `GET …/v1/schedule/{telequebec\|jeunesse}` |
 | Play a video | Brightcove Playback API, account `6150020952001`, policy key from the `quick-brick-player-brightcove` plugin config (§2) |
-| Login | Auth0 `https://telequebec.eu.auth0.com`, client `LVAmSJ3CG3DZR6laLORaRyph3FEOz1Pa`, PKCE; token sent as `x-authentication-token` (§3) |
+| Login | **Not used by the app (no-login decision).** Auth0 `https://telequebec.eu.auth0.com`, client `LVAmSJ3CG3DZR6laLORaRyph3FEOz1Pa`, PKCE; token sent as `x-authentication-token` (§3, reference only) |
 | Web-only extras (GraphQL, image proxy, EPG fields) | §6, `docs/api/web-graphql-documents.graphql` |
 | Which feed each official screen uses | `docs/api/zapp/summary-<version>.md` |
 
 Headers for feed calls: `platform` (phone app: likely `android`; TV value to be
-confirmed, candidates `amazon`, `android_tv`), `languageLocale: fr-CA`, and
-`x-authentication-token` only when signed in. Keep these in one OkHttp
+confirmed, candidates `amazon`, `android_tv`), `languageLocale: fr-CA`. The app
+has no login, so it never sends `x-authentication-token`. Keep these in one OkHttp
 interceptor (`core/network`) so a change is a one-line fix.
 
 ## Workflows

@@ -38,8 +38,12 @@ the script only on a machine that has `/dev/kvm`.
 - **TLS / PKIX errors from Gradle or sdkmanager**: the agent proxy CA must be
   trusted; `JAVA_TOOL_OPTIONS` already points at the right truststore. Read
   `/root/.ccr/README.md` rather than disabling verification.
-- **HTTP 429 from repo.maven.apache.org**: Maven Central rate-limits bursts from
-  the proxy. Re-run with `--no-parallel`, or wait a minute; the Gradle cache keeps
-  what was already fetched.
+- **HTTP 429 from repo.maven.apache.org**: Maven Central rate-limits (HTTP 429)
+  the cloud container proxy. `settings.gradle.kts` already lists Google's Maven
+  Central mirror `https://maven-central.storage-download.googleapis.com/maven2/`
+  first, with `mavenCentral()` as fallback, so this should not occur. If it does,
+  check that both `pluginManagement` and `dependencyResolutionManagement`
+  repositories keep the mirror first (and any plugin or buildscript repositories
+  too), then re-run; the Gradle cache keeps what was already fetched.
 - **"Failed to install the following SDK components"**: the package name changed;
   list valid names with `sdkmanager --list | grep -E 'platforms;|build-tools;'`.

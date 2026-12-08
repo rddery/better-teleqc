@@ -5,9 +5,10 @@ Record model, Fire OS version (`tv.sh info`), app version and result in the
 release notes. Attach screenshots (`tv.sh shot`) for any failure.
 
 ## Install and launch
-- [ ] `tv.sh install` over an older version keeps progress and favourites
+- [ ] `tv.sh install` (or `adb install -r`) over an older version keeps progress and favourites
+- [ ] In-app update check finds a newer GitHub Release, downloads it and hands it to the installer (sideload only, no store)
 - [ ] App appears in *Your Apps & Channels* with the banner, not a stretched icon
-- [ ] Cold start to interactive home < 2 s (4K stick), < 4 s (Lite / 2nd gen)
+- [ ] Cold start to interactive home < 2 s (4K stick), < 4 s (Fire TV Stick Lite)
 - [ ] No touch-only UI anywhere; every element reachable with the D-pad
 
 ## Navigation (remote only)
@@ -40,4 +41,4 @@ release notes. Attach screenshots (`tv.sh shot`) for any failure.
 ## Stability
 - [ ] 2 h continuous playback without crash or memory growth (`adb shell dumpsys meminfo <pkg>`)
 - [ ] Home button → back into the app restores state
-- [ ] Low-memory device (1 GB): browse all main screens without being killed
+- [ ] Fire TV Stick Lite (1 GB RAM, low-memory reference): browse all main screens without being killed

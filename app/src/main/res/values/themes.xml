@@ -1,0 +1,7 @@
+<resources>
+    <!-- Window theme only; the UI itself is themed in Compose (core:designsystem). -->
+    <style name="Theme.BetterTeleQc" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

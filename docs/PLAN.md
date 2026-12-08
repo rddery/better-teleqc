@@ -14,7 +14,7 @@ Contents:
 7. Build, CI and release
 8. Claude Code skills
 9. Risks
-10. Decisions needed from you
+10. Decisions log
 
 ---
 
@@ -29,31 +29,33 @@ startup.
 - Home, Browse (*Parcourir*), sections (incl. *Jeunesse*), series → seasons → episodes, movies, search.
 - VOD playback: resume, next-episode autoplay, subtitles, described video / audio tracks where available.
 - Live channels (Télé-Québec, Jeunesse) with a now/next guide.
-- Works fully without an account. Continue watching and favourites are kept locally.
+- No login, no account: continue watching and favourites are kept locally (Room).
 - Fully D-pad driven, French (fr-CA) UI, readable from 3 m, starts in under 2 s on a Fire TV Stick 4K.
 - Server-side ads are kept as delivered. The app is a better client, not an ad blocker.
 
-**Should have (v1.x)**: Auth0 sign-in with server-synced progress, favourites
-and profiles; seek thumbnails; deep links; in-app update check.
+**Should have (v1.x)**: seek thumbnails; deep links; in-app update check (the
+update check is already planned for Phase 9).
 
-**Won't do**: Vega OS devices (Fire TV Stick 4K Select / HD run Vega, which cannot
+**Won't do**: sign-in, server sync and profiles (decision 2026-12-08), Amazon Appstore distribution, Vega OS devices (Fire TV Stick 4K Select / HD run Vega, which cannot
 run Android apps), downloads/offline, phone/tablet layouts, Chromecast sender.
 
 ## 2. Key decisions (recommended; alternatives noted)
 
 | Topic | Decision | Why / alternative |
 |---|---|---|
-| Platform | **Fire OS (Android)** native app | Fire OS 6–8 and 14 cover the installed base. Vega would need a separate React Native for Vega app (possible later). |
+| Platform | **Fire OS (Android)** native app | Fire OS 7, 8 and 14 (API 28+) are supported. Vega would need a separate React Native for Vega app (possible later). |
 | Language / UI | **Kotlin + Jetpack Compose for TV** (`androidx.tv:tv-material` 1.1.0, stable May 2026) | Leanback is legacy. React Native would repeat the official app's weight. |
 | Player | **Media3 ExoPlayer** + **Brightcove Playback API** called directly (account `6150020952001`, policy key from Zapp config) | Smaller and fully controllable. Fallback: Brightcove Android SDK (ExoPlayer-based, `repo.brightcove.com` reachable) if SSAI/DRM needs its plumbing. |
 | Ads | Media3 IMA extension for client-side IMA. Brightcove SSAI streams play as-is. | Matches the official app (`enable_ima: true`). |
 | API | **`applicaster/v1/tv/`** feeds if they answer for our `platform`, else `applicaster/v1/mobile/`. Web GraphQL as a third option. | REST feeds are what the official app uses and are page-shaped already. Decided in Phase 1. |
 | Networking | OkHttp + Retrofit + kotlinx.serialization (`ignoreUnknownKeys`) | Mature on Android. One interceptor owns the `platform` / `languageLocale` / token headers. |
-| DI / images / storage | Hilt · Coil 3 · DataStore (settings, tokens) + Room (local progress, favourites, EPG cache) | Standard, testable. |
-| SDK levels | `minSdk 25` (Fire OS 6), `targetSdk 35`, `compileSdk 36` | Covers 2nd-gen sticks. Raise to 28 if 25 costs too much (decision 10.1). |
+| DI / images / storage | Hilt · Coil 3 · DataStore (settings) + Room (local progress, favourites, EPG cache) | Standard, testable. |
+| SDK levels | `minSdk 28` (Fire OS 7), `targetSdk 35`, `compileSdk 36` | Decided 2026-12-08. Fire OS 6 / API 25 dropped. Fire TV Stick Lite (Fire OS 7, 1 GB RAM) is the low-memory reference device. |
 | ABI | Pure Kotlin, so one universal APK | Most Fire sticks run 32-bit userspace; avoid native libs. |
-| Package id | `ca.betterteleqc.tv` (`.debug` suffix for debug) | Must not look official (decision 10.4). |
-| Distribution | Signed APK on GitHub Releases + in-app update check; install via adb or the *Downloader* app | Amazon Appstore only with Télé-Québec's permission (decision 10.2). |
+| Package id | `ca.betterteleqc.tv` (`.debug` suffix for debug) | Must not look official (open decision, assumed OK; see §10). |
+| Distribution | **Sideload only**: signed APK on GitHub Releases + in-app update check; install via adb or the *Downloader* app | Decided 2026-12-08. No Amazon Appstore. |
+| Accounts | **None.** No Auth0 sign-in, no server sync, no profiles | Decided 2026-12-08. Auth stays documented in `docs/api/ENDPOINTS.md` §3 as reference only. |
+| Toolchain (verified 2026-12-08) | AGP 9.5.3, Gradle 9.9.3 (wrapper), Kotlin 2.5.0, KSP 2.3.15, Compose BOM 2026.12.00, `tv-material` 1.1.0, Media3 1.11.1, Hilt 2.61, Robolectric 4.18.1, Roborazzi 1.81.0, JDK 21 | Pinned in `gradle/libs.versions.toml` and the wrapper. |
 
 ## 3. Architecture
 
@@ -61,8 +63,8 @@ run Android apps), downloads/offline, phone/tablet layouts, Chromecast sender.
 app/                      Application, MainActivity, NavHost, Hilt setup, updater
 build-logic/              Gradle convention plugins (android-library, compose, hilt, test)
 core/model/               Pure Kotlin domain: Page, Rail, Card, Series, Season, Episode, Channel, Program, Playable
-core/network/             Retrofit APIs: ApplicasterApi, BrightcovePlaybackApi, Auth0Api; DTOs; header interceptor
-core/data/                Repositories (FeedRepository, CatalogRepository, LiveRepository, ProgressRepository, AuthRepository), Room, DataStore
+core/network/             Retrofit APIs: ApplicasterApi, BrightcovePlaybackApi; DTOs; header interceptor
+core/data/                Repositories (FeedRepository, CatalogRepository, LiveRepository, ProgressRepository, FavoritesRepository), Room, DataStore
 core/designsystem/        TV theme (GuillonTQc + fallback fonts), cards, rails, focus indication, skeletons, error views
 core/player/              Media3 setup, Brightcove source resolver, IMA, track selection, resume, playback state
 core/testing/             Fixtures loader, fakes, MainDispatcherRule, Compose TV test helpers
@@ -72,8 +74,8 @@ feature/details/          Series/movie details, seasons tabs, episode list, reco
 feature/search/           On-screen keyboard search, results
 feature/player/           Player screen: controls, seek, up-next, tracks
 feature/live/             Live channels, guide (now/next, day grid)
-feature/account/          Sign-in (device code), profiles, settings, about/licences
-benchmark/                Macrobenchmark + baseline profile generator
+feature/settings/         About, licences, update check, playback prefs (default subtitles, quality cap)
+benchmark/                Macrobenchmark + baseline profile generator (deferred to Phase 8)
 ```
 
 Data flow: Feed JSON → DTO → mapper → `core/model` → `StateFlow<UiState>` in the
@@ -82,7 +84,7 @@ ViewModel → Compose. Screens never see DTOs, so if the API changes, only
 
 Navigation (Compose Navigation, type-safe routes): `Home`, `Browse`,
 `Section(slug)`, `Collection(slug)`, `Details(rootProductSlug)`,
-`Player(playableId, startMs)`, `Live(channelSlug)`, `Search`, `Account`. Back
+`Player(playableId, startMs)`, `Live(channelSlug)`, `Search`, `Settings`. Back
 always returns focus to the card that opened the screen (saved focus keys).
 
 Endpoint mapping (from `docs/api/zapp/summary-4.0.9.md`):
@@ -102,16 +104,17 @@ Endpoint mapping (from `docs/api/zapp/summary-4.0.9.md`):
 Sizes: S ≈ one session, M ≈ 2–3 sessions, L ≈ a week of sessions.
 **Exit criteria** gate the next phase.
 
-### Phase 0 — Bootstrap (M)
+### Phase 0 — Bootstrap (M) — **in progress** (started 2026-12-08)
 - [x] API reverse engineering, docs, `tools/zapp_config.py`, `tools/capture_fixtures.py`, project skills
-- [ ] Gradle skeleton: version catalog, `build-logic` conventions, modules above (empty), Kotlin 2.x, AGP 8.x, JDK 21 toolchain
-- [ ] Fire TV manifest: `LEANBACK_LAUNCHER`, `android:banner` (320×180), `uses-feature leanback required=false`, `touchscreen required=false`
-- [ ] Static analysis: Android Lint (warnings as errors for new code), detekt, ktlint; `.editorconfig`
-- [ ] Test infrastructure: JUnit 4, kotlinx-coroutines-test, Turbine, MockWebServer, Robolectric, Roborazzi, Compose UI test; `core/testing`
-- [ ] CI: `ci.yml` (build, unit, screenshots, lint, APK artifact) and `emulator.yml` (matrix, §6), with Gradle cache
-- [ ] `docs/testing/device-checklist.md` (done), README with sideload instructions
+- [ ] *(in progress)* Gradle skeleton: version catalog, `build-logic` conventions, modules above except `benchmark/` (deferred to Phase 8), versions per §2 (AGP 9.5.3, Gradle 9.9.3, Kotlin 2.5.0), JDK 21 toolchain; `settings.gradle.kts` uses Google's Maven Central mirror first (§9)
+- [ ] *(in progress)* Fire TV manifest: `LEANBACK_LAUNCHER`, `android:banner` (320×180), `uses-feature leanback required=false`, `touchscreen required=false`; `minSdk 28`
+- [ ] *(in progress)* Static analysis: Android Lint (warnings as errors for new code), detekt, ktlint; `.editorconfig`
+- [ ] *(in progress)* Test infrastructure: JUnit 4, kotlinx-coroutines-test, Turbine, MockWebServer, Robolectric, Roborazzi, Compose UI test; `core/testing`
+- [ ] *(in progress)* CI: `ci.yml` (runs `./gradlew ciCheck`, uploads APK artifact) and `emulator.yml` (matrix, §6), with Gradle cache; `ciCheck` = assemble debug + unit/Robolectric tests + Roborazzi verify + lint + ktlint + detekt
+- [x] `docs/testing/device-checklist.md`
+- [ ] *(in progress)* README with sideload instructions (drafted)
 
-Exit: `./gradlew :app:assembleDebug testDebugUnitTest` is green in the container and CI; a "hello TV" screen runs on the CI emulator and shows a screenshot artifact.
+Exit: `./gradlew ciCheck` is green in the container and CI; a "hello TV" screen runs on the CI emulator and shows a screenshot artifact.
 
 ### Phase 1 — API contract (S, needs your go-ahead for live calls)
 - [ ] Capture fixtures with `tools/capture_fixtures.py` for `mobile` and `tv` flavours and several `platform` values (`android`, `amazon`, `android_tv`)
@@ -141,19 +144,19 @@ Exit: ≥ 80 % line coverage on `core/network` + `core/data`; all fixtures parse
 
 ### Phase 4 — UI shell and browsing (L)
 - [ ] Design system: colours, typography, card sizes (16:9 landscape, 2:3 poster), focus scale/border, rail headers, skeleton loaders, error/empty/offline views
-- [ ] Top navigation: Accueil · Parcourir · En direct · Jeunesse · Recherche · Compte
+- [ ] Top navigation: Accueil · Parcourir · En direct · Jeunesse · Recherche · Réglages
 - [ ] Home: hero/promo banner + rails, lazy loading, focus restoration
 - [ ] Browse, sections, collections, grids with paging
 - [ ] Details: hero, synopsis, metadata (rating, genres, year), seasons tabs, episode list with progress bars, recommendations rail, Play/Resume/Favourite buttons
 - [ ] Search: TV keyboard, debounced query, results grid
 - [ ] Robolectric focus tests + Roborazzi goldens for every screen and state
 
-Exit: every screen is navigable with the D-pad only, back stack restores focus, goldens committed, CI green on API 25/28/30/34.
+Exit: every screen is navigable with the D-pad only, back stack restores focus, goldens committed, CI green on API 28/30/34.
 
 ### Phase 5 — Player UX (M)
 - [ ] Custom Compose TV controls: play/pause, ±10 s / hold-to-scrub, progress with chapter/ad markers, title overlay, auto-hide
 - [ ] Remote keys: play/pause, rewind, fast-forward, back (with "exit?" during ads), menu → track picker
-- [ ] Track picker: subtitles (incl. off), audio / described video, quality cap (auto / 720p for slow Wi-Fi)
+- [ ] Track picker: subtitles (incl. off), audio / described video, quality cap (auto / 720p for slow Wi-Fi); defaults stored in `feature/settings`
 - [ ] Resume (save every 10 s and on pause/exit; ≥ 95 % = watched), Up Next card at credits, autoplay next episode
 - [ ] `MediaSession` integration (Alexa/remote transport controls), keep screen on, audio focus
 - [ ] Error mapping: geo-blocked, not available yet / expired, network, DRM, with retry
@@ -168,26 +171,21 @@ Exit: instrumented tests with a local test stream pass on the emulator; device c
 
 Exit: guide correct across a DST change (unit tests) and on device for a full evening.
 
-### Phase 7 — Account and sync (M, optional for v1.0)
-- [ ] Auth0 sign-in for a TV: try **device authorization flow** (`/oauth/device/code`) with the app's client id; if disabled, use a QR code + PKCE flow on the phone with a local relay, or Applicaster's pairing (`applicasterproxy.telequebec.tv/oauth/`)
-- [ ] Token storage (DataStore + Android Keystore), refresh, sign-out
-- [ ] Send `x-authentication-token`; sync progress (`POST v1/events`?) and favourites; profiles (`v1/account/`, `x-profile-id`)
-- [ ] Merge local progress and favourites into the account on first sign-in
-
-Exit: sign-in works on device; progress started on the web appears in the app.
+### Phase 7 — Account and sync — **Dropped (decision 2026-12-08)**
+No login. Auth0 sign-in, server sync and profiles are out of scope. Continue watching and favourites stay local-only (Room, Phase 3). The settings screen (`feature/settings`: about, licences, update check, playback prefs) is built with Phases 4–5 and 8–9. Phase numbers are kept unchanged so references stay valid.
 
 ### Phase 8 — Quality pass (M)
-- [ ] Performance: baseline profile (`benchmark/`), startup < 2 s on a 4K stick, scroll ≥ 55 fps, memory < 200 MB on 1 GB devices; image cache bounds
+- [ ] Performance: create `benchmark/` module, baseline profile, startup < 2 s on a 4K stick, scroll ≥ 55 fps, memory < 200 MB on the Fire TV Stick Lite (1 GB); image cache bounds
 - [ ] Accessibility: VoiceView/TalkBack labels on every focusable, caption styling respects system settings, focus visible at 3 m, no colour-only state
 - [ ] Resilience: offline screen, retry with backoff, process-death restore, low-memory trim
 - [ ] Crash/ANR reporting: local log export only (no third-party trackers by default)
-- [ ] fr-CA copy review; licences screen
+- [ ] fr-CA copy review; licences screen (in `feature/settings`)
 
 ### Phase 9 — Release (S)
 - [ ] Release signing via env/CI secrets; R8 with keep rules for kotlinx.serialization/Retrofit; reproducible versioning from git tags
 - [ ] `release.yml`: tag → build → test → sign → GitHub Release with APK + checksum + changelog
-- [ ] In-app updater: check the latest release, show changelog, download the APK, hand it to the package installer (`REQUEST_INSTALL_PACKAGES`)
-- [ ] README: install via the *Downloader* app or `adb install`; supported devices list (Fire OS 6+, not Vega)
+- [ ] In-app updater (the only distribution channel besides manual install): check the latest release, show changelog, download the APK, hand it to the package installer (`REQUEST_INSTALL_PACKAGES`)
+- [ ] README: install via the *Downloader* app or `adb install`; supported devices list (Fire OS 7+, not Vega)
 
 ### Phase 10 — Maintenance (ongoing)
 - [ ] `nightly.yml`: `tools/zapp_config.py` for the newest official version → diff against docs → open an issue on drift; opt-in live fixture smoke test
@@ -203,7 +201,7 @@ Exit: sign-in works on device; progress started on the web appears in the app.
 | Unit | JUnit 4, kotlinx-coroutines-test, Turbine, Truth | container, every CI push | required |
 | Fixture/contract | committed JSON fixtures + MockWebServer | container, CI | required |
 | UI (JVM) | Compose UI test on Robolectric, TV qualifiers, key-event focus tests | container, CI | required |
-| Screenshot | Roborazzi goldens (1920×1080 TV) | container, CI (`verifyRoborazziDebug`) | required |
+| Screenshot | Roborazzi goldens (1920×1080 TV) | container, CI (`verifyRoborazziDebug`, part of `ciCheck`) | required |
 | Instrumented | AndroidX Test + Compose test on Android TV emulators | CI matrix | required on PRs to `main` |
 | Performance | Macrobenchmark, baseline profile | CI emulator (API 30) and device before release | release |
 | Live smoke | `TQ_LIVE=1 :core:network:liveTest` + `capture_fixtures.py` diff | nightly / manual (with permission) | informational |
@@ -211,7 +209,7 @@ Exit: sign-in works on device; progress started on the web appears in the app.
 
 ### 5.2 What must be tested (acceptance per area)
 - **Parsing**: every fixture parses; unknown entry types, missing images and null fields degrade gracefully; a golden mapping test per screen feed.
-- **Headers**: every applicaster call carries `platform` and `languageLocale`; the token is sent only when signed in and never logged.
+- **Headers**: every applicaster call carries `platform` and `languageLocale`; no auth token is sent (no login).
 - **Focus**: initial focus on each screen, D-pad edges don't trap focus, back restores focus, long rails keep the focused card visible.
 - **Player**: source selection (HLS > DASH, DRM only when required), resume position, next-episode logic, ad-break rules (no seeking past mid-roll if SSAI marks it), error mapping.
 - **Live/EPG**: now/next at boundaries, DST transitions, day roll-over, empty schedule.
@@ -226,7 +224,7 @@ Exit: sign-in works on device; progress started on the web appears in the app.
 
 | Environment | Status | Use |
 |---|---|---|
-| Claude Code cloud container | JDK 21, Gradle 8.14, Android SDK in 13 s (`android-sdk-setup`); **no `/dev/kvm`, so no emulator** | Build, unit, Robolectric, Roborazzi, lint |
+| Claude Code cloud container | JDK 21, Gradle 9.9.3 (wrapper), Android SDK in 13 s (`android-sdk-setup`); **no `/dev/kvm`, so no emulator** | Build, unit, Robolectric, Roborazzi, lint |
 | GitHub Actions `ubuntu-latest` | KVM available; `reactivecircus/android-emulator-runner` | Instrumented tests, baseline profiles |
 | Local machine (yours) | Android Studio or cmdline `emulator` | Manual UI checks before a device is at hand |
 | Real Fire TV | adb over Wi-Fi (`tv.sh connect`) | Playback, DRM, geo, remote, VoiceView, performance |
@@ -235,12 +233,11 @@ Exit: sign-in works on device; progress started on the web appears in the app.
 
 | API | System image | Represents |
 |---|---|---|
-| 25 | `system-images;android-25;android-tv;x86` | Fire OS 6 (Fire TV Stick 2nd gen, 1 GB RAM) — lowest supported |
-| 28 | `system-images;android-28;android-tv;x86` | Fire OS 7 (Stick 3rd gen / Lite / 4K) |
+| 28 | `system-images;android-28;android-tv;x86` | Fire OS 7 (Stick 3rd gen / Lite / 4K) — lowest supported |
 | 30 | `system-images;android-30;android-tv;x86` | Fire OS 8 (4K Max 2nd gen, 4K Plus 2025) |
 | 34 | `system-images;android-34;android-tv;x86` | Fire OS 14 (2026 Fire TV-licensed TVs) |
 
-Emulator profile: `tv_1080p` device, 2 GB RAM (and a 1 GB run on API 25 to catch memory issues), animations off for tests.
+Emulator profile: `tv_1080p` device, 2 GB RAM (and a 1 GB run on API 28 to mimic the Stick Lite and catch memory issues), animations off for tests.
 
 Local emulator on your machine:
 ```bash
@@ -254,16 +251,16 @@ Android TV AVDs. The *Vega Virtual Device* simulator exists only for Vega apps a
 is irrelevant to this Android app.
 
 **Real devices to cover** (minimum): one Fire OS 7 stick (Lite or 3rd gen) and
-one Fire OS 8 stick (4K Max/Plus). A Fire OS 6 stick if `minSdk 25` is kept.
+one Fire OS 8 stick (4K Max/Plus). The Fire TV Stick Lite (Fire OS 7, 1 GB RAM) is the low-memory reference device.
 
 ## 7. Build, CI and release
 
-- **Gradle**: wrapper pinned (8.14+), Kotlin DSL, `gradle/libs.versions.toml`, convention plugins in `build-logic/`, configuration cache + build cache on, JDK 21 toolchain.
+- **Gradle**: wrapper pinned (9.9.3), Kotlin DSL, `gradle/libs.versions.toml`, convention plugins in `build-logic/`, configuration cache + build cache on, JDK 21 toolchain.
 - **Variants**: `debug` (`.debug` suffix, StrictMode, verbose network logs with the token redacted, debug menu to override `platform`/API flavour) and `release` (R8 full mode, shrink resources, signing from env).
 - **Versioning**: `versionName` from the git tag (`v1.2.3`), `versionCode = major*10000 + minor*100 + patch`.
 - **Workflows**:
-  - `ci.yml` (push/PR): build + unit + Robolectric + Roborazzi verify + lint/detekt/ktlint + Kover, upload the debug APK and screenshot diffs on failure.
-  - `emulator.yml` (PR to main, nightly): API 25/28/30/34 matrix, `connectedDebugAndroidTest`, upload screenshots and logcat.
+  - `ci.yml` (push/PR): single entry point `./gradlew ciCheck` (assemble debug + unit/Robolectric tests + Roborazzi verify + lint + ktlint + detekt), plus Kover; upload the debug APK and screenshot diffs on failure.
+  - `emulator.yml` (PR to main, nightly): API 28/30/34 matrix, `connectedDebugAndroidTest`, upload screenshots and logcat.
   - `nightly.yml`: Zapp config drift + optional live fixture smoke; opens an issue on change.
   - `release.yml` (tag): full test, signed release APK, SHA-256, GitHub Release.
 - **Secrets**: keystore base64 + passwords in GitHub Actions secrets; nothing signing-related in the repo.
@@ -273,8 +270,8 @@ one Fire OS 8 stick (4K Max/Plus). A Fire OS 6 stick if `minSdk 25` is kept.
 | Skill | Purpose | Verified |
 |---|---|---|
 | `android-sdk-setup` | Install the SDK in the container; what can and cannot run here | ✅ ran (13 s) |
-| `firetv-build-test` | Gradle loop, test lanes, CI emulator matrix, `tv.sh` to drive emulator/Fire TV (connect, install, keys, screenshots, logs) | script syntax-checked; Gradle tasks arrive in Phase 0 |
-| `teleqc-api` | Endpoint map, headers, refresh config, capture fixtures, pitfalls (geo, tokens) | `zapp_config.py` ✅; `capture_fixtures.py` not run yet (needs permission) |
+| `firetv-build-test` | `./gradlew ciCheck` loop, test lanes, CI emulator matrix, `tv.sh` to drive emulator/Fire TV (connect, install, keys, screenshots, logs) | script syntax-checked; Gradle tasks arrive in Phase 0 |
+| `teleqc-api` | Endpoint map, headers, refresh config, capture fixtures, pitfalls (geo, tokens; Auth0 is reference only) | `zapp_config.py` ✅; `capture_fixtures.py` not run yet (needs permission) |
 | `apk-analysis` | Re-analyse a new official APK and diff the remote config | ✅ ran on 4.0.9 |
 
 To add later if useful: `release` (cut a version end to end) once `release.yml` exists.
@@ -286,18 +283,24 @@ To add later if useful: `release` (cut a version end to end) once `release.yml` 
 | Playback geo-blocked outside Canada | CI/cloud can't verify real streams | Local test streams in CI; real-stream checks on a device in Québec |
 | Live streams need a token we can't obtain | No live TV | Phase 2 spike first; decompile the token path; fallback: link out to the web player |
 | `tv/` feeds require `signedDeviceInfoToken` | Can't use TV feeds | Use `mobile/` feeds (no token) with our own TV layouts |
-| Widevine/DRM issues on old sticks | Some titles fail | Test Fire OS 6/7 early; raise minSdk if needed |
+| Widevine/DRM issues on old sticks | Some titles fail | Test on the Fire OS 7 Stick Lite early |
 | API changes without notice | App breaks | Fixture contract tests, nightly drift job, defensive parsing, remote-config-free design |
-| Auth0 device flow disabled for this client | No TV sign-in | Local-only progress/favourites in v1; phone-assisted PKCE later |
-| Terms of use / trademarks | Takedown | Personal/unofficial use, keep ads, no DRM circumvention, distinct name/icon, ask Télé-Québec before any store listing |
+| Terms of use / trademarks | Takedown | Personal/unofficial use, keep ads, no DRM circumvention, distinct name/icon, any store listing would need Télé-Québec's permission (out of scope) |
 | Vega OS replacing Fire OS on new sticks | Shrinking audience | Out of scope now; revisit with React Native for Vega if needed |
-| Maven Central 429 via proxy | Slow/failed builds in the container | Gradle cache, `--no-parallel` retries, Google Maven first in repository order |
+| Maven Central 429 (rate limit) via the cloud container proxy | Slow/failed builds in the container | **Mitigated**: `settings.gradle.kts` lists Google's Maven Central mirror `https://maven-central.storage-download.googleapis.com/maven2/` first, then `mavenCentral()` as fallback; Gradle cache |
 
-## 10. Decisions needed from you
+## 10. Decisions log
 
-1. **Lowest device**: keep Fire OS 6 (`minSdk 25`, 1 GB sticks) or start at Fire OS 7 (`minSdk 28`)?
-2. **Distribution**: personal sideload via GitHub Releases only, or aim for the Amazon Appstore later (requires Télé-Québec's permission)?
-3. **Accounts**: is sign-in needed for v1.0, or is local continue watching enough?
-4. **Name / package / icon**: `better-teleqc` / `ca.betterteleqc.tv` OK? It shouldn't use Télé-Québec's logo.
-5. **Live API calls** from these sessions for fixture capture (Phase 1): approve them, or run `tools/capture_fixtures.py` yourself and commit the output.
-6. **Test hardware**: which Fire TV model(s) and Fire OS versions do you have?
+| # | Decision | Date | Consequence |
+|---|---|---|---|
+| 1 | Lowest device: **Fire OS 7** (`minSdk 28`); Fire OS 6 / API 25 dropped | 2026-12-08 | CI matrix API 28/30/34; Fire TV Stick Lite (1 GB) is the low-memory reference |
+| 2 | Distribution: **sideload only** (signed APKs on GitHub Releases + in-app update check) | 2026-12-08 | No Amazon Appstore work |
+| 3 | **No login**: no Auth0, no sync, no profiles; Phase 7 dropped; `feature/account` replaced by `feature/settings` | 2026-12-08 | Progress and favourites local-only (Room) |
+
+Still open:
+
+| # | Question | Status |
+|---|---|---|
+| 4 | Name / package / icon: `better-teleqc` / `ca.betterteleqc.tv`, no Télé-Québec logo | Assumed OK until told otherwise |
+| 5 | Live API calls from these sessions for fixture capture (Phase 1): approve, or run `tools/capture_fixtures.py` yourself and commit the output | Open |
+| 6 | Test hardware: which Fire TV model(s) and Fire OS versions you have | Open |
