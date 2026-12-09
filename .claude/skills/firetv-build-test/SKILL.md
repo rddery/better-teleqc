@@ -74,6 +74,12 @@ Test rules that keep this suite trustworthy:
 | 30 | Fire OS 8 (most current sticks); also used for baseline profiles |
 | 34 | Fire OS 14 (2026 TVs) |
 
+The emulators cold-boot (`-no-snapshot`): a resumed AVD snapshot keeps the clock it was saved with, and TLS to
+Brightcove then fails with `SSLHandshakeException: Chain validation failed` (seen on API 28/34; the API 34
+android-tv image cannot be rooted to reset the clock). `emulator-run.sh` prints `Clock: runner …, emulator …`.
+The workflow runs on PRs, nightly and by hand:
+`gh api -X POST repos/rddery/better-teleqc/actions/workflows/emulator.yml/dispatches -f ref=main`.
+
 Amazon ships no Fire OS emulator; Android TV images are the closest stand-in.
 Fire-only behaviour (Amazon launcher, `amazon.hardware.fire_tv` feature, VoiceView,
 the remote's menu key) is checked on a real device. Vega OS sticks (Fire TV Stick 4K

@@ -63,28 +63,16 @@ jobs:
       - name: Make scripts executable
         run: chmod +x ./gradlew .github/scripts/emulator-run.sh
 
+      # Only the AVD itself is cached. No snapshot: a resumed snapshot keeps the clock it was saved with (days
+      # behind), which breaks TLS to real hosts, and the android-tv API 34 image cannot be rooted to fix the
+      # clock. A cold boot takes the runner's time.
       - name: AVD cache
         uses: actions/cache@v4
-        id: avd-cache
         with:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-tv-${{ matrix.api-level }}
-
-      - name: Create AVD and generate snapshot for caching
-        if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api-level }}
-          target: android-tv
-          arch: x86
-          profile: tv_1080p
-          ram-size: 2048M
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: false
-          script: echo "Generated AVD snapshot for caching."
+          key: avd-tv-cold-${{ matrix.api-level }}
 
       - name: Run instrumented tests
         uses: reactivecircus/android-emulator-runner@v2
@@ -96,7 +84,7 @@ jobs:
           ram-size: 2048M
           force-avd-creation: false
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: .github/scripts/emulator-run.sh ${{ matrix.api-level }}
 
       - name: Upload reports

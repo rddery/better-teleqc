@@ -6,8 +6,9 @@
 set +e
 api="${1:?api level required}"
 
-# The AVD boots from a cached snapshot and resumes with the snapshot's clock (a day or more behind), so TLS
-# certificates issued since then fail with "Chain validation failed". Set the guest clock from the runner's.
+# Live playback tests talk to real hosts over TLS, so the emulator clock must be right ("Chain validation
+# failed" otherwise). The workflow cold-boots (no snapshot) for that; this also sets the clock where the image
+# allows root, and warns if the two still differ.
 sync_clock() {
   adb root >/dev/null 2>&1 || true
   adb wait-for-device
