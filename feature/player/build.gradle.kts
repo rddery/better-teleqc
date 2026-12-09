@@ -11,4 +11,7 @@ dependencies {
     testImplementation(project(":core:network"))
     testImplementation(libs.media3.test.utils)
     testImplementation(libs.media3.test.utils.robolectric)
+    // PlayerEndToEndTest: fakes and the bundled local DASH stream (TestStream).
+    androidTestImplementation(project(":core:testing"))
+    androidTestImplementation(libs.truth)
 }
