@@ -1,6 +1,10 @@
 package ca.betterteleqc.tv.core.testing
 
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
@@ -30,3 +34,12 @@ fun ComposeContentTestRule.pressDpadDown() = pressDpad(Key.DirectionDown)
 fun ComposeContentTestRule.pressDpadUp() = pressDpad(Key.DirectionUp)
 
 fun ComposeContentTestRule.pressDpadCenter() = pressDpad(Key.DirectionCenter)
+
+/**
+ * Asserts that this node or something inside it has focus. Cards are tagged on their container (image + title)
+ * while the focusable is the image card inside, so use this rather than `assertIsFocused()` for cards.
+ */
+fun SemanticsNodeInteraction.assertFocusWithin(): SemanticsNodeInteraction =
+    assert(
+        isFocused() or hasAnyDescendant(isFocused()),
+    )

@@ -15,6 +15,15 @@ sealed interface DataError {
     data object Parse : DataError
 }
 
+/**
+ * A load failed with [error]. Thrown by the data layer's suspend functions; screens catch this type only and
+ * never see the HTTP or parsing library underneath.
+ */
+open class DataException(
+    val error: DataError,
+    cause: Throwable? = null,
+) : Exception("Data request failed: $error", cause)
+
 /** State of a screen's data: cached content stays on screen while it refreshes or if the refresh fails. */
 sealed interface LoadState<out T> {
     data object Loading : LoadState<Nothing>

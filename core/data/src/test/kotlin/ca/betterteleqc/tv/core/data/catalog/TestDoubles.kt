@@ -2,17 +2,11 @@ package ca.betterteleqc.tv.core.data.catalog
 
 import ca.betterteleqc.tv.core.data.cache.CachedFeed
 import ca.betterteleqc.tv.core.data.cache.FeedCache
-import ca.betterteleqc.tv.core.data.personal.FavoritesRepository
-import ca.betterteleqc.tv.core.data.personal.ProgressRepository
 import ca.betterteleqc.tv.core.model.DataError
-import ca.betterteleqc.tv.core.model.Favorite
-import ca.betterteleqc.tv.core.model.PlaybackProgress
 import ca.betterteleqc.tv.core.network.TeleQcJson
 import ca.betterteleqc.tv.core.network.applicaster.ApplicasterException
 import ca.betterteleqc.tv.core.network.applicaster.FeedFetcher
 import ca.betterteleqc.tv.core.testing.Fixtures
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
@@ -120,59 +114,5 @@ class MutableClock(
 
     fun advance(by: Duration) {
         now = now.plus(by.toJavaDuration())
-    }
-}
-
-class FakeProgressRepository : ProgressRepository {
-    val items = MutableStateFlow<List<PlaybackProgress>>(emptyList())
-
-    override fun observe(videoId: String): Flow<PlaybackProgress?> =
-        items.map { list ->
-            list.firstOrNull {
-                it.video.videoId ==
-                    videoId
-            }
-        }
-
-    override fun continueWatching(limit: Int): Flow<List<PlaybackProgress>> = items.map { it.take(limit) }
-
-    override suspend fun save(progress: PlaybackProgress) {
-        items.value = listOf(progress) + items.value.filterNot { it.video == progress.video }
-    }
-
-    override suspend fun remove(videoId: String) {
-        items.value = items.value.filterNot { it.video.videoId == videoId }
-    }
-
-    override suspend fun clear() {
-        items.value = emptyList()
-    }
-}
-
-class FakeFavoritesRepository : FavoritesRepository {
-    val items = MutableStateFlow<List<Favorite>>(emptyList())
-
-    override fun favorites(): Flow<List<Favorite>> = items
-
-    override fun isFavorite(productSlug: String): Flow<Boolean> =
-        items.map { list ->
-            list.any {
-                it.productSlug ==
-                    productSlug
-            }
-        }
-
-    override suspend fun add(favorite: Favorite) {
-        items.value = listOf(favorite) + items.value.filterNot { it.productSlug == favorite.productSlug }
-    }
-
-    override suspend fun remove(productSlug: String) {
-        items.value = items.value.filterNot { it.productSlug == productSlug }
-    }
-
-    override suspend fun toggle(favorite: Favorite): Boolean {
-        val present = items.value.any { it.productSlug == favorite.productSlug }
-        if (present) remove(favorite.productSlug) else add(favorite)
-        return !present
     }
 }

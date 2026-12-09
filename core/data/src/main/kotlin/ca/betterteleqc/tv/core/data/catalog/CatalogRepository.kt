@@ -13,8 +13,7 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * The Télé-Québec catalogue. Flows follow stale-while-revalidate ([LoadState]); `forceRefresh` goes to the
- * network first (retry, pull to refresh). Suspend functions throw
- * [ca.betterteleqc.tv.core.network.applicaster.ApplicasterException].
+ * network first (retry, pull to refresh). Suspend functions throw [ca.betterteleqc.tv.core.model.DataException].
  */
 interface CatalogRepository {
     /** Hero carousel and rails; the local "Continuer à regarder" and "Mes favoris" rails update live. */

@@ -16,6 +16,9 @@ internal class RoomProgressRepository
         override fun continueWatching(limit: Int): Flow<List<PlaybackProgress>> =
             dao.observeAll().map { rows -> continueWatching(rows.map { it.toModel() }, limit) }
 
+        override fun forProduct(productSlug: String): Flow<List<PlaybackProgress>> =
+            dao.observeProduct(productSlug).map { rows -> rows.map { it.toModel() } }
+
         override suspend fun save(progress: PlaybackProgress) = dao.upsert(progress.toEntity())
 
         override suspend fun remove(videoId: String) = dao.delete(videoId)

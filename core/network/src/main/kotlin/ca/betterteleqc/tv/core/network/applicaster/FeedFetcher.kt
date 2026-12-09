@@ -1,13 +1,14 @@
 package ca.betterteleqc.tv.core.network.applicaster
 
 import ca.betterteleqc.tv.core.model.DataError
+import ca.betterteleqc.tv.core.model.DataException
 import okhttp3.HttpUrl
 
-/** Thrown by the network layer with the [DataError] the UI should show. */
+/** Thrown by the network layer with the [DataError] the UI should show; screens catch it as [DataException]. */
 class ApplicasterException(
-    val error: DataError,
+    error: DataError,
     cause: Throwable? = null,
-) : Exception("Applicaster request failed: $error", cause)
+) : DataException(error, cause)
 
 /**
  * Fetches a feed body as text. Bodies are cached as text by core:data and parsed on read, so the cache survives

@@ -1,5 +1,6 @@
 package ca.betterteleqc.tv.core.designsystem
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.dp
 
 /**
@@ -9,4 +10,7 @@ import androidx.compose.ui.unit.dp
 object TvSafeArea {
     val horizontal = 48.dp
     val vertical = 27.dp
+
+    /** Content padding for a full-width horizontal list: inset at both ends, room above/below for focus scale. */
+    val rowPadding = PaddingValues(horizontal = horizontal, vertical = 12.dp)
 }

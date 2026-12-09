@@ -31,6 +31,10 @@ internal interface PlaybackProgressDao {
     @Query("SELECT * FROM playback_progress ORDER BY updated_at_ms DESC, video_id")
     fun observeAll(): Flow<List<PlaybackProgressEntity>>
 
+    /** One show's rows (its episodes), most recently updated first. */
+    @Query("SELECT * FROM playback_progress WHERE product_slug = :productSlug ORDER BY updated_at_ms DESC, video_id")
+    fun observeProduct(productSlug: String): Flow<List<PlaybackProgressEntity>>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(entity: PlaybackProgressEntity)
 

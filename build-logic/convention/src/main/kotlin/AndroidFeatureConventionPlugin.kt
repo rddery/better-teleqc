@@ -11,6 +11,8 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
         dependencies {
             add("implementation", project(":core:model"))
             add("implementation", project(":core:designsystem"))
+            // Repositories (CatalogRepository, LiveRepository, progress, favourites) and RefreshableLoad.
+            add("implementation", project(":core:data"))
             add("implementation", libs.lib("androidx-lifecycle-runtime-compose"))
             add("implementation", libs.lib("androidx-lifecycle-viewmodel-compose"))
             add("implementation", libs.lib("androidx-hilt-navigation-compose"))

@@ -17,6 +17,8 @@ import ca.betterteleqc.tv.core.network.TeleQcJson
 import ca.betterteleqc.tv.core.network.applicaster.ApplicasterException
 import ca.betterteleqc.tv.core.network.applicaster.ApplicasterParser
 import ca.betterteleqc.tv.core.network.applicaster.ApplicasterUrls
+import ca.betterteleqc.tv.core.testing.FakeFavoritesRepository
+import ca.betterteleqc.tv.core.testing.FakeProgressRepository
 import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterIsInstance

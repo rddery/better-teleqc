@@ -14,6 +14,12 @@ interface ProgressRepository {
      */
     fun continueWatching(limit: Int = DEFAULT_LIMIT): Flow<List<PlaybackProgress>>
 
+    /**
+     * Every saved position of one show (progress bars on its episodes, the Resume button), most recently
+     * updated first, finished ones included.
+     */
+    fun forProduct(productSlug: String): Flow<List<PlaybackProgress>>
+
     suspend fun save(progress: PlaybackProgress)
 
     suspend fun remove(videoId: String)

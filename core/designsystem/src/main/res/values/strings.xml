@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ds_retry">Réessayer</string>
+    <string name="ds_see_all">Voir tout</string>
+    <string name="ds_error_network_title">Pas de connexion</string>
+    <string name="ds_error_network_message">Vérifiez la connexion Internet de l\'appareil, puis réessayez.</string>
+    <string name="ds_error_not_found_title">Contenu introuvable</string>
+    <string name="ds_error_not_found_message">Ce contenu n\'est plus offert.</string>
+    <string name="ds_error_server_title">Service indisponible</string>
+    <string name="ds_error_server_message">Le service de Télé-Québec ne répond pas pour le moment (erreur %1$d). Réessayez dans quelques minutes.</string>
+    <string name="ds_error_parse_title">Contenu illisible</string>
+    <string name="ds_error_parse_message">La réponse du service est inattendue. Réessayez plus tard.</string>
+    <string name="ds_stale_notice">Hors ligne · contenu enregistré</string>
+    <string name="ds_loading">Chargement</string>
+    <string name="ds_progress">%1$d %% vu</string>
+</resources>
