@@ -11,21 +11,29 @@ import ca.betterteleqc.tv.core.model.RailStyle
 import ca.betterteleqc.tv.core.model.Tile
 import ca.betterteleqc.tv.core.model.TileKind
 
+/** Titles of the on-device rails, as the official app names its logged-in ones. */
+internal const val CONTINUE_WATCHING_TITLE = "Continuer à regarder"
+internal const val FAVORITES_TITLE = "Mes favoris"
+
 /**
- * Fills the local placeholders planned where the CMS puts its logged-in blocks; a local rail with nothing in it
- * is removed rather than shown empty.
+ * The on-device rails shown at the top of Home: Continue watching, then Favourites. They are owned by the app,
+ * not placed by the CMS (whose personal blocks need a login), so they stay one press away and survive any CMS
+ * layout change. A rail with nothing in it is left out rather than shown empty.
  */
-internal fun List<Rail>.fillLocalRails(
+internal fun localRails(
     progress: List<PlaybackProgress>,
     favorites: List<Favorite>,
 ): List<Rail> =
-    mapNotNull { rail ->
-        when (rail.style) {
-            RailStyle.ContinueWatching -> rail.copy(tiles = progress.map { it.toTile() })
-            RailStyle.Favorites -> rail.copy(tiles = favorites.map { it.toTile() })
-            else -> rail
-        }.takeIf { it.tiles.isNotEmpty() }
-    }
+    listOfNotNull(
+        localRail(RailStyle.ContinueWatching, CONTINUE_WATCHING_TITLE, progress.map { it.toTile() }),
+        localRail(RailStyle.Favorites, FAVORITES_TITLE, favorites.map { it.toTile() }),
+    )
+
+private fun localRail(
+    style: RailStyle,
+    title: String,
+    tiles: List<Tile>,
+): Rail? = if (tiles.isEmpty()) null else Rail(id = style.name, title = title, style = style, tiles = tiles)
 
 /**
  * Images saved with local items are CMS renditions chosen when saving: 496×279 landscape and 315×473 poster,

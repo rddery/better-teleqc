@@ -10,13 +10,15 @@ import ca.betterteleqc.tv.core.model.TilePage
 import ca.betterteleqc.tv.core.network.applicaster.EntryDto
 import ca.betterteleqc.tv.core.network.applicaster.FeedDto
 
-/** `preset_name` → style; null means "do not show this block" (the promotional CTA needs a login). */
+/**
+ * `preset_name` → style; null means "do not show this block". The promotional CTA and the personal blocks
+ * (`user_viewed_products_strip`, `user_favorite_products_strip`) only have content for a logged-in account; the
+ * app has no login and shows its own on-device rails instead (see [localRails]).
+ */
 internal fun railStyleOf(preset: String?): RailStyle? {
     val name = preset.orEmpty().removeSuffix("_section")
     return when {
-        name == "promotional_cta" -> null
-        name == "user_viewed_products_strip" -> RailStyle.ContinueWatching
-        name == "user_favorite_products_strip" -> RailStyle.Favorites
+        name in LoginOnlyPresets -> null
         name.startsWith("strip_featured") -> RailStyle.Featured
         name == "strip_portrait" -> RailStyle.Posters
         name == "strip_landscape_large" -> RailStyle.LandscapeLarge
@@ -27,6 +29,8 @@ internal fun railStyleOf(preset: String?): RailStyle? {
         else -> RailStyle.LandscapeMedium
     }
 }
+
+private val LoginOnlyPresets = setOf("promotional_cta", "user_viewed_products_strip", "user_favorite_products_strip")
 
 /** A rail, or null if none of its entries is a card. */
 internal fun FeedDto<EntryDto>.toRail(

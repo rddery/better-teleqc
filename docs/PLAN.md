@@ -29,7 +29,7 @@ startup.
 - Home, Browse (*Parcourir*), sections (incl. *Jeunesse*), series → seasons → episodes, movies, search.
 - VOD playback: resume, next-episode autoplay, subtitles, described video / audio tracks where available.
 - Live channels (Télé-Québec, Jeunesse) with a now/next guide.
-- No login, no account: continue watching and favourites are kept locally (Room).
+- No login, no account: continue watching and favourites are kept locally (Room) and shown as app-owned rails at the top of Home; the CMS login-only blocks are skipped.
 - Fully D-pad driven, French (fr-CA) UI, readable from 3 m, starts in under 2 s on a Fire TV Stick 4K.
 - Server-side ads are kept as delivered. The app is a better client, not an ad blocker.
 

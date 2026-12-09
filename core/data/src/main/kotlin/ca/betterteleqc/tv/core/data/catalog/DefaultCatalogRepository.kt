@@ -40,7 +40,7 @@ internal class DefaultCatalogRepository
         override fun home(forceRefresh: Boolean): Flow<LoadState<HomeContent>> {
             val remote = staleWhileRevalidate(forceRefresh) { policy -> loadHome(policy) }.flowOn(dispatcher)
             return combine(remote, progress.continueWatching(), favorites.favorites()) { state, watching, favs ->
-                state.map { home -> home.copy(rails = home.rails.fillLocalRails(watching, favs)) }
+                state.map { home -> home.copy(rails = localRails(watching, favs) + home.rails) }
             }
         }
 

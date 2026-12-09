@@ -78,7 +78,8 @@ commit the output, or to export a HAR from the official app through a proxy
   a trailing untitled `collection` with a slug is the "Voir tout" link
   (`Rail.seeAll`), a `strip_featured_*_banner` block is the header of the next
   `*_grid` block, showcase `onglet-section*` entries are tabs, personal
-  `user_*_strip` blocks are empty and replaced by local rails. Only the
+  `user_*_strip` blocks are empty and skipped (the app puts its own on-device
+  Continue watching / Favourites rails at the top of Home). Only the
   product-set grid paginates (`next`, 302 from `pages/product-set/grid`).
 - Data-layer tests serve fixtures by URL through `FixtureBackend`
   (`core/data/src/test/.../catalog/TestDoubles.kt`), built from both

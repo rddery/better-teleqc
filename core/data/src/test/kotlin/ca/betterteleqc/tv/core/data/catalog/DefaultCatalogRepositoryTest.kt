@@ -95,7 +95,7 @@ class DefaultCatalogRepositoryTest {
         }
 
     @Test
-    fun `home fills the local rails where the CMS puts its logged-in blocks and updates them live`() =
+    fun `home starts with the on-device rails, whatever the CMS layout, and updates them live`() =
         scope.runTest {
             repo.home().test {
                 var home = awaitReady()
@@ -113,9 +113,10 @@ class DefaultCatalogRepositoryTest {
                     ),
                 )
                 home = awaitReady()
-                assertThat(home.rails[1].style).isEqualTo(RailStyle.ContinueWatching)
-                assertThat(home.rails[1].title).isEqualTo("Continuer à regarder")
-                val tile = home.rails[1].tiles.single()
+                assertThat(home.rails[0].style).isEqualTo(RailStyle.ContinueWatching)
+                assertThat(home.rails[0].title).isEqualTo("Continuer à regarder")
+                assertThat(home.rails[1].title).isEqualTo("Ciné-cadeau")
+                val tile = home.rails[0].tiles.single()
                 assertThat(tile.destination).isEqualTo(Destination.Play(VideoRef("ref:100771740")))
                 assertThat(tile.progress).isWithin(0.01f).of(10f / 45f)
                 assertThat(
@@ -132,8 +133,10 @@ class DefaultCatalogRepositoryTest {
                 val favs = home.rails.single { it.style == RailStyle.Favorites }
                 assertThat(favs.title).isEqualTo("Mes favoris")
                 assertThat(favs.tiles.single().destination).isEqualTo(Destination.Product("epique"))
-                // CMS position: after the three landscape-medium blocks that precede it (two are not captured).
-                assertThat(home.rails.indexOf(favs)).isEqualTo(5)
+                // Right under Continue watching, above every CMS rail.
+                assertThat(home.rails.indexOf(favs)).isEqualTo(1)
+                assertThat(home.rails.drop(2).map { it.style })
+                    .containsNoneOf(RailStyle.ContinueWatching, RailStyle.Favorites)
                 cancelAndIgnoreRemainingEvents()
             }
         }

@@ -126,7 +126,9 @@ host and base path.
   showcase `Banner`; `showcase` product-set entries of type
   `onglet-section-en-vedette` / `onglet-section` are tabs, not tiles.
 - `user_viewed_products_strip` / `user_favorite_products_strip` are empty
-  without login; the app fills them from local Room data at the same position.
+  without login and are skipped. The app shows its own on-device rails
+  ("Continuer à regarder", then "Mes favoris", from Room) at the top of Home,
+  independent of where the CMS places its personal blocks.
 - `promotional_cta` is always empty: skipped.
 
 ```json

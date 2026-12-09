@@ -12,20 +12,12 @@ import kotlinx.coroutines.coroutineScope
 import okhttp3.HttpUrl
 import javax.inject.Inject
 
-/** What to draw for one entry of a page, before anything is fetched. */
-internal sealed interface PlannedRail {
-    /** A CMS block; [headerUrl] is the `&type=banner` half of a featured block. */
-    data class Remote(
-        val url: HttpUrl,
-        val style: RailStyle,
-        val headerUrl: HttpUrl? = null,
-    ) : PlannedRail
-
-    /** A logged-in block the app fills from the device instead. */
-    data class Local(
-        val style: RailStyle,
-    ) : PlannedRail
-}
+/** A CMS block to fetch, before anything is fetched; [headerUrl] is the `&type=banner` half of a featured block. */
+internal data class PlannedRail(
+    val url: HttpUrl,
+    val style: RailStyle,
+    val headerUrl: HttpUrl? = null,
+)
 
 /**
  * Turns a page (`entry[]` of `{feed_url, preset_name}`) into rails: plans them, fetches the blocks in parallel
@@ -57,10 +49,9 @@ internal class PageAssembler
             val url = urls.feed(block.feedUrl)
             return when {
                 style == null -> null
-                style == RailStyle.ContinueWatching || style == RailStyle.Favorites -> PlannedRail.Local(style)
                 // A banner is drawn on top of the grid that follows it; alone it leads nowhere.
                 url == null || block.isBanner() -> null
-                else -> PlannedRail.Remote(url, style, headerUrl = precedingBanner.takeIf { block.isFeaturedGrid() })
+                else -> PlannedRail(url, style, headerUrl = precedingBanner.takeIf { block.isFeaturedGrid() })
             }
         }
 
@@ -71,9 +62,8 @@ internal class PageAssembler
             coroutineScope {
                 val planned = plan(blocks)
                 val results = planned.map { rail -> async { load(rail, policy) } }.awaitAll()
-                val remote = planned.indices.filter { planned[it] is PlannedRail.Remote }
                 val errors = results.mapNotNull { it.error }
-                if (remote.isNotEmpty() && remote.all { results[it].value == null } && errors.isNotEmpty()) {
+                if (results.isNotEmpty() && results.all { it.value == null } && errors.isNotEmpty()) {
                     throw ApplicasterException(errors.first())
                 }
                 Loaded(
@@ -87,27 +77,23 @@ internal class PageAssembler
             rail: PlannedRail,
             policy: ReadPolicy,
         ): Loaded<Rail?> =
-            when (rail) {
-                is PlannedRail.Local -> Loaded(localPlaceholder(rail.style), isStale = false)
-                is PlannedRail.Remote ->
-                    coroutineScope {
-                        val header =
-                            rail.headerUrl?.let { url ->
-                                async { optional(url, policy) { parser.feed(it).toBanner() } }
-                            }
-                        val body = optional(rail.url, policy) { parser.feed(it) }
-                        val headerResult = header?.await()
-                        Loaded(
-                            value =
-                                body.value?.toRail(
-                                    fallbackId = rail.url.encodedPath,
-                                    style = rail.style,
-                                    header = headerResult?.value,
-                                ),
-                            isStale = body.isStale || headerResult?.isStale == true,
-                            error = body.error ?: headerResult?.error,
-                        )
+            coroutineScope {
+                val header =
+                    rail.headerUrl?.let { url ->
+                        async { optional(url, policy) { parser.feed(it).toBanner() } }
                     }
+                val body = optional(rail.url, policy) { parser.feed(it) }
+                val headerResult = header?.await()
+                Loaded(
+                    value =
+                        body.value?.toRail(
+                            fallbackId = rail.url.encodedPath,
+                            style = rail.style,
+                            header = headerResult?.value,
+                        ),
+                    isStale = body.isStale || headerResult?.isStale == true,
+                    error = body.error ?: headerResult?.error,
+                )
             }
 
         /** A read whose failure is tolerated: no value, but the error is reported. */
@@ -134,18 +120,4 @@ internal class PageAssembler
                 it.startsWith("strip_featured") &&
                     it.contains("_grid")
             }
-
-        companion object {
-            const val CONTINUE_WATCHING_TITLE = "Continuer à regarder"
-            const val FAVORITES_TITLE = "Mes favoris"
-
-            /** Filled with local data by [fillLocalRails]; dropped there if the user has nothing yet. */
-            fun localPlaceholder(style: RailStyle): Rail =
-                Rail(
-                    id = style.name,
-                    title = if (style == RailStyle.ContinueWatching) CONTINUE_WATCHING_TITLE else FAVORITES_TITLE,
-                    style = style,
-                    tiles = emptyList(),
-                )
-        }
     }
