@@ -208,6 +208,9 @@ runs on the CI emulator matrix. Still to check on a real Fire TV: browsing speed
   carry-overs: captions, the SSAI ad break, resume after Home, Wi-Fi-off retry, 1 GB Stick Lite
 
 Exit: instrumented tests with a local test stream pass on the emulator; device checklist player section passes on a real Fire TV.
+Result: 447 JVM tests and 55 goldens (11 for the player) green in `ciCheck`; on the CI emulator matrix
+(API 28/30/34) `PlayerEndToEndTest` (4), `LocalStreamPlaybackTest` (6) and `LivePlaybackTest` (2) pass. Remaining for
+the exit: the device checklist player section on a real Fire TV.
 
 ### Phase 6 — Live TV and guide (M)
 - [ ] Channels row (Télé-Québec, Jeunesse) with now/next from `schedule/*`
