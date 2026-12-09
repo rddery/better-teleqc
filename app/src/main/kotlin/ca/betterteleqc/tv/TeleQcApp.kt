@@ -24,6 +24,7 @@ import ca.betterteleqc.tv.feature.home.HomeRoute
 import ca.betterteleqc.tv.feature.home.homeScreen
 import ca.betterteleqc.tv.feature.live.liveScreen
 import ca.betterteleqc.tv.feature.player.PlaybackLabRoute
+import ca.betterteleqc.tv.feature.player.PlayerRoute
 import ca.betterteleqc.tv.feature.player.playbackLabScreen
 import ca.betterteleqc.tv.feature.player.playerScreen
 import ca.betterteleqc.tv.feature.search.searchScreen
@@ -71,7 +72,12 @@ fun TeleQcApp(
                     appVersion = appVersion,
                     onOpenPlaybackLab = if (debugTools) ({ navController.navigate(PlaybackLabRoute) }) else null,
                 )
-                playerScreen(onBack = { navController.popBackStack() })
+                playerScreen(
+                    onBack = { navController.popBackStack() },
+                    onPlayNext = { route ->
+                        navController.navigate(route) { popUpTo<PlayerRoute> { inclusive = true } }
+                    },
+                )
                 if (debugTools) playbackLabScreen(onPlay = { navController.navigate(it) })
             }
         }
