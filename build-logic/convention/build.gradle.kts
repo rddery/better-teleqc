@@ -16,6 +16,7 @@ dependencies {
     compileOnly(libs.ktlint.gradle.plugin)
     compileOnly(libs.detekt.gradle.plugin)
     compileOnly(libs.roborazzi.gradle.plugin)
+    compileOnly(libs.kover.gradle.plugin)
 }
 
 gradlePlugin {
@@ -39,6 +40,10 @@ gradlePlugin {
         register("hilt") {
             id = "teleqc.hilt"
             implementationClass = "HiltConventionPlugin"
+        }
+        register("coverage") {
+            id = "teleqc.coverage"
+            implementationClass = "CoverageConventionPlugin"
         }
         register("jvmLibrary") {
             id = "teleqc.jvm.library"

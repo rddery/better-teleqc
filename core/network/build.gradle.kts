@@ -1,11 +1,12 @@
 plugins {
     id("teleqc.android.library")
     id("teleqc.hilt")
+    id("teleqc.coverage")
     alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
-    implementation(project(":core:model"))
+    api(project(":core:model"))
     api(libs.okhttp)
     api(libs.retrofit)
     api(libs.kotlinx.serialization.json)

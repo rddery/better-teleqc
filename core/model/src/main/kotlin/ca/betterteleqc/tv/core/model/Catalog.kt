@@ -1,0 +1,180 @@
+package ca.betterteleqc.tv.core.model
+
+import kotlin.time.Duration
+
+/** A Brightcove video as the CMS references it: `ref:<id>` or a numeric id, plus the SSAI ad configuration. */
+data class VideoRef(
+    val videoId: String,
+    val adConfigId: String? = null,
+)
+
+/** Where selecting a tile goes. */
+sealed interface Destination {
+    /** Show or film page (`root_product_slug`). */
+    data class Product(
+        val slug: String,
+    ) : Destination
+
+    /** Straight to the player (trailers, editorial clips, episodes). */
+    data class Play(
+        val video: VideoRef,
+    ) : Destination
+
+    /** Grid of a curated collection (`collection.slug`). */
+    data class ProductSet(
+        val slug: String,
+    ) : Destination
+
+    /** Section page such as Jeunesse or Films (`section.slug`). */
+    data class Showcase(
+        val slug: String,
+    ) : Destination
+}
+
+enum class TileKind { Series, Movie, Video, Collection, Section }
+
+/** "Play next" hand-off at the end of an episode: show the overlay at [showAt] and load [feedUrl]. */
+data class PlayNext(
+    val feedUrl: String,
+    val showAt: Duration?,
+)
+
+/** Any card on any rail, grid, search result or episode list. */
+data class Tile(
+    val id: String,
+    val kind: TileKind,
+    val title: String,
+    val destination: Destination,
+    val summary: String? = null,
+    /** Line under the title: "Bande-annonce", the episode title, "S2 Épisode 3"… */
+    val subtitle: String? = null,
+    val artwork: Artwork = Artwork.None,
+    /** Set when the tile can be played directly (films, episodes, clips) even if it opens a product page. */
+    val video: VideoRef? = null,
+    val productSlug: String? = null,
+    val seasonNumber: Int? = null,
+    val episodeNumber: Int? = null,
+    val seasonCount: Int? = null,
+    val duration: Duration? = null,
+    val genres: List<String> = emptyList(),
+    val ratingIconUrl: String? = null,
+    val subtitlesIconUrl: String? = null,
+    /** Short marketing label from the CMS ("Nouveau", "Dernière chance"…). */
+    val badge: String? = null,
+    /** Button text on hero tiles ("Regarder S19 Épisode 13"). */
+    val playLabel: String? = null,
+    /** Character tiles have a border colour (`#7A59DA`). */
+    val accentColor: String? = null,
+    val playNext: PlayNext? = null,
+    val trailerFeedUrl: String? = null,
+)
+
+/** How a rail is drawn, from the CMS `preset_name`. */
+enum class RailStyle {
+    Posters,
+    LandscapeLarge,
+    LandscapeMedium,
+    Editorial,
+    Sections,
+    Characters,
+
+    /** A banner (header) above a grid of tiles: `strip_featured_landscape_large_banner` + `_grid`. */
+    Featured,
+
+    /** Local: replaces the logged-in "recently viewed" block. */
+    ContinueWatching,
+
+    /** Local: replaces the logged-in "favorites" block. */
+    Favorites,
+}
+
+/** Banner on top of a [RailStyle.Featured] rail. */
+data class RailHeader(
+    val title: String,
+    val summary: String?,
+    val artwork: Artwork,
+    val actionLabel: String?,
+)
+
+/** "Présenté par" / "En partenariat avec" + the partner's logo. */
+data class Sponsor(
+    val label: String,
+    val artwork: Artwork,
+)
+
+data class Rail(
+    val id: String,
+    val title: String,
+    val style: RailStyle,
+    val tiles: List<Tile>,
+    val header: RailHeader? = null,
+    val sponsor: Sponsor? = null,
+)
+
+/** Home: the hero carousel then the rails, in CMS order. */
+data class HomeContent(
+    val hero: List<Tile>,
+    val rails: List<Rail>,
+)
+
+/** "Parcourir": rails of sections and collections. */
+data class BrowseContent(
+    val rails: List<Rail>,
+)
+
+/** Tab across the top of a section page; the featured tab is the section itself. */
+data class ShowcaseTab(
+    val title: String,
+    val slug: String,
+    val isFeatured: Boolean,
+)
+
+data class ShowcaseContent(
+    val slug: String,
+    val banner: Tile?,
+    val tabs: List<ShowcaseTab>,
+    val rails: List<Rail>,
+)
+
+/** One page of a collection grid. [nextUrl] is the CMS `next` link (absent on the last page). */
+data class TilePage(
+    val title: String,
+    val tiles: List<Tile>,
+    val nextUrl: String?,
+)
+
+enum class ProductKind { Series, Movie }
+
+/** One labelled line of the credits ("Réalisation", "Brian Desgagné"). */
+data class Credit(
+    val label: String,
+    val value: String,
+)
+
+data class ProductInfo(
+    val credits: List<Credit>,
+    val genres: List<String>,
+    val rating: String?,
+    val productionYear: Int?,
+    val hasDescribedVideo: Boolean,
+)
+
+data class Season(
+    val number: Int,
+    val title: String,
+)
+
+/**
+ * A show or film page. For a film, [hero] is the playable video; for a series it is the next episode to watch
+ * that the CMS suggests. [seasons] is empty for films.
+ */
+data class Product(
+    val slug: String,
+    val kind: ProductKind,
+    val title: String,
+    val summary: String?,
+    val hero: Tile,
+    val info: ProductInfo?,
+    val seasons: List<Season>,
+    val recommendations: Rail?,
+)
