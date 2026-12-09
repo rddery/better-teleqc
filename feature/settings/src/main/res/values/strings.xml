@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_about">À propos</string>
+    <string name="settings_licenses">Licences</string>
+    <string name="settings_clear_history">Effacer l’historique de visionnement</string>
+    <string name="settings_clear_favorites">Effacer Mes favoris</string>
+    <string name="settings_playback_lab">Labo de lecture</string>
+    <string name="settings_confirm">Confirmer ?</string>
+
+    <string name="settings_about_name">better-teleqc</string>
+    <string name="settings_about_version">Version %1$s</string>
+    <string name="settings_about_description">Client non officiel pour Télé-Québec. Le contenu est © Télé-Québec. Aucun compte n’est requis : vos favoris et votre progression restent sur cet appareil.</string>
+
+    <string name="settings_licenses_intro">Cette application repose sur des logiciels libres, tous sous licence Apache 2.0.</string>
+    <string-array name="settings_licenses_libraries">
+        <item>AndroidX et Jetpack Compose</item>
+        <item>Compose pour la télévision</item>
+        <item>Media3 ExoPlayer</item>
+        <item>OkHttp</item>
+        <item>kotlinx.serialization</item>
+        <item>Coil</item>
+        <item>Hilt et Dagger</item>
+        <item>Room</item>
+    </string-array>
+
+    <string name="settings_clear_history_description">Supprime la progression de tous les épisodes et films commencés. La section « Continuer à regarder » sera vide.</string>
+    <string name="settings_clear_favorites_description">Retire toutes les émissions et tous les films de Mes favoris.</string>
+    <string name="settings_confirm_hint">Cette action est définitive. Appuyez de nouveau sur OK pour confirmer, ou déplacez-vous pour annuler.</string>
+    <string name="settings_history_cleared">L’historique de visionnement a été effacé.</string>
+    <string name="settings_favorites_cleared">Mes favoris ont été effacés.</string>
+
+    <string name="settings_playback_lab_description">Outils de débogage : liste de flux connus pour tester la lecture sur cet appareil.</string>
+</resources>

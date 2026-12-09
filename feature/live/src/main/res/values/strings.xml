@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_badge">EN DIRECT</string>
+    <string name="live_up_next">À suivre · %1$s %2$s</string>
+    <string name="live_view_show">Voir l’émission</string>
+    <string name="live_error_title">Programmation indisponible</string>
+    <string name="live_error_retry">Réessayer</string>
+    <string name="live_loading">Chargement…</string>
+</resources>
