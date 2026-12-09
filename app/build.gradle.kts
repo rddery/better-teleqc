@@ -54,6 +54,7 @@ android {
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:designsystem"))
+    implementation(project(":core:data"))
     implementation(project(":feature:home"))
     implementation(project(":feature:player"))
     implementation(libs.androidx.navigation.compose)
@@ -63,4 +64,10 @@ dependencies {
     implementation(libs.androidx.profileinstaller)
     testImplementation(project(":core:testing"))
     androidTestImplementation(project(":core:testing"))
+}
+
+ksp {
+    // Check every Hilt module's bindings at compile time, not only those reached from today's screens: the data
+    // layer is wired before the screens that use it.
+    arg("dagger.fullBindingGraphValidation", "ERROR")
 }

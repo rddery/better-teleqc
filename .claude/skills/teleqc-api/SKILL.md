@@ -52,7 +52,7 @@ redacted `summary.json` may be committed):
 python3 -I tools/brightcove_probe.py 6406690553112 6391090845112 ref:100771740 --out <scratchpad>/bc
 ```
 Then:
-- Check `_index.json` for non-200 routes.
+- Check `capture-manifest.json` for non-200 routes.
 - Review the JSON for anything personal before committing; anonymous captures should contain none.
 - Update the Kotlin models and the parsing tests that load these files.
 
@@ -74,6 +74,16 @@ commit the output, or to export a HAR from the official app through a proxy
   (`ignoreUnknownKeys`, nullable fields) and pin shapes with fixture tests.
 - **Live streams** need no token in the app: the Playback API returns DASH +
   Widevine with the license URL inline (the web's `livePlaybackToken` is web-only).
+- **Rail conventions** (mapped in `core/data/.../catalog/`, rules in `EntryType.kt`):
+  a trailing untitled `collection` with a slug is the "Voir tout" link
+  (`Rail.seeAll`), a `strip_featured_*_banner` block is the header of the next
+  `*_grid` block, showcase `onglet-section*` entries are tabs, personal
+  `user_*_strip` blocks are empty and replaced by local rails. Only the
+  product-set grid paginates (`next`, 302 from `pages/product-set/grid`).
+- Data-layer tests serve fixtures by URL through `FixtureBackend`
+  (`core/data/src/test/.../catalog/TestDoubles.kt`), built from both
+  `capture-manifest.json` files: re-capture fixtures and the repository tests
+  follow.
 - Never commit user tokens, cookies or HARs containing `Authorization` /
   `x-authentication-token`. Public client values (Brightcove policy key, Auth0
   client id) are fine; they ship inside the official app.

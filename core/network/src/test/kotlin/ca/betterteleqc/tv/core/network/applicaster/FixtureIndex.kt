@@ -1,21 +1,18 @@
 package ca.betterteleqc.tv.core.network.applicaster
 
 import ca.betterteleqc.tv.core.network.TeleQcJson
+import ca.betterteleqc.tv.core.testing.Fixtures
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import java.io.File
 
-/**
- * The capture manifest (`_index.json`) of a fixture flavour directory: `tv` or `tv-movie`. Read from the source
- * tree (unit tests run in the module directory) because AGP drops files starting with `_` from test resources.
- */
+/** The capture manifest (`capture-manifest.json`, written by tools/capture_fixtures.py) of `tv` or `tv-movie`. */
 class FixtureIndex(
     flavour: String,
 ) {
-    private val directory = File("src/test/resources/$DIR/$flavour")
-    private val root: JsonObject = TeleQcJson.parseToJsonElement(File(directory, "_index.json").readText()).jsonObject
+    private val directory = "$DIR/$flavour"
+    private val root: JsonObject = TeleQcJson.parseToJsonElement(Fixtures.read("$directory/$MANIFEST")).jsonObject
 
     /** Route keys, which are also the fixture path without extension (`blocks/home-350`). */
     val routes: Set<String> = root.getValue("routes").jsonObject.keys
@@ -39,9 +36,10 @@ class FixtureIndex(
             .getValue(sample)
             .jsonPrimitive.content
 
-    fun body(key: String): String = File(directory, "$key.json").readText()
+    fun body(key: String): String = Fixtures.read("$directory/$key.json")
 
     companion object {
         const val DIR = "fixtures/applicaster"
+        const val MANIFEST = "capture-manifest.json"
     }
 }

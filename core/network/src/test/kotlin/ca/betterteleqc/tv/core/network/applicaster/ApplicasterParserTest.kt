@@ -103,7 +103,7 @@ class ApplicasterParserTest {
         val root = File("src/test/resources/${FixtureIndex.DIR}/$flavour")
         return root
             .walkTopDown()
-            .filter { it.isFile && it.extension == "json" && it.name != "_index.json" }
+            .filter { it.isFile && it.extension == "json" && it.name != FixtureIndex.MANIFEST }
             .map { it.relativeTo(root).invariantSeparatorsPath.removeSuffix(".json") }
             .toSet()
     }

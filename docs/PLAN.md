@@ -147,14 +147,16 @@ Highest-risk item, so do it before building screens.
 
 Exit: a VOD episode and both live channels play on a Fire TV Stick (Fire OS 7 or 8) with captions. If not achievable, stop and re-plan (e.g. SDK route, or a WebView player as last resort).
 
-### Phase 3 — Data layer (M)
-- [ ] DTOs + mappers for every fixture; parsing tests for each fixture file (including "unknown entry type is skipped, not fatal")
-- [ ] `ApplicasterApi` with header interceptor; MockWebServer tests for headers, 4xx/5xx and timeouts
-- [ ] Repositories with in-memory + Room caching (stale-while-revalidate, 5–15 min TTL per feed type)
-- [ ] `ProgressRepository` (local Room), `FavoritesRepository` (local)
-- [ ] Image URL sizing helper (request card-size images, never originals; 1 GB RAM devices)
+### Phase 3 — Data layer (M) — ✅ done 2026-12-09
+- [x] DTOs + mappers for every fixture; parsing tests for each fixture file (including "unknown entry type is skipped, not fatal")
+- [x] `ApplicasterApi` with header interceptor; MockWebServer tests for headers, 4xx/5xx and timeouts
+- [x] Repositories with in-memory + Room caching (stale-while-revalidate, 5–15 min TTL per feed type)
+- [x] `ProgressRepository` (local Room), `FavoritesRepository` (local)
+- [x] Image URL sizing helper (request card-size images, never originals; 1 GB RAM devices)
 
 Exit: ≥ 80 % line coverage on `core/network` + `core/data`; all fixtures parse.
+Result: Kover line coverage `core/network` 82.8 %, `core/data` 99.4 % (gated by `koverVerifyDebug` in
+`ciCheck`); every fixture in both capture manifests parses and maps.
 
 ### Phase 4 — UI shell and browsing (L)
 - [ ] Design system: colours, typography, card sizes (16:9 landscape, 2:3 poster), focus scale/border, rail headers, skeleton loaders, error/empty/offline views

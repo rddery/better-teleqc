@@ -92,7 +92,7 @@ TV apps):
 ### 1.1 Observed contract (captured 2026-12-08, anonymous)
 
 Fixtures: `core/network/src/test/resources/fixtures/applicaster/{tv,tv-movie}/`
-(`_index.json` records URL, status and entry counts; regenerate with
+(`capture-manifest.json` records URL, status and entry counts; regenerate with
 `tools/capture_fixtures.py --follow --sample-blocks --max-entries 4`).
 
 **Flavour and headers.** Use **`/v1/tv/`**. It answers 200 with only
@@ -107,7 +107,27 @@ drops portrait-only art and phone-only blocks (`discover_banner`).
 `pages/showcase?slug=` return `entry[]` of `{feed_url, preset_name}`; each
 `feed_url` (`…/tv/pages/{pageId}/blocks/{blockId}?…`) returns a feed with the
 rail's `title` and its `entry[]`. Home has ~17 blocks, so the app fetches the
-page, then the blocks (in parallel, keep order). No feed has pagination fields.
+page, then the blocks (in parallel, keep order).
+
+**Pagination (grid only).** Block feeds are complete. Only the product-set grid
+pages: `pages/product-set/grid?slug=` answers **302** to
+`pages/207/blocks/20?slug=…` (OkHttp follows it), and each page carries
+`next` (`…?limit=20&page=2…`) until the last one (9 pages for `series`),
+which has no `next`. `ApplicasterUrls.feed(next)` only accepts URLs on the API
+host and base path.
+
+**Block conventions the mappers rely on** (verified live 2026-12-09):
+- A rail ends with an untitled `collection` entry that has a slug: the
+  "Voir tout" link → `Rail.seeAll`, not a tile.
+- `strip_featured_landscape_large_banner(_section)` (`&type=banner`) is a
+  slug-less collection with 4x1 art and `boutondetails`; it is the header of
+  the `…_grid(_section)` block that follows → one `Rail` with a `Banner`.
+- `showcase/banner` returns one slug-less `section` (with a logo) → the
+  showcase `Banner`; `showcase` product-set entries of type
+  `onglet-section-en-vedette` / `onglet-section` are tabs, not tiles.
+- `user_viewed_products_strip` / `user_favorite_products_strip` are empty
+  without login; the app fills them from local Room data at the same position.
+- `promotional_cta` is always empty: skipped.
 
 ```json
 {"feed_url": "https://api.pc-cms.tele.quebec/api/applicaster/v1/tv/pages/747/blocks/350?", "preset_name": "strip_portrait"}
@@ -294,5 +314,6 @@ a token, auth not needed (no-login decision).
    (WebVTT?), described-video audio, SSAI behaviour (Phase 2, real Fire TV in Québec).
 2. Which of the two live audio tracks is described video (labels/roles in the
    manifest or the HLS variant).
-3. `play_next_feed_url` and `trailer_feed_url` payloads are captured
-   (`linked/`) but not yet mapped.
+3. ~~`play_next_feed_url` / `trailer_feed_url` mapping~~ — done in Phase 3
+   (`CatalogRepository.playNext` / `trailer`; chapter `play_next` gives the
+   up-next time).

@@ -67,6 +67,8 @@ data class Tile(
     val accentColor: String? = null,
     val playNext: PlayNext? = null,
     val trailerFeedUrl: String? = null,
+    /** Watched fraction (0–1) on "Continuer à regarder" tiles. */
+    val progress: Float? = null,
 )
 
 /** How a rail is drawn, from the CMS `preset_name`. */
@@ -88,18 +90,18 @@ enum class RailStyle {
     Favorites,
 }
 
-/** Banner on top of a [RailStyle.Featured] rail. */
-data class RailHeader(
+/** A wide header: on top of a [RailStyle.Featured] rail, or across the top of a section page. */
+data class Banner(
     val title: String,
     val summary: String?,
     val artwork: Artwork,
     val actionLabel: String?,
 )
 
-/** "Présenté par" / "En partenariat avec" + the partner's logo. */
+/** "Présenté par" / "En partenariat avec" + the partner's logo, in the widths the CMS offers (smallest first). */
 data class Sponsor(
     val label: String,
-    val artwork: Artwork,
+    val logos: List<Image>,
 )
 
 data class Rail(
@@ -107,8 +109,10 @@ data class Rail(
     val title: String,
     val style: RailStyle,
     val tiles: List<Tile>,
-    val header: RailHeader? = null,
+    val header: Banner? = null,
     val sponsor: Sponsor? = null,
+    /** "Voir tout": the CMS ends some rails with an untitled collection card that opens the full grid. */
+    val seeAll: Destination.ProductSet? = null,
 )
 
 /** Home: the hero carousel then the rails, in CMS order. */
@@ -131,7 +135,7 @@ data class ShowcaseTab(
 
 data class ShowcaseContent(
     val slug: String,
-    val banner: Tile?,
+    val banner: Banner?,
     val tabs: List<ShowcaseTab>,
     val rails: List<Rail>,
 )
@@ -174,7 +178,7 @@ data class Product(
     val title: String,
     val summary: String?,
     val hero: Tile,
-    val info: ProductInfo?,
+    val info: ProductInfo,
     val seasons: List<Season>,
     val recommendations: Rail?,
 )

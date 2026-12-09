@@ -5,6 +5,11 @@ plugins {
     alias(libs.plugins.room)
 }
 
+android {
+    // Mapper tests read the real Applicaster captures that live with core:network's contract tests.
+    sourceSets.named("test") { resources.srcDir("../network/src/test/resources") }
+}
+
 room {
     // Exported schemas are committed: they are the migration baseline for every released database version.
     schemaDirectory("$projectDir/schemas")

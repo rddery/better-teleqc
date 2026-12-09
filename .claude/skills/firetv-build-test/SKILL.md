@@ -96,6 +96,13 @@ updater reads that release feed.
 - Use `--max-workers=2` in small containers: parallel Robolectric + R8 runs were OOM-killed.
 - Media3 `@UnstableApi` needs `@OptIn(UnstableApi::class)` (`androidx.annotation.OptIn`) or lint fails.
 - `hiltViewModel` comes from `androidx.hilt.lifecycle.viewmodel.compose` (the navigation one is deprecated).
+- AGP drops test resources whose name starts with `_` (no error, the file is just missing at runtime):
+  fixture manifests are `capture-manifest.json`, not `_index.json`.
+- Coverage: modules with `id("teleqc.coverage")` (Kover) fail `ciCheck` below 80 % line coverage
+  (`koverVerifyDebug`); see `koverHtmlReportDebug` for the uncovered lines. Generated Hilt/Room/serializer
+  classes are excluded in `CoverageConventionPlugin`.
+- `app` runs Dagger with `dagger.fullBindingGraphValidation=ERROR`, so a Hilt module in a library breaks
+  `:app:assembleDebug` even before a screen injects it.
 - Live position: `player.currentPosition` is relative to the live window start and jumps back ~6 s (one
   segment) when the 30 s timeshift window slides. Use `window.windowStartTimeMs + currentPosition` to measure
   live progress. The CI `android-tv` emulator images have Widevine L3, so DRM live playback runs there.

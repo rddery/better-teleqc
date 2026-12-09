@@ -4,6 +4,9 @@ naming:
   FunctionNaming:
     ignoreAnnotated: ['Composable']
 complexity:
+  TooManyFunctions:
+    # A class implementing a screen-shaped interface (repositories) should not be penalised for the interface.
+    ignoreOverridden: true
   LongParameterList:
     ignoreDefaultParameters: true
     ignoreAnnotated: ['Composable']

@@ -29,6 +29,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+# Not "_index.json": the Android Gradle plugin drops files starting with "_" from test resources.
+MANIFEST = "capture-manifest.json"
+
+
 BASE = "https://api.pc-cms.tele.quebec/api/applicaster/v1"
 # (fixture name, path relative to BASE). Placeholders: {f} = mobile|tv flavour,
 # {series} / {section} / {collection} = sample slugs (see --series etc.).
@@ -170,7 +174,7 @@ def main() -> None:
                         seen.add(key)
                         name = "linked/" + key.removesuffix("_feed_url").replace("_", "-")
                         capture(name, url, headers, args.out / name, index, args.max_entries)
-    (args.out / "_index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+    (args.out / MANIFEST).write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
 
 
 if __name__ == "__main__":
