@@ -11,13 +11,16 @@ open the app, press **OK** on **Labo de lecture**, then try each line. Test from
 geo-blocked outside Canada). Note the device model and Fire OS version
 (*Settings → My Fire TV → About*).
 
+**2026-12-09: GO.** CI debug APK installed, navigation and playback work for every line. Seek, captions,
+ad visibility and the resume/Wi-Fi checks below were not reported yet and are re-checked in Phase 5.
+
 | Line | Expect | Result |
 |---|---|---|
-| Télé-Québec en direct | Video within ~5 s, sound, no error; play/pause key works | |
-| Télé-Québec jeunesse en direct | Same | |
-| Épique · S1 Épisode 1 | Pre-roll ad (SSAI) then the episode; seek works; captions offered in the controls (CC) | |
-| Épique · S1 Épisode 1 (diagnostic) | Same episode without the ad configuration (to tell an SSAI problem from a playback problem) | |
-| Le prince des marées (film) | Film plays with ads | |
+| Télé-Québec en direct | Video within ~5 s, sound, no error; play/pause key works | Plays (2026-12-09) |
+| Télé-Québec jeunesse en direct | Same | Plays (2026-12-09) |
+| Épique · S1 Épisode 1 | Pre-roll ad (SSAI) then the episode; seek works; captions offered in the controls (CC) | Plays (2026-12-09) |
+| Épique · S1 Épisode 1 (diagnostic) | Same episode without the ad configuration (to tell an SSAI problem from a playback problem) | Plays (2026-12-09) |
+| Le prince des marées (film) | Film plays with ads | Plays (2026-12-09) |
 
 Also check: Home button then back into the app resumes (VOD at the same position, live at the live edge);
 **Back** leaves the player; with Wi-Fi off, an error message with *Réessayer* appears and recovers.

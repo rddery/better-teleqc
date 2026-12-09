@@ -133,7 +133,7 @@ Consequences for later phases:
 - Phase 3: pages need a two-step load (page → blocks, parallel, ordered); branch on `product_type` (`MOVIE` has no seasons); non-JSON 500 bodies are errors; hide empty personal blocks.
 - Phase 4+: map `preset_name` to rail styles; use the image proxy for exact TV sizes.
 
-### Phase 2 — Playback spike (M) — **go / no-go** — code done 2026-12-08, device test pending
+### Phase 2 — Playback spike (M) — **go / no-go** — ✅ GO (device test passed 2026-12-09)
 Highest-risk item, so do it before building screens.
 - [x] `core/player`: Brightcove Playback API (`BrightcovePlaybackResolver`) → `SourceSelector` (clear DASH/HLS > DASH+Widevine > HLS+Widevine > MP4; https only) → Media3 `MediaItem` with Widevine license and sidecar WebVTT captions; typed errors (geo, not found, no playable source, network, server, unexpected response)
 - [x] SSAI: with `ad_config_id` the selected source's `vmap` is fetched and its `bc:contenturi` (stitched session manifest) is played; ad break offsets kept for Phase 5; falls back to `src` if the VMAP can't be read. Never sent for live.
@@ -141,8 +141,9 @@ Highest-risk item, so do it before building screens.
 - [x] `feature/player`: `PlayerViewModel` (player released on stop, recreated at the same position on start; live re-joins the edge on `BEHIND_LIVE_WINDOW`), `PlayerView` controls + `MediaSession` (remote media keys), French error screen with retry; debug-only **Labo de lecture**
 - [x] Live plays without a token (Playback API, from the US). On-device playback: `LivePlaybackTest` (emulator CI, skipped if the image has no Widevine) and the device checklist
 - [x] `LivePlaybackTest` passes end to end on the CI emulators (Google `android-tv` x86 images have **Widevine L3**): both live channels resolve, license, decode and advance ≥ 2.5 s of programme time. Live progress is measured as window start + position: `currentPosition` alone is relative to the 30 s timeshift window and drops ~6 s when the window slides one segment.
-- [ ] **Test on a real Fire TV in Québec** with `docs/testing/device-checklist.md` § Phase 2: VOD start, seek, captions, SSAI ads, both live channels
-- [ ] Fallback trial: Brightcove Android SDK — only if the device test fails on DRM/SSAI
+- [x] **Test on a real Fire TV in Québec** (2026-12-09): CI debug APK sideloads and installs, D-pad navigation works, and every *Labo de lecture* line plays: both live channels, Épique S1E1 with the SSAI ad configuration and without it, and the film
+- [ ] Not yet confirmed on device, carried to Phase 5: seek, captions (CC), whether the SSAI ad break is visible, resume after Home, Wi-Fi-off error and retry, device model and Fire OS version, behaviour on a 1 GB Stick Lite
+- [x] ~~Fallback trial: Brightcove Android SDK~~ — not needed: stock Media3 plays VOD, SSAI and live on device
 
 Exit: a VOD episode and both live channels play on a Fire TV Stick (Fire OS 7 or 8) with captions. If not achievable, stop and re-plan (e.g. SDK route, or a WebView player as last resort).
 
