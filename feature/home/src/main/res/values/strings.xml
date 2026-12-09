@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_watch">Regarder</string>
+    <string name="home_view_show">Voir l’émission</string>
+    <string name="home_view">Voir</string>
+    <string name="home_hero_position">%1$d / %2$d</string>
+    <string name="home_empty_title">Rien à afficher pour le moment</string>
+    <string name="home_empty_message">Revenez un peu plus tard.</string>
+</resources>

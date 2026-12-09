@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="browse_empty_title">Rien à parcourir pour le moment</string>
+    <string name="browse_empty_message">Revenez un peu plus tard.</string>
+    <string name="productset_empty_title">Cette collection est vide</string>
+    <string name="productset_loading_more">Chargement…</string>
+    <string name="productset_load_more_error">Impossible de charger la suite.</string>
+    <string name="productset_retry">Réessayer</string>
+</resources>
