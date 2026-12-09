@@ -14,6 +14,7 @@ class PlayerFailureTest {
     fun resolverErrors() {
         assertThat(PlaybackError.GeoBlocked("us").toFailure()).isEqualTo(PlayerFailure.GeoBlocked)
         assertThat(PlaybackError.NotFound.toFailure()).isEqualTo(PlayerFailure.NotFound)
+        assertThat(PlaybackError.NotAvailable.toFailure()).isEqualTo(PlayerFailure.NotAvailable)
         assertThat(PlaybackError.NoPlayableSource.toFailure()).isEqualTo(PlayerFailure.NoPlayableSource)
         assertThat(PlaybackError.Network(IOException()).toFailure()).isEqualTo(PlayerFailure.Network)
         assertThat(PlaybackError.Server(502, "VIDEO_URLS_RETRIEVE_FAILURE").toFailure())

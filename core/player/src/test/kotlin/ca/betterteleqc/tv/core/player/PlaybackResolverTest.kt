@@ -2,6 +2,7 @@ package ca.betterteleqc.tv.core.player
 
 import ca.betterteleqc.tv.core.network.TeleQcJson
 import ca.betterteleqc.tv.core.network.teleQcOkHttpClient
+import ca.betterteleqc.tv.core.player.brightcove.AdBreak
 import ca.betterteleqc.tv.core.player.brightcove.BrightcoveConfig
 import ca.betterteleqc.tv.core.testing.Fixtures
 import com.google.common.truth.Truth.assertThat
@@ -89,7 +90,7 @@ class PlaybackResolverTest {
 
             val source = (result as PlaybackResult.Success).source
             assertThat(source.uri).endsWith("/session/TEST/master.m3u8")
-            assertThat(source.adBreakOffsetsMs).containsExactly(0L, 750_500L).inOrder()
+            assertThat(source.adBreaks).containsExactly(AdBreak(0, 45_500), AdBreak(750_500, 0)).inOrder()
             assertThat(source.durationMs).isEqualTo(2_695_000)
             assertThat(source.textTracks.map { it.language }).containsExactly("fr")
             val papi = server.take()
@@ -118,7 +119,7 @@ class PlaybackResolverTest {
                     ) as PlaybackResult.Success
                 ).source
             assertThat(source.uri).startsWith("https://manifest.prod.boltdns.net/manifest/v1/hls/")
-            assertThat(source.adBreakOffsetsMs).isEmpty()
+            assertThat(source.adBreaks).isEmpty()
         }
 
     @Test
@@ -127,6 +128,29 @@ class PlaybackResolverTest {
             server.enqueue(json(403, Fixtures.read("fixtures/brightcove/playback-error-geo.json")))
             assertThat(resolver.resolve(PlaybackRequest("ref:100771740")))
                 .isEqualTo(PlaybackResult.Failure(PlaybackError.GeoBlocked("us")))
+        }
+
+    @Test
+    fun availabilityWindowErrorsMapToNotAvailable() =
+        runTest {
+            listOf("VIDEO_NOT_PLAYABLE", "NOT_AVAILABLE", "VIDEO_EXPIRED").forEach { subcode ->
+                server.enqueue(
+                    json(403, """[{"error_code":"ACCESS_DENIED","error_subcode":"$subcode","message":"x"}]"""),
+                )
+                assertThat(resolver.resolve(PlaybackRequest("ref:1")))
+                    .isEqualTo(PlaybackResult.Failure(PlaybackError.NotAvailable))
+            }
+            server.enqueue(json(403, """[{"error_code":"VIDEO_NOT_PLAYABLE","message":"x"}]"""))
+            assertThat(resolver.resolve(PlaybackRequest("ref:1")))
+                .isEqualTo(PlaybackResult.Failure(PlaybackError.NotAvailable))
+        }
+
+    @Test
+    fun otherAccessDeniedStaysAServerError() =
+        runTest {
+            server.enqueue(json(403, """[{"error_code":"ACCESS_DENIED","error_subcode":"CLIENT_IP"}]"""))
+            assertThat(resolver.resolve(PlaybackRequest("ref:1")))
+                .isEqualTo(PlaybackResult.Failure(PlaybackError.Server(403, "ACCESS_DENIED")))
         }
 
     @Test

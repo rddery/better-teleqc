@@ -1,5 +1,7 @@
 package ca.betterteleqc.tv.core.player
 
+import ca.betterteleqc.tv.core.player.brightcove.AdBreak
+
 /**
  * What to play. [videoId] is a Brightcove id (`6406690553112`) or reference id (`ref:100771740`),
  * as found in `extensions.brightcove.video_id` of the Télé-Québec feeds.
@@ -24,7 +26,7 @@ data class PlaybackSource(
     val isLive: Boolean,
     val durationMs: Long?,
     /** SSAI ad breaks in the stitched timeline (from the VMAP); empty when there are no server-side ads. */
-    val adBreakOffsetsMs: List<Long> = emptyList(),
+    val adBreaks: List<AdBreak> = emptyList(),
 )
 
 enum class StreamFormat { DASH, HLS, PROGRESSIVE }
@@ -54,6 +56,9 @@ sealed interface PlaybackError {
     ) : PlaybackError
 
     data object NotFound : PlaybackError
+
+    /** Brightcove `ACCESS_DENIED` for a video outside its availability window (not yet published, expired). */
+    data object NotAvailable : PlaybackError
 
     /** The response had sources, but none this device can play (e.g. DRM-only without Widevine). */
     data object NoPlayableSource : PlaybackError

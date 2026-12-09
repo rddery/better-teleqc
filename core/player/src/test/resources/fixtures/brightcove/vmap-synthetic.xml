@@ -4,12 +4,21 @@
 <vmap:VMAP xmlns:vmap="http://www.iab.net/videosuite/vmap" version="1.0">
   <vmap:AdBreak breakType="linear" breakId="preroll" timeOffset="00:00:00.000">
     <vmap:AdSource allowMultipleAds="true" followRedirects="true" id="1">
-      <vmap:VASTAdData><VAST version="3.0"/></vmap:VASTAdData>
+      <vmap:VASTAdData>
+        <VAST version="3.0">
+          <Ad id="a1"><InLine><Creatives>
+            <Creative><Linear><Duration>00:00:15</Duration></Linear></Creative>
+          </Creatives></InLine></Ad>
+          <Ad id="a2"><InLine><Creatives>
+            <Creative><Linear><Duration>00:00:30.500</Duration></Linear></Creative>
+          </Creatives></InLine></Ad>
+        </VAST>
+      </vmap:VASTAdData>
     </vmap:AdSource>
   </vmap:AdBreak>
   <vmap:AdBreak breakType="linear" breakId="midroll-1" timeOffset="00:12:30.500">
     <vmap:AdSource allowMultipleAds="true" followRedirects="true" id="2">
-      <vmap:VASTAdData><VAST version="3.0"/></vmap:VASTAdData>
+      
     </vmap:AdSource>
   </vmap:AdBreak>
   <vmap:Extensions>

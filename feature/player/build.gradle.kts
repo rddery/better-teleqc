@@ -9,4 +9,6 @@ dependencies {
     implementation(libs.media3.session)
     implementation(libs.kotlinx.serialization.json)
     testImplementation(project(":core:network"))
+    testImplementation(libs.media3.test.utils)
+    testImplementation(libs.media3.test.utils.robolectric)
 }

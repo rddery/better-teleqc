@@ -1,5 +1,6 @@
 package ca.betterteleqc.tv.core.player
 
+import ca.betterteleqc.tv.core.player.brightcove.AdBreak
 import ca.betterteleqc.tv.core.player.brightcove.Vmap
 import ca.betterteleqc.tv.core.testing.Fixtures
 import com.google.common.truth.Truth.assertThat
@@ -16,7 +17,7 @@ class VmapTest {
         val session = Vmap.parse(Fixtures.read("fixtures/brightcove/vmap-synthetic.xml").reader())!!
         assertThat(session.contentUri)
             .isEqualTo("https://ssai.api.brightcove.com/playback/v1/accounts/6150020952001/session/TEST/master.m3u8")
-        assertThat(session.adBreakOffsetsMs).containsExactly(0L, 750_500L).inOrder()
+        assertThat(session.adBreaks).containsExactly(AdBreak(0, 45_500), AdBreak(750_500, 0)).inOrder()
     }
 
     @Test

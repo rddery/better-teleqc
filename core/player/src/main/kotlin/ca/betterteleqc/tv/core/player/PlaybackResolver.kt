@@ -71,7 +71,7 @@ class BrightcovePlaybackResolver
                     title = request.title ?: video.name,
                     isLive = isLive,
                     durationMs = video.duration?.takeIf { !isLive && it > 0 },
-                    adBreakOffsetsMs = ssai?.adBreakOffsetsMs.orEmpty(),
+                    adBreaks = ssai?.adBreaks.orEmpty(),
                 ),
             )
         }
@@ -94,12 +94,30 @@ class BrightcovePlaybackResolver
                 runCatching { json.decodeFromString<List<BrightcoveErrorDto>>(body).firstOrNull() }.getOrNull()
             return when {
                 error?.errorSubcode == "CLIENT_GEO" -> PlaybackError.GeoBlocked(error.clientGeo)
+                error.isNotAvailable() -> PlaybackError.NotAvailable
                 httpCode == HTTP_NOT_FOUND || error?.errorCode == "VIDEO_NOT_FOUND" -> PlaybackError.NotFound
                 else -> PlaybackError.Server(httpCode, error?.errorCode)
             }
         }
 
+        /** Scheduling (`VIDEO_NOT_PLAYABLE`, start/end dates) and availability subcodes of `ACCESS_DENIED`. */
+        private fun BrightcoveErrorDto?.isNotAvailable(): Boolean =
+            this != null &&
+                (errorCode in NOT_AVAILABLE_CODES || errorSubcode in NOT_AVAILABLE_CODES)
+
         private companion object {
+            val NOT_AVAILABLE_CODES =
+                setOf(
+                    "VIDEO_NOT_PLAYABLE",
+                    "NOT_AVAILABLE",
+                    "VIDEO_NOT_AVAILABLE",
+                    "VIDEO_NOT_STARTED",
+                    "VIDEO_NOT_YET_AVAILABLE",
+                    "VIDEO_EXPIRED",
+                    "VIDEO_SCHEDULED",
+                    "SCHEDULED",
+                    "EXPIRED",
+                )
             val VIDEO_ID = Regex("^(ref:)?[A-Za-z0-9_-]{1,64}$")
             const val LIVE_DURATION = -1L
             const val HTTP_NOT_FOUND = 404

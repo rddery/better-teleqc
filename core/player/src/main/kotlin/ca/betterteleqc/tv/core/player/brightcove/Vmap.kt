@@ -13,22 +13,43 @@ import kotlin.time.Duration
  */
 data class SsaiSession(
     val contentUri: String,
-    val adBreakOffsetsMs: List<Long>,
+    val adBreaks: List<AdBreak>,
+)
+
+/** An SSAI ad break in the stitched timeline; [durationMs] is the sum of its linear creatives (0 if unknown). */
+data class AdBreak(
+    val startMs: Long,
+    val durationMs: Long = 0,
 )
 
 object Vmap {
-    /** Returns null when the document has no `contenturi` (then play the source's own `src`). */
+    /**
+     * Returns null when the document has no `contenturi` (then play the source's own `src`). Brightcove nests the
+     * VAST inside each break (`AdSource/VASTAdData/VAST/Ad/InLine/Creatives/Creative/Linear/Duration`); the
+     * durations of a break are summed.
+     */
     fun parse(reader: Reader): SsaiSession? {
         val parser = Xml.newPullParser()
         parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
         parser.setInput(reader)
         var contentUri: String? = null
-        val breaks = mutableListOf<Long>()
+        val breaks = mutableListOf<AdBreak>()
+        var openStartMs: Long? = null
+        var openDurationMs = 0L
         while (parser.next() != XmlPullParser.END_DOCUMENT) {
-            if (parser.eventType != XmlPullParser.START_TAG) continue
-            when (parser.name.substringAfter(':').lowercase()) {
-                "contenturi" -> contentUri = parser.nextText().trim().ifEmpty { null }
-                "adbreak" -> parser.getAttributeValue(null, "timeOffset")?.let(::offsetMs)?.let(breaks::add)
+            val tag = parser.name?.substringAfter(':')?.lowercase()
+            if (parser.eventType == XmlPullParser.END_TAG && tag == "adbreak") {
+                openStartMs?.let { breaks += AdBreak(it, openDurationMs) }
+                openStartMs = null
+            } else if (parser.eventType == XmlPullParser.START_TAG) {
+                when (tag) {
+                    "contenturi" -> contentUri = parser.nextText().trim().ifEmpty { null }
+                    "adbreak" -> {
+                        openStartMs = parser.getAttributeValue(null, "timeOffset")?.let(::offsetMs)
+                        openDurationMs = 0
+                    }
+                    "duration" -> if (openStartMs != null) openDurationMs += offsetMs(parser.nextText().trim()) ?: 0
+                }
             }
         }
         return contentUri?.let { SsaiSession(it, breaks) }
