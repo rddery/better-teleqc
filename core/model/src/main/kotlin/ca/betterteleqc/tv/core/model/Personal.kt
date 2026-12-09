@@ -17,6 +17,19 @@ data class PlaybackProgress(
     val episodeNumber: Int? = null,
     val imageUrl: String? = null,
 ) {
+    /** Plays it again from where it was left (the player reads the saved position). */
+    fun toPlayable(): Playable =
+        Playable(
+            video = video,
+            title = title,
+            subtitle = subtitle,
+            productSlug = productSlug,
+            seasonNumber = seasonNumber,
+            episodeNumber = episodeNumber,
+            imageUrl = imageUrl,
+            duration = duration.takeIf { it.isPositive() },
+        )
+
     val fraction: Float
         get() = if (duration.isPositive()) (position / duration).toFloat().coerceIn(0f, 1f) else 0f
 
@@ -38,4 +51,28 @@ data class Favorite(
     val addedAt: Instant,
     val landscapeImageUrl: String? = null,
     val posterImageUrl: String? = null,
+)
+
+/** Highest video quality to stream: [Auto] lets the player adapt, the caps save bandwidth on slow Wi-Fi. */
+enum class QualityCap(
+    val maxHeight: Int?,
+) {
+    Auto(null),
+    Max720p(HD_HEIGHT),
+    Max480p(SD_HEIGHT),
+}
+
+private const val HD_HEIGHT = 720
+private const val SD_HEIGHT = 480
+
+/** Playback defaults (Réglages → Lecture), stored on the device; the player's track picker updates them too. */
+data class PlaybackPreferences(
+    val subtitlesEnabled: Boolean = false,
+    /** Preferred subtitle and audio language (ISO 639-1). */
+    val language: String = "fr",
+    /** Prefer the described video ("Vidéodescription") audio track when there is one. */
+    val describedVideo: Boolean = false,
+    val quality: QualityCap = QualityCap.Auto,
+    /** Start the next episode at the end of the credits countdown. */
+    val autoplayNext: Boolean = true,
 )

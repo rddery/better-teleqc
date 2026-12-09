@@ -37,27 +37,27 @@ val PlaybackLabEntries =
         LabEntry(
             "Télé-Québec en direct",
             "Direct · DASH + Widevine · 720p",
-            PlayerRoute("6406690553112", "Télé-Québec en direct", isLive = true),
+            PlayerRoute("6406690553112", title = "Télé-Québec en direct", isLive = true),
         ),
         LabEntry(
             "Télé-Québec jeunesse en direct",
             "Direct · DASH + Widevine",
-            PlayerRoute("6391090845112", "Télé-Québec jeunesse en direct", isLive = true),
+            PlayerRoute("6391090845112", title = "Télé-Québec jeunesse en direct", isLive = true),
         ),
         LabEntry(
             "Épique · S1 Épisode 1",
             "Sur demande · avec publicités SSAI (ad_config_id) · Canada seulement",
-            PlayerRoute("ref:100771740", "Épique · S1 Épisode 1", adConfigId = SSAI_AD_CONFIG),
+            PlayerRoute("ref:100771740", title = "Épique · S1 Épisode 1", adConfigId = SSAI_AD_CONFIG),
         ),
         LabEntry(
             "Épique · S1 Épisode 1 (diagnostic)",
             "Sur demande · requête sans ad_config_id, pour isoler un problème SSAI · Canada seulement",
-            PlayerRoute("ref:100771740", "Épique · S1 Épisode 1 (diagnostic)"),
+            PlayerRoute("ref:100771740", title = "Épique · S1 Épisode 1 (diagnostic)"),
         ),
         LabEntry(
             "Le prince des marées (film)",
             "Sur demande · film, avec publicités SSAI · Canada seulement",
-            PlayerRoute("ref:100695672", "Le prince des marées", adConfigId = SSAI_AD_CONFIG),
+            PlayerRoute("ref:100695672", title = "Le prince des marées", adConfigId = SSAI_AD_CONFIG),
         ),
     )
 

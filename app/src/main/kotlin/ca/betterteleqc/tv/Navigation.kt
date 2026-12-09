@@ -14,16 +14,15 @@ internal fun NavController.open(destination: Destination) {
     val route: Any =
         when (destination) {
             is Destination.Product -> DetailsRoute(destination.slug)
-            is Destination.Play -> PlayerRoute(destination.video.videoId, adConfigId = destination.video.adConfigId)
+            is Destination.Play -> PlayerRoute.of(destination.playable)
             is Destination.ProductSet -> ProductSetRoute(destination.slug)
             is Destination.Showcase -> ShowcaseRoute(destination.slug)
         }
     navigate(route)
 }
 
-/** Live channels never send an ad configuration (the Playback API answers 502 with one). */
 internal fun NavController.watch(schedule: LiveSchedule) {
-    navigate(PlayerRoute(schedule.video.videoId, title = schedule.channel.displayName, isLive = true))
+    navigate(PlayerRoute.live(schedule.video.videoId, schedule.channel.displayName))
 }
 
 /**

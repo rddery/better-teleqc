@@ -1,6 +1,7 @@
 package ca.betterteleqc.tv.core.data.personal
 
 import ca.betterteleqc.tv.core.model.Favorite
+import ca.betterteleqc.tv.core.model.PlaybackPreferences
 import ca.betterteleqc.tv.core.model.PlaybackProgress
 import kotlinx.coroutines.flow.Flow
 
@@ -44,4 +45,11 @@ interface FavoritesRepository {
 
     /** Adds or removes; returns true if it is a favorite afterwards. */
     suspend fun toggle(favorite: Favorite): Boolean
+}
+
+/** Playback defaults ([PlaybackPreferences]) kept on the device. */
+interface PlaybackPreferencesRepository {
+    val preferences: Flow<PlaybackPreferences>
+
+    suspend fun update(transform: (PlaybackPreferences) -> PlaybackPreferences)
 }

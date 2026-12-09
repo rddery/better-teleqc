@@ -2,9 +2,11 @@ package ca.betterteleqc.tv.core.data.catalog
 
 import ca.betterteleqc.tv.core.model.Destination
 import ca.betterteleqc.tv.core.model.PlayNext
+import ca.betterteleqc.tv.core.model.Playable
 import ca.betterteleqc.tv.core.model.Tile
 import ca.betterteleqc.tv.core.model.TileKind
 import ca.betterteleqc.tv.core.model.VideoRef
+import ca.betterteleqc.tv.core.model.toPlayable
 import ca.betterteleqc.tv.core.network.applicaster.ChapterMarkersDto
 import ca.betterteleqc.tv.core.network.applicaster.EntryDto
 import ca.betterteleqc.tv.core.network.applicaster.EntryExtensionsDto
@@ -20,35 +22,43 @@ internal fun EntryDto.toTile(): Tile? {
     val route = route()
     if (title == null || route == null) return null
     val video = ext.video()
-    return Tile(
-        id = id.clean() ?: video?.videoId ?: ext.rootProductSlug.clean() ?: ext.slug.clean() ?: title,
-        kind = route.first,
-        title = title,
-        destination = route.second,
-        summary = summary.clean(),
-        subtitle = ext.secondaryTitle.clean() ?: ext.episodeTitle.clean(),
-        artwork = mediaGroup.toArtwork(),
-        video = video,
-        productSlug = ext.rootProductSlug.clean(),
-        seasonNumber = ext.seasonNumber,
-        episodeNumber = ext.episodeNumber,
-        seasonCount = ext.seasonCount,
-        duration = ext.duration?.takeIf { it > 0 }?.seconds,
-        genres = ext.genres.mapNotNull { it.clean() },
-        ratingIconUrl = ext.ratingIconUrl.clean(),
-        subtitlesIconUrl = ext.subtitleIconUrl.clean(),
-        badge = ext.promotionalLabel.clean() ?: ext.additionalLabel.clean(),
-        playLabel = ext.playLabel.clean(),
-        accentColor = ext.borderColor.clean(),
-        playNext = ext.playNext(),
-        trailerFeedUrl = ext.trailerFeedUrl.clean(),
-    )
+    val tile =
+        Tile(
+            id = id.clean() ?: video?.videoId ?: ext.rootProductSlug.clean() ?: ext.slug.clean() ?: title,
+            kind = route.first,
+            title = title,
+            destination = route.second,
+            summary = summary.clean(),
+            subtitle = ext.secondaryTitle.clean() ?: ext.episodeTitle.clean(),
+            artwork = mediaGroup.toArtwork(),
+            video = video,
+            productSlug = ext.rootProductSlug.clean(),
+            seasonNumber = ext.seasonNumber,
+            episodeNumber = ext.episodeNumber,
+            seasonCount = ext.seasonCount,
+            duration = ext.duration?.takeIf { it > 0 }?.seconds,
+            genres = ext.genres.mapNotNull { it.clean() },
+            ratingIconUrl = ext.ratingIconUrl.clean(),
+            subtitlesIconUrl = ext.subtitleIconUrl.clean(),
+            badge = ext.promotionalLabel.clean() ?: ext.additionalLabel.clean(),
+            playLabel = ext.playLabel.clean(),
+            accentColor = ext.borderColor.clean(),
+            playNext = ext.playNext(),
+            trailerFeedUrl = ext.trailerFeedUrl.clean(),
+        )
+    return tile.withPlayable()
+}
+
+/** A playable tile carries what the player shows and saves (title, episode, image, next episode). */
+private fun Tile.withPlayable(): Tile {
+    val play = destination as? Destination.Play ?: return this
+    return copy(destination = Destination.Play(toPlayable() ?: play.playable))
 }
 
 /** Kind and destination by CMS type; null when the type is unknown or its navigation key is missing. */
 private fun EntryDto.route(): Pair<TileKind, Destination>? {
     val product = extensions.rootProductSlug.clean()?.let(Destination::Product)
-    val play = extensions.video()?.let(Destination::Play)
+    val play = extensions.video()?.let { Destination.Play(Playable(it, title = title.orEmpty())) }
     val slug = extensions.slug.clean()
     val route =
         when (type?.value) {

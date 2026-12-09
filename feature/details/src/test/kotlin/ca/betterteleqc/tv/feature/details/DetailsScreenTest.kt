@@ -22,6 +22,7 @@ import ca.betterteleqc.tv.core.model.LoadState
 import ca.betterteleqc.tv.core.model.Product
 import ca.betterteleqc.tv.core.model.Tile
 import ca.betterteleqc.tv.core.model.VideoRef
+import ca.betterteleqc.tv.core.model.toPlayable
 import ca.betterteleqc.tv.core.testing.FakeImagesRule
 import ca.betterteleqc.tv.core.testing.SampleData
 import ca.betterteleqc.tv.core.testing.TvTesting
@@ -63,11 +64,11 @@ class DetailsScreenTest {
         resume: ResumePoint? = null,
         selectedSeason: Int? = if (product.seasons.isEmpty()) null else 1,
     ): DetailsContent {
-        val video = product.hero.video ?: (product.hero.destination as? Destination.Play)?.video
+        val hero = product.hero.toPlayable()
         val primary =
             when {
-                resume != null -> PrimaryAction(VideoRef("ref:epique-1-3"), resume, product.hero.playLabel)
-                video != null -> PrimaryAction(video, null, product.hero.playLabel)
+                resume != null -> PrimaryAction(checkNotNull(season1[2].toPlayable()), resume, product.hero.playLabel)
+                hero != null -> PrimaryAction(hero, null, product.hero.playLabel)
                 else -> null
             }
         return DetailsContent(product, primary, isFavorite, selectedSeason, episodes)
@@ -166,7 +167,7 @@ class DetailsScreenTest {
 
         composeRule.pressDpadCenter()
 
-        assertThat(opened).containsExactly(Destination.Play(VideoRef("ref:epique-1-1")))
+        assertThat(opened.map { (it as Destination.Play).video }).containsExactly(VideoRef("ref:epique-1-1"))
     }
 
     @Test
@@ -176,7 +177,7 @@ class DetailsScreenTest {
         composeRule.onNodeWithText("Reprendre · S1 É3").assertExists()
         composeRule.pressDpadCenter()
 
-        assertThat(opened).containsExactly(Destination.Play(VideoRef("ref:epique-1-3")))
+        assertThat(opened.map { (it as Destination.Play).video }).containsExactly(VideoRef("ref:epique-1-3"))
     }
 
     @Test

@@ -8,6 +8,7 @@ import ca.betterteleqc.tv.core.model.ProductKind
 import ca.betterteleqc.tv.core.model.RailStyle
 import ca.betterteleqc.tv.core.model.TileKind
 import ca.betterteleqc.tv.core.model.VideoRef
+import ca.betterteleqc.tv.core.model.toPlayable
 import ca.betterteleqc.tv.core.network.TeleQcJson
 import ca.betterteleqc.tv.core.network.applicaster.ApplicasterParser
 import ca.betterteleqc.tv.core.network.applicaster.EntryDto
@@ -115,8 +116,9 @@ class ApplicasterMappersTest {
 
         assertThat(clip.kind).isEqualTo(TileKind.Video)
         assertThat(
-            clip.destination,
-        ).isEqualTo(Destination.Play(VideoRef("ref:100933370", "ff956be5-e11d-40d7-adf1-08df7cb81b12")))
+            (clip.destination as Destination.Play).video,
+        ).isEqualTo(VideoRef("ref:100933370", "ff956be5-e11d-40d7-adf1-08df7cb81b12"))
+        assertThat((clip.destination as Destination.Play).playable).isEqualTo(clip.toPlayable())
         assertThat(clip.subtitle).isEqualTo("Bande-annonce")
         assertThat(clip.productSlug).isNull()
     }
@@ -139,8 +141,9 @@ class ApplicasterMappersTest {
         assertThat(episode.episodeNumber).isEqualTo(1)
         assertThat(episode.duration).isEqualTo(2695.seconds)
         assertThat(
-            episode.destination,
-        ).isEqualTo(Destination.Play(VideoRef("ref:100771740", "ff956be5-e11d-40d7-adf1-08df7cb81b12")))
+            (episode.destination as Destination.Play).video,
+        ).isEqualTo(VideoRef("ref:100771740", "ff956be5-e11d-40d7-adf1-08df7cb81b12"))
+        assertThat((episode.destination as Destination.Play).playable).isEqualTo(episode.toPlayable())
         assertThat(episode.playNext!!.feedUrl).endsWith("/tv/vod-play-next/18229")
         assertThat(episode.playNext!!.showAt).isEqualTo(44.minutes + 50.seconds)
         assertThat(episode.subtitlesIconUrl).endsWith("subtitle.svg")
@@ -194,8 +197,11 @@ class ApplicasterMappersTest {
         ).isNull()
         // A film without a product page still plays; a video without an id still opens its show.
         assertThat(
-            entry(EntryType.MOVIE, ext = EntryExtensionsDto(brightcove = brightcove("v1"))).toTile()!!.destination,
-        ).isEqualTo(Destination.Play(VideoRef("v1")))
+            (
+                entry(EntryType.MOVIE, ext = EntryExtensionsDto(brightcove = brightcove("v1"))).toTile()!!.destination
+                    as Destination.Play
+            ).video,
+        ).isEqualTo(VideoRef("v1"))
         assertThat(entry(EntryType.VIDEO, ext = EntryExtensionsDto(rootProductSlug = "show")).toTile()!!.destination)
             .isEqualTo(Destination.Product("show"))
     }

@@ -49,7 +49,7 @@ internal fun PlaybackProgress.toTile(): Tile =
         id = video.videoId,
         kind = TileKind.Video,
         title = title,
-        destination = Destination.Play(video),
+        destination = Destination.Play(toPlayable()),
         subtitle = subtitle,
         artwork = artworkOf(landscape = imageUrl, poster = null),
         video = video,

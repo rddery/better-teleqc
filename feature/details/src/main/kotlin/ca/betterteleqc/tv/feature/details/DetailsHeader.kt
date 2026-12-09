@@ -25,15 +25,15 @@ import ca.betterteleqc.tv.core.designsystem.Spacing
 import ca.betterteleqc.tv.core.designsystem.focusMemory
 import ca.betterteleqc.tv.core.designsystem.urlFor
 import ca.betterteleqc.tv.core.model.AspectRatio
+import ca.betterteleqc.tv.core.model.Playable
 import ca.betterteleqc.tv.core.model.Product
-import ca.betterteleqc.tv.core.model.VideoRef
 
 /** Backdrop with the logo or title, the metadata line, the synopsis and the Play / Favourite buttons. */
 @Composable
 internal fun DetailsHeader(
     content: DetailsContent,
     memory: FocusMemory,
-    onPlay: (VideoRef) -> Unit,
+    onPlay: (Playable) -> Unit,
     onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -90,7 +90,7 @@ private fun MetadataLine(product: Product) {
 private fun PlayButton(
     primary: PrimaryAction,
     memory: FocusMemory,
-    onPlay: (VideoRef) -> Unit,
+    onPlay: (Playable) -> Unit,
 ) {
     val label =
         when {
@@ -104,7 +104,7 @@ private fun PlayButton(
             else -> stringResource(R.string.details_resume)
         }
     Button(
-        onClick = { onPlay(primary.video) },
+        onClick = { onPlay(primary.playable) },
         scale = ButtonDefaults.scale(focusedScale = FocusStyle.BUTTON_SCALE),
         modifier = Modifier.focusMemory(memory, DetailsKeys.PLAY).testTag(DetailsKeys.PLAY),
     ) {

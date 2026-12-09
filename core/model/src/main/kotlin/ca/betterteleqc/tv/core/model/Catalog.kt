@@ -15,10 +15,12 @@ sealed interface Destination {
         val slug: String,
     ) : Destination
 
-    /** Straight to the player (trailers, editorial clips, episodes). */
+    /** Straight to the player (trailers, editorial clips, episodes, films, "Continuer à regarder"). */
     data class Play(
-        val video: VideoRef,
-    ) : Destination
+        val playable: Playable,
+    ) : Destination {
+        val video: VideoRef get() = playable.video
+    }
 
     /** Grid of a curated collection (`collection.slug`). */
     data class ProductSet(
@@ -32,6 +34,45 @@ sealed interface Destination {
 }
 
 enum class TileKind { Series, Movie, Video, Collection, Section }
+
+/**
+ * Everything the player needs besides the stream: what to show over the video ([title], [subtitle]), what to
+ * save for "Continuer à regarder" (show, episode numbers, [imageUrl], [duration]) and how to find the next
+ * episode ([playNext], else the show's next episode by number).
+ */
+data class Playable(
+    val video: VideoRef,
+    val title: String,
+    val subtitle: String? = null,
+    val productSlug: String? = null,
+    val seasonNumber: Int? = null,
+    val episodeNumber: Int? = null,
+    /** Landscape image saved with progress, [PLAYABLE_IMAGE_WIDTH_PX] wide. */
+    val imageUrl: String? = null,
+    val duration: Duration? = null,
+    val playNext: PlayNext? = null,
+) {
+    companion object {
+        /** Width of [imageUrl]: a rendition every show and film offers (496×279). */
+        const val PLAYABLE_IMAGE_WIDTH_PX = 496
+    }
+}
+
+/** The tile as something to play, or null when it has no video. */
+fun Tile.toPlayable(): Playable? =
+    (video ?: (destination as? Destination.Play)?.video)?.let { ref ->
+        Playable(
+            video = ref,
+            title = title,
+            subtitle = subtitle,
+            productSlug = productSlug,
+            seasonNumber = seasonNumber,
+            episodeNumber = episodeNumber,
+            imageUrl = artwork.url(AspectRatio.Landscape, Playable.PLAYABLE_IMAGE_WIDTH_PX),
+            duration = duration,
+            playNext = playNext,
+        )
+    }
 
 /** "Play next" hand-off at the end of an episode: show the overlay at [showAt] and load [feedUrl]. */
 data class PlayNext(

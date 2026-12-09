@@ -23,6 +23,7 @@ import ca.betterteleqc.tv.core.model.Tile
 import ca.betterteleqc.tv.core.model.TileKind
 import ca.betterteleqc.tv.core.model.TilePage
 import ca.betterteleqc.tv.core.model.VideoRef
+import ca.betterteleqc.tv.core.model.toPlayable
 import java.time.Instant
 import kotlin.time.Duration.Companion.minutes
 
@@ -103,7 +104,7 @@ object SampleData {
             id = "$productSlug-s$season-e$number",
             kind = TileKind.Video,
             title = "Épisode $number",
-            destination = Destination.Play(VideoRef("ref:$productSlug-$season-$number")),
+            destination = Destination.Product(productSlug),
             subtitle = "Saison $season · Épisode $number",
             summary = "Ce qui arrive dans l'épisode $number.",
             artwork = artwork("$productSlug-$season-$number"),
@@ -112,7 +113,10 @@ object SampleData {
             seasonNumber = season,
             episodeNumber = number,
             duration = 44.minutes,
-        )
+        ).playing()
+
+    /** The tile, opening the player with everything it carries (as the data layer builds playable tiles). */
+    fun Tile.playing(): Tile = copy(destination = Destination.Play(checkNotNull(toPlayable()) { "no video on $id" }))
 
     fun episodes(
         season: Int,
@@ -183,10 +187,7 @@ object SampleData {
             title = "Épique",
             summary = "Une série d'aventure pour toute la famille.",
             hero =
-                episode(1, 1, slug).copy(
-                    destination = Destination.Play(VideoRef("ref:$slug-1-1")),
-                    playLabel = "Regarder S1 Épisode 1",
-                ),
+                episode(1, 1, slug).copy(playLabel = "Regarder S1 Épisode 1"),
             info =
                 ProductInfo(
                     credits = listOf(Credit("Réalisation", "Brian Desgagné"), Credit("Avec", "Julie Le Breton")),
@@ -207,7 +208,8 @@ object SampleData {
             summary = "Un long métrage québécois.",
             hero =
                 tile(slug, title = "Le film", kind = TileKind.Movie, video = VideoRef("ref:$slug"))
-                    .copy(destination = Destination.Play(VideoRef("ref:$slug")), duration = 98.minutes),
+                    .copy(duration = 98.minutes)
+                    .playing(),
             info = ProductInfo(emptyList(), listOf("Drame"), "13+", 2024, hasDescribedVideo = false),
             seasons = emptyList(),
             recommendations = null,

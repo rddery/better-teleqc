@@ -5,6 +5,7 @@
     <string name="player_back">Retour</string>
     <string name="player_error_geo">Cette vidéo est offerte seulement au Canada.</string>
     <string name="player_error_not_found">Cette vidéo n’est plus disponible.</string>
+    <string name="player_error_not_available">Cette vidéo n’est pas offerte en ce moment.</string>
     <string name="player_error_no_source">Cet appareil ne peut pas lire cette vidéo (protection Widevine non prise en charge).</string>
     <string name="player_error_network">Problème de connexion. Vérifiez le réseau, puis réessayez.</string>
     <string name="player_error_drm">La licence de lecture (DRM) a été refusée.</string>

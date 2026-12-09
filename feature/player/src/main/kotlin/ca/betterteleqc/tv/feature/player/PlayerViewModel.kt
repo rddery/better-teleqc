@@ -21,33 +21,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-sealed interface PlayerUiState {
-    data object Loading : PlayerUiState
-
-    data object Playing : PlayerUiState
-
-    data class Failed(
-        val failure: PlayerFailure,
-    ) : PlayerUiState
-}
-
-/** What went wrong, from the Playback API ([PlaybackError]) or from the player itself. */
-sealed interface PlayerFailure {
-    data object GeoBlocked : PlayerFailure
-
-    data object NotFound : PlayerFailure
-
-    data object NoPlayableSource : PlayerFailure
-
-    data object Network : PlayerFailure
-
-    data object Drm : PlayerFailure
-
-    data class Other(
-        val code: String,
-    ) : PlayerFailure
-}
-
 /**
  * Resolves the stream, then owns the ExoPlayer. The player is released when the screen stops (Fire TV has
  * few decoders; Amazon asks apps to free them in the background) and recreated at the same position on start.
@@ -61,7 +34,7 @@ class PlayerViewModel
         private val playerFactory: PlayerFactory,
     ) : ViewModel() {
         private val route = savedStateHandle.toRoute<PlayerRoute>()
-        private val _state = MutableStateFlow<PlayerUiState>(PlayerUiState.Loading)
+        private val _state = MutableStateFlow(PlayerUiState())
         val state: StateFlow<PlayerUiState> = _state.asStateFlow()
         private val _player = MutableStateFlow<ExoPlayer?>(null)
         val player: StateFlow<ExoPlayer?> = _player.asStateFlow()
@@ -81,7 +54,7 @@ class PlayerViewModel
 
         fun onStart() {
             started = true
-            if (source != null && _player.value == null && _state.value !is PlayerUiState.Failed) startPlayer()
+            if (source != null && _player.value == null && _state.value.phase !is PlayerPhase.Failed) startPlayer()
         }
 
         fun onStop() {
@@ -92,14 +65,16 @@ class PlayerViewModel
         override fun onCleared() = releasePlayer(keepPosition = false)
 
         private fun resolve() {
-            _state.value = PlayerUiState.Loading
+            _state.value = PlayerUiState(phase = PlayerPhase.Loading)
             viewModelScope.launch {
                 when (val result = resolver.resolve(route.toRequest())) {
                     is PlaybackResult.Success -> {
                         source = result.source
                         if (started) startPlayer()
                     }
-                    is PlaybackResult.Failure -> _state.value = PlayerUiState.Failed(result.error.toFailure())
+                    is PlaybackResult.Failure ->
+                        _state.value =
+                            PlayerUiState(phase = PlayerPhase.Failed(result.error.toFailure()))
                 }
             }
         }
@@ -120,7 +95,7 @@ class PlayerViewModel
             player.prepare()
             player.playWhenReady = true
             _player.value = player
-            _state.value = PlayerUiState.Playing
+            _state.value = PlayerUiState(phase = PlayerPhase.Ready)
         }
 
         private fun onError(
@@ -135,7 +110,7 @@ class PlayerViewModel
                 return
             }
             releasePlayer(keepPosition = true)
-            _state.value = PlayerUiState.Failed(error.toFailure())
+            _state.value = PlayerUiState(phase = PlayerPhase.Failed(error.toFailure()))
         }
 
         private fun releasePlayer(keepPosition: Boolean) {

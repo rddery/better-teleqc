@@ -1,8 +1,10 @@
 package ca.betterteleqc.tv.core.testing
 
 import ca.betterteleqc.tv.core.data.personal.FavoritesRepository
+import ca.betterteleqc.tv.core.data.personal.PlaybackPreferencesRepository
 import ca.betterteleqc.tv.core.data.personal.ProgressRepository
 import ca.betterteleqc.tv.core.model.Favorite
+import ca.betterteleqc.tv.core.model.PlaybackPreferences
 import ca.betterteleqc.tv.core.model.PlaybackProgress
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,5 +56,17 @@ class FakeFavoritesRepository : FavoritesRepository {
         val present = items.value.any { it.productSlug == favorite.productSlug }
         if (present) remove(favorite.productSlug) else add(favorite)
         return !present
+    }
+}
+
+class FakePlaybackPreferencesRepository(
+    initial: PlaybackPreferences = PlaybackPreferences(),
+) : PlaybackPreferencesRepository {
+    val current = MutableStateFlow(initial)
+
+    override val preferences: Flow<PlaybackPreferences> = current
+
+    override suspend fun update(transform: (PlaybackPreferences) -> PlaybackPreferences) {
+        current.value = transform(current.value)
     }
 }

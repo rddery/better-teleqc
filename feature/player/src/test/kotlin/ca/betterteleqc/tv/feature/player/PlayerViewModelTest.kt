@@ -52,7 +52,7 @@ class PlayerViewModelTest {
             durationMs = 2_695_000,
         )
 
-    private fun create(route: PlayerRoute = PlayerRoute("ref:100771740", "Épique", adConfigId = "ad")) {
+    private fun create(route: PlayerRoute = PlayerRoute("ref:100771740", title = "Épique", adConfigId = "ad")) {
         val handle =
             SavedStateHandle(
                 mapOf(
@@ -82,7 +82,7 @@ class PlayerViewModelTest {
         results += PlaybackResult.Failure(PlaybackError.GeoBlocked("us"))
         create()
         viewModel.onStart()
-        assertThat(viewModel.state.value).isEqualTo(PlayerUiState.Failed(PlayerFailure.GeoBlocked))
+        assertThat(viewModel.state.value).isEqualTo(PlayerUiState(phase = PlayerPhase.Failed(PlayerFailure.GeoBlocked)))
         assertThat(viewModel.player.value).isNull()
     }
 
@@ -94,7 +94,7 @@ class PlayerViewModelTest {
 
         viewModel.onStart()
         val player = viewModel.player.value!!
-        assertThat(viewModel.state.value).isEqualTo(PlayerUiState.Playing)
+        assertThat(viewModel.state.value).isEqualTo(PlayerUiState(phase = PlayerPhase.Ready))
         assertThat(
             player.currentMediaItem!!
                 .localConfiguration!!
@@ -117,10 +117,10 @@ class PlayerViewModelTest {
         results += PlaybackResult.Success(source)
         create()
         viewModel.onStart()
-        assertThat(viewModel.state.value).isEqualTo(PlayerUiState.Failed(PlayerFailure.Network))
+        assertThat(viewModel.state.value).isEqualTo(PlayerUiState(phase = PlayerPhase.Failed(PlayerFailure.Network)))
 
         viewModel.retry()
-        assertThat(viewModel.state.value).isEqualTo(PlayerUiState.Playing)
+        assertThat(viewModel.state.value).isEqualTo(PlayerUiState(phase = PlayerPhase.Ready))
         assertThat(requests).hasSize(2)
     }
 }

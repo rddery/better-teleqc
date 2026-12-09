@@ -9,7 +9,6 @@ import ca.betterteleqc.tv.core.data.personal.FavoritesRepository
 import ca.betterteleqc.tv.core.data.personal.ProgressRepository
 import ca.betterteleqc.tv.core.data.ui.RefreshableLoad
 import ca.betterteleqc.tv.core.model.AspectRatio
-import ca.betterteleqc.tv.core.model.Destination
 import ca.betterteleqc.tv.core.model.Favorite
 import ca.betterteleqc.tv.core.model.LoadState
 import ca.betterteleqc.tv.core.model.PlaybackProgress
@@ -17,6 +16,7 @@ import ca.betterteleqc.tv.core.model.Product
 import ca.betterteleqc.tv.core.model.ProductKind
 import ca.betterteleqc.tv.core.model.Tile
 import ca.betterteleqc.tv.core.model.TileKind
+import ca.betterteleqc.tv.core.model.toPlayable
 import ca.betterteleqc.tv.core.model.url
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -184,10 +184,9 @@ private fun primaryAction(
     val unfinished = saved.firstOrNull { !it.isFinished }
     if (unfinished != null) {
         val point = ResumePoint(unfinished.seasonNumber, unfinished.episodeNumber)
-        return PrimaryAction(unfinished.video, point, product.hero.playLabel)
+        return PrimaryAction(unfinished.toPlayable(), point, product.hero.playLabel)
     }
-    val video = product.hero.video ?: (product.hero.destination as? Destination.Play)?.video
-    return video?.let { PrimaryAction(it, resume = null, heroLabel = product.hero.playLabel) }
+    return product.hero.toPlayable()?.let { PrimaryAction(it, resume = null, heroLabel = product.hero.playLabel) }
 }
 
 private fun LoadState<List<Tile>>.withProgress(fractions: Map<String, Float>): LoadState<List<Tile>> =

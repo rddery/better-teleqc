@@ -120,7 +120,7 @@ class DefaultCatalogRepositoryTest {
                 assertThat(home.rails[0].title).isEqualTo("Continuer à regarder")
                 assertThat(home.rails[1].title).isEqualTo("Ciné-cadeau")
                 val tile = home.rails[0].tiles.single()
-                assertThat(tile.destination).isEqualTo(Destination.Play(VideoRef("ref:100771740")))
+                assertThat((tile.destination as Destination.Play).video).isEqualTo(VideoRef("ref:100771740"))
                 assertThat(tile.progress).isWithin(0.01f).of(10f / 45f)
                 assertThat(
                     tile.artwork.renditions.values
@@ -365,8 +365,8 @@ class DefaultCatalogRepositoryTest {
         scope.runTest {
             val next = repo.playNext("${ApplicasterUrls.DEFAULT_BASE_URL}tv/vod-play-next/31804")!!
             assertThat(
-                next.destination,
-            ).isEqualTo(Destination.Play(VideoRef("ref:100836721", "ff956be5-e11d-40d7-adf1-08df7cb81b12")))
+                (next.destination as Destination.Play).video,
+            ).isEqualTo(VideoRef("ref:100836721", "ff956be5-e11d-40d7-adf1-08df7cb81b12"))
             assertThat(next.playNext!!.feedUrl).endsWith("/vod-play-next/6412")
 
             val trailer = repo.trailer("${ApplicasterUrls.DEFAULT_BASE_URL}tv/trailers/32889")!!
