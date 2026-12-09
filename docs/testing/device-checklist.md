@@ -47,15 +47,41 @@ and note the message shown on screen (it includes the error code).
 - [ ] Menu key opens the expected options (player tracks, card actions)
 - [ ] Long rails scroll smoothly (no visible jank) with key repeat held
 
-## Playback (VOD)
-- [ ] Episode starts in < 3 s on good Wi-Fi; pre-roll ads play and can't be skipped
-- [ ] Play/pause, rewind, fast-forward keys work; hold-to-scrub works
-- [ ] Subtitles on/off; styling follows system caption settings
-- [ ] Described video / alternate audio selectable when offered
-- [ ] Resume from the saved position after leaving mid-episode
-- [ ] Up Next appears at credits; autoplay to next episode works and can be cancelled
-- [ ] Unplug network mid-playback → clear error + retry recovers
-- [ ] Geo/availability errors show a readable message (not a stack trace)
+## Playback (VOD) — Phase 5 player
+Open an episode from Accueil or a details page (not the Labo). Note the device model and Fire OS version.
+
+Controls and keys
+- [ ] Episode starts in < 3 s on good Wi-Fi; the title overlay shows the show and "S1 Épisode 1"
+- [ ] Controls hide after 5 s of no key while playing; any D-pad key brings them back on play/pause
+- [ ] Remote play/pause key pauses and resumes, with or without the controls on screen
+- [ ] Rewind / fast-forward keys jump 10 s; with the controls hidden, ◀ / ▶ also jump 10 s
+- [ ] Holding ◀ / ▶ on the progress bar scrubs, faster after 1.5 s and 3 s; the time bubble follows; OK or release seeks
+- [ ] Ad breaks (SSAI episodes) show as markers on the progress bar; during an ad seeking is off and "Publicité" shows
+- [ ] Back during an ad asks "Quitter pendant la publicité ?"; *Continuer à regarder* keeps playing, *Quitter* leaves
+- [ ] Back with the controls up hides them; Back again leaves the player and focus returns to the card / Play button
+
+Tracks (Menu key ☰, or the tracks button)
+- [ ] Sous-titres: Désactivés / Français; captions follow Fire OS caption style (Settings → Accessibility → Captions)
+- [ ] Audio: Vidéodescription is listed when the episode offers it and switches without restarting
+- [ ] Qualité: Automatique / 720p maximum / 480p maximum; 480p visibly drops resolution
+- [ ] The choice is remembered: Réglages → Lecture shows it, and the next episode starts with it
+
+Resume, Up Next, background
+- [ ] Leave mid-episode, reopen: "Reprendre" starts ~5 s before where you left; Continuer à regarder lists it
+- [ ] Watch to ≥ 95 % (or the last 2 min): the episode counts as watched (no resume, progress bar full)
+- [ ] The Up Next card appears 30 s before the end (or at the credits mark); it counts down 10 s and plays the next
+      episode; *Regarder maintenant* plays it at once; *Annuler* dismisses it and the player closes at the end
+- [ ] Réglages → Lecture → Lecture automatique off: the card shows without a countdown
+- [ ] Home button mid-episode, then back to the app: playback resumes at the same position; the screen never
+      sleeps while playing; another app's audio (e.g. Alexa) pauses or ducks us
+- [ ] Alexa "pause" / "resume" and the remote media keys work (MediaSession)
+
+Errors
+- [ ] Wi-Fi off mid-playback → "Problème de connexion…" + Réessayer; Wi-Fi on + Réessayer resumes near the same spot
+- [ ] An expired or not-yet-available episode shows "Cette vidéo n'est pas offerte en ce moment." If it shows
+      "La vidéo n'a pas pu être lue (CODE)" instead, write down CODE: the not-available Brightcove codes are guesses
+      (core/player `PlaybackError.NotAvailable`)
+- [ ] Geo-blocked (VPN outside Canada) shows "Cette vidéo est offerte seulement au Canada.", not a stack trace
 
 ## Live TV
 - [ ] Télé-Québec and Jeunesse channels play

@@ -182,13 +182,30 @@ Result: 335 JVM tests green in `ciCheck`; the instrumented `MainActivityTest` (B
 runs on the CI emulator matrix. Still to check on a real Fire TV: browsing speed and image memory on a 1 GB stick
 (Phase 8 measures it).
 
-### Phase 5 — Player UX (M)
-- [ ] Custom Compose TV controls: play/pause, ±10 s / hold-to-scrub, progress with chapter/ad markers, title overlay, auto-hide
-- [ ] Remote keys: play/pause, rewind, fast-forward, back (with "exit?" during ads), menu → track picker
-- [ ] Track picker: subtitles (incl. off), audio / described video, quality cap (auto / 720p for slow Wi-Fi); defaults stored in `feature/settings`
-- [ ] Resume (save every 10 s and on pause/exit; ≥ 95 % = watched), Up Next card at credits, autoplay next episode
-- [ ] `MediaSession` integration (Alexa/remote transport controls), keep screen on, audio focus
-- [ ] Error mapping: geo-blocked, not available yet / expired, network, DRM, with retry
+### Phase 5 — Player UX (M) — ✅ done in code 2026-12-09 (device checklist pending)
+- [x] Custom Compose TV controls (`feature/player`): play/pause, ±10 s, hold-to-scrub (speeds up after 1.5 s / 3 s,
+  time bubble), progress bar with buffered range and ad-break markers, title overlay, live badge, auto-hide after 5 s
+- [x] Remote keys: play/pause/play/pause, rewind, fast-forward (also ◀ / ▶ while hidden), Back (closes picker → hides
+  controls → "Quitter ?" during ads → leaves), Menu → track picker
+- [x] Track picker: subtitles (incl. off), audio / described video (`ROLE_FLAG_DESCRIBES_VIDEO`), quality cap
+  (auto / 720p / 480p). Choices saved to `PlaybackPreferencesRepository` (DataStore) and editable in
+  Réglages → Lecture (subtitles, described video, quality, autoplay); applied when the next stream starts
+- [x] Resume: saved every 10 s, on pause/stop and at the end; restarts 5 s before the saved position; ≥ 95 % or the
+  last 2 min = watched. Up Next card 30 s before the end (or at the feed's play-next mark) with a 10 s countdown;
+  autoplay replaces the player with the next episode (`NextEpisodeFinder`, same season then next season)
+- [x] `MediaSession` on the player (Alexa / media keys), keep screen on while playing, audio focus (`PlayerFactory`);
+  the engine is released on stop (Fire TV decoders) and recreated at the same position on start
+- [x] Error mapping: geo-blocked, not found, not available / expired, no playable source, network, DRM, other — each
+  with Réessayer. The Brightcove codes for "not available yet / expired" are guesses (`VIDEO_NOT_PLAYABLE`,
+  `NOT_AVAILABLE`, `VIDEO_EXPIRED`, `SCHEDULED`); confirm on device
+- [x] Tests: engine seam (`PlaybackEngine`) so the ViewModel is tested on the JVM; `ExoPlaybackEngine` against Media3
+  test utils; Robolectric control/focus tests and 10 player goldens. A bundled 14 s clear DASH stream
+  (`core/testing` `TestStream`: 360p + 720p, French audio + described video, French WebVTT; `tools/make-test-stream.sh`)
+  drives the instrumented `LocalStreamPlaybackTest` (core/player) and `PlayerEndToEndTest` (feature/player: real
+  ViewModel + ExoPlayer, remote keys through the window: pause / seek / play to the end, Menu → picker,
+  saved preferences at start, stop → resume)
+- [ ] Device checklist player section on a real Fire TV (`docs/testing/device-checklist.md`), including the Phase 2
+  carry-overs: captions, the SSAI ad break, resume after Home, Wi-Fi-off retry, 1 GB Stick Lite
 
 Exit: instrumented tests with a local test stream pass on the emulator; device checklist player section passes on a real Fire TV.
 
