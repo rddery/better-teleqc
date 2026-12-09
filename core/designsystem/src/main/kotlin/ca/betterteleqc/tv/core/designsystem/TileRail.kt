@@ -39,7 +39,7 @@ fun TileRail(
     focusMemory: FocusMemory? = null,
 ) {
     val format = TileFormat.of(rail.style)
-    Column(modifier.testTag(RailKeys.rail(rail))) {
+    Column(modifier.testTag(RailKeys.rail(rail)).bringIntoViewOnFocus()) {
         RailHeader(rail.title, rail.sponsor)
         rail.header?.let { banner ->
             BannerHeader(banner, Modifier.padding(horizontal = TvSafeArea.horizontal, vertical = Spacing.s))

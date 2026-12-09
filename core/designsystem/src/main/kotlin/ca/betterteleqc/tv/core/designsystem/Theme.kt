@@ -1,7 +1,11 @@
 package ca.betterteleqc.tv.core.designsystem
 
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -60,10 +64,9 @@ private val TeleQcShapes =
 /** App-wide TV theme. */
 @Composable
 fun TeleQcTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = TeleQcColors,
-        typography = TeleQcTypography,
-        shapes = TeleQcShapes,
-        content = content,
-    )
+    val margin = with(LocalDensity.current) { FocusStyle.scrollMargin.toPx() }
+    val scrolling = remember(margin) { MarginBringIntoViewSpec(margin) }
+    MaterialTheme(colorScheme = TeleQcColors, typography = TeleQcTypography, shapes = TeleQcShapes) {
+        CompositionLocalProvider(LocalBringIntoViewSpec provides scrolling, content = content)
+    }
 }

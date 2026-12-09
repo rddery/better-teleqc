@@ -57,6 +57,11 @@ Test rules that keep this suite trustworthy:
 - App-level tests (`app/src/test`) are `@HiltAndroidTest` with the real repositories and Room; only
   `ApplicasterModule` is replaced (`FixtureNetworkModule`, captured feeds via `FixtureBackend`). Repository work
   runs on real dispatchers, so wait with `composeRule.waitUntil { … }` rather than `waitForIdle()`.
+- `testDebugUnitTest` alone does **not** compare goldens; `verifyRoborazziDebug` (part of `ciCheck`) does. After a
+  theme or design-system change, run `ciCheck`, open each `build/outputs/roborazzi/*_compare.png`, and re-record
+  with `recordRoborazziDebug` only when the new image is the intended one.
+- Scrolling to focus is set once in `TeleQcTheme` (`MarginBringIntoViewSpec`, 32 dp from the edge); add
+  `bringIntoViewOnFocus()` to a block whose label sits outside its focusables instead of hand-scrolling.
 
 ## 3. CI emulator matrix
 

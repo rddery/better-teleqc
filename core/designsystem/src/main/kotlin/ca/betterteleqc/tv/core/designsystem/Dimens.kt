@@ -18,4 +18,7 @@ object FocusStyle {
     const val CARD_SCALE = 1.08f
     const val BUTTON_SCALE = 1.05f
     val borderWidth: Dp = 3.dp
+
+    /** Space kept between a focused element and the edge of the list scrolling it into view. */
+    val scrollMargin: Dp = 32.dp
 }
