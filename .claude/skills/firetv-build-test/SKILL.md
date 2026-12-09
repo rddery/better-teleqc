@@ -45,6 +45,19 @@ Test rules that keep this suite trustworthy:
 - Fakes over mocks for repositories.
 - Never `@Ignore` a failing test to get green; fix it or report it.
 
+### Writing screen tests (Phase 4 conventions)
+- Screens are stateless composables driven by `LoadState`; test them with the fakes in `:core:testing`
+  (`FakeCatalogRepository`, `FakeLiveRepository`, progress/favourites fakes, `SampleData`), never with mocks.
+- Add `@get:Rule val images = FakeImagesRule()`: Coil draws each URL as a flat colour, no network.
+- TV cards and buttons ignore touch: focus them with the D-pad and press `pressDpadCenter()`; `performClick()`
+  does nothing. Cards are tagged on their container (image + title), so assert with `assertFocusWithin()`.
+- Focus restoration: tag focusables with `Modifier.focusMemory(memory, key)` and call `RestoreFocus`; test it with
+  `StateRestorationTester.emulateSavedInstanceStateRestore()`.
+- No infinite animations or timers in UI (skeletons are static): Compose tests would never become idle.
+- App-level tests (`app/src/test`) are `@HiltAndroidTest` with the real repositories and Room; only
+  `ApplicasterModule` is replaced (`FixtureNetworkModule`, captured feeds via `FixtureBackend`). Repository work
+  runs on real dispatchers, so wait with `composeRule.waitUntil { … }` rather than `waitForIdle()`.
+
 ## 3. CI emulator matrix
 
 `.github/workflows/emulator.yml` (matrix API 28/30/34) uses `reactivecircus/android-emulator-runner`

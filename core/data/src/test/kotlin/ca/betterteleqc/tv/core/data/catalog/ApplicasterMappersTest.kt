@@ -14,6 +14,8 @@ import ca.betterteleqc.tv.core.network.applicaster.EntryDto
 import ca.betterteleqc.tv.core.network.applicaster.EntryExtensionsDto
 import ca.betterteleqc.tv.core.network.applicaster.FeedDto
 import ca.betterteleqc.tv.core.network.applicaster.TypeDto
+import ca.betterteleqc.tv.core.testing.FIXTURES
+import ca.betterteleqc.tv.core.testing.fixture
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
