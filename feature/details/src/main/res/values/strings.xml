@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="details_watch">Regarder</string>
+    <string name="details_resume">Reprendre</string>
+    <string name="details_resume_episode">Reprendre · S%1$d É%2$d</string>
+    <string name="details_favorite_add">Ajouter à Mes favoris</string>
+    <string name="details_favorite_remove">Retirer de Mes favoris</string>
+    <string name="details_described_video">Vidéodescription</string>
+    <string name="details_season">Saison %1$d</string>
+    <string name="details_seasons">Saisons</string>
+    <string name="details_episodes">Épisodes</string>
+    <string name="details_episodes_empty">Aucun épisode n\'est offert pour cette saison.</string>
+    <string name="details_episodes_error">Les épisodes n\'ont pas pu être chargés.</string>
+    <string name="details_retry">Réessayer</string>
+    <string name="details_credit">%1$s : %2$s</string>
+    <string name="details_loading">Chargement</string>
+</resources>
