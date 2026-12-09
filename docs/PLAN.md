@@ -158,16 +158,29 @@ Exit: ≥ 80 % line coverage on `core/network` + `core/data`; all fixtures parse
 Result: Kover line coverage `core/network` 82.8 %, `core/data` 99.4 % (gated by `koverVerifyDebug` in
 `ciCheck`); every fixture in both capture manifests parses and maps.
 
-### Phase 4 — UI shell and browsing (L)
-- [ ] Design system: colours, typography, card sizes (16:9 landscape, 2:3 poster), focus scale/border, rail headers, skeleton loaders, error/empty/offline views
-- [ ] Top navigation: Accueil · Parcourir · En direct · Jeunesse · Recherche · Réglages
-- [ ] Home: hero/promo banner + rails, lazy loading, focus restoration
-- [ ] Browse, sections, collections, grids with paging
-- [ ] Details: hero, synopsis, metadata (rating, genres, year), seasons tabs, episode list with progress bars, recommendations rail, Play/Resume/Favourite buttons
-- [ ] Search: TV keyboard, debounced query, results grid
-- [ ] Robolectric focus tests + Roborazzi goldens for every screen and state
+### Phase 4 — UI shell and browsing (L) — ✅ done 2026-12-09
+- [x] Design system (`core/designsystem`): dark palette, typography, spacing and TV safe area; tile formats per rail
+  style (landscape, large landscape, 2:3 poster, editorial, round character); focus scale + border; rail headers,
+  banners, backdrop; skeleton loaders, error (retry focused), empty and stale-data views; `RemoteImage` with
+  card-size URLs; `FocusMemory` + `RestoreFocus` (per back-stack entry, survives process death);
+  TV scrolling that keeps the focused card, its title and the next row's header on screen (`MarginBringIntoViewSpec`)
+- [x] Top navigation: Accueil · Parcourir · En direct · Jeunesse · Recherche · Réglages (`app/TeleQcApp.kt`). Tabs
+  keep their state; Back goes content → tab bar → Accueil → exit; the bar is hidden on details, grids and player
+- [x] Home: hero + rails, on-device "Continuer à regarder" and "Mes favoris" first, lazy rails, focus restoration
+- [x] Browse, sections (`showcase`, tabbed), collections and grids (`product-set`) with paging and load-more retry
+- [x] Details: hero, synopsis, metadata (year, genres, rating, described video), seasons tabs, episodes with progress
+  bars, recommendations, Play / Resume / Favourite; films without seasons
+- [x] Search: on-screen TV keyboard, 300 ms debounce, results grid, empty / error states
+- [x] En direct: both channels with now/next (the full guide is Phase 6); Réglages: about, clear history,
+  clear favourites, debug-only Labo de lecture
+- [x] Robolectric focus tests + Roborazzi goldens for every screen and state (44 goldens across
+  `core/designsystem` and the features); app-level navigation tests run the whole app on the captured feeds
+  (`app/AppNavigationTest`, real repositories and Room, network replaced by `FixtureNetworkModule`)
 
 Exit: every screen is navigable with the D-pad only, back stack restores focus, goldens committed, CI green on API 28/30/34.
+Result: 335 JVM tests green in `ciCheck`; the instrumented `MainActivityTest` (Back → tab bar → D-pad along it)
+runs on the CI emulator matrix. Still to check on a real Fire TV: browsing speed and image memory on a 1 GB stick
+(Phase 8 measures it).
 
 ### Phase 5 — Player UX (M)
 - [ ] Custom Compose TV controls: play/pause, ±10 s / hold-to-scrub, progress with chapter/ad markers, title overlay, auto-hide

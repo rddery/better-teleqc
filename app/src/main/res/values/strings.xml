@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">better-teleqc</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_browse">Parcourir</string>
+    <string name="nav_live">En direct</string>
+    <string name="nav_jeunesse">Jeunesse</string>
+    <string name="nav_search">Recherche</string>
+    <string name="nav_settings">Réglages</string>
 </resources>

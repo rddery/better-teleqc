@@ -26,6 +26,8 @@ android {
 
     // BuildConfig.DEBUG gates the playback lab.
     buildFeatures { buildConfig = true }
+    // Captured Applicaster feeds, served by FixtureBackend in the end-to-end tests.
+    sourceSets.named("test") { resources.srcDir("../core/network/src/test/resources") }
 
     signingConfigs {
         create("release") {
@@ -55,14 +57,26 @@ dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:designsystem"))
     implementation(project(":core:data"))
+    implementation(project(":core:network"))
     implementation(project(":feature:home"))
+    implementation(project(":feature:browse"))
+    implementation(project(":feature:details"))
+    implementation(project(":feature:live"))
+    implementation(project(":feature:search"))
+    implementation(project(":feature:settings"))
     implementation(project(":feature:player"))
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.profileinstaller)
     testImplementation(project(":core:testing"))
+    // End-to-end screen tests: the real repositories and Room, with captured feeds instead of the network.
+    testImplementation(libs.hilt.android.testing)
+    kspTest(libs.hilt.compiler)
+    kspTest(libs.kotlin.metadata.jvm)
     androidTestImplementation(project(":core:testing"))
 }
 

@@ -12,7 +12,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             TeleQcTheme {
-                TeleQcNavHost()
+                TeleQcApp(
+                    appVersion = BuildConfig.VERSION_NAME,
+                    debugTools = BuildConfig.DEBUG,
+                )
             }
         }
     }
