@@ -17,4 +17,6 @@ dependencies {
     testImplementation(project(":core:testing"))
     testImplementation(libs.okhttp.mockwebserver)
     androidTestImplementation(libs.truth)
+    // TestStream: the bundled local DASH stream and the interceptor that serves it.
+    androidTestImplementation(project(":core:testing"))
 }

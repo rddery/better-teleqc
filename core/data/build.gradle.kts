@@ -19,6 +19,7 @@ dependencies {
     api(project(":core:model"))
     implementation(project(":core:network"))
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.datastore.preferences)
     implementation(libs.room.runtime)
     ksp(libs.room.compiler)
     testImplementation(project(":core:testing"))

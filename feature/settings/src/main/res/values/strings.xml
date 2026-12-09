@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_playback_header">Lecture</string>
+    <string name="settings_subtitles">Sous-titres</string>
+    <string name="settings_described_video">Vidéodescription</string>
+    <string name="settings_quality">Qualité maximale</string>
+    <string name="settings_autoplay">Épisode suivant automatique</string>
+    <string name="settings_on_pl">Activés</string>
+    <string name="settings_off_pl">Désactivés</string>
+    <string name="settings_on_m">Activé</string>
+    <string name="settings_off_m">Désactivé</string>
+    <string name="settings_on_f">Activée</string>
+    <string name="settings_off_f">Désactivée</string>
+    <string name="settings_quality_auto">Automatique</string>
+    <string name="settings_quality_720">720p maximum</string>
+    <string name="settings_quality_480">480p maximum</string>
+    <string name="settings_change_hint">Appuyez sur OK pour changer.</string>
+    <string name="settings_subtitles_description">Affiche les sous-titres français au début de chaque lecture. Vous pouvez aussi les activer ou les désactiver pendant la lecture.</string>
+    <string name="settings_described_video_description">Choisit la bande sonore avec vidéodescription lorsqu’elle existe, pour les personnes aveugles ou malvoyantes.</string>
+    <string name="settings_quality_description">Limite la qualité de l’image pour économiser la bande passante sur un réseau Wi-Fi lent. En mode automatique, la lecture s’adapte à votre connexion.</string>
+    <string name="settings_autoplay_description">À la fin d’un épisode, lance automatiquement le suivant après un compte à rebours de 10 secondes.</string>
+
     <string name="settings_about">À propos</string>
     <string name="settings_licenses">Licences</string>
     <string name="settings_clear_history">Effacer l’historique de visionnement</string>

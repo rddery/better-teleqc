@@ -24,6 +24,7 @@ fun NavGraphBuilder.settingsScreen(
             appVersion = appVersion,
             onClear = viewModel::onClear,
             onReset = viewModel::reset,
+            onCyclePreference = viewModel::onCyclePreference,
             onOpenPlaybackLab = onOpenPlaybackLab,
         )
     }
