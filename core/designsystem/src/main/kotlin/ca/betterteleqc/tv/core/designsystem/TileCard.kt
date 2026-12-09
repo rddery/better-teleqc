@@ -47,7 +47,9 @@ fun TileCard(
 ) {
     val shape = format.shape()
     StandardCardContainer(
-        modifier = modifier.width(format.width),
+        // The focus target is the image card; scrolling the whole container into view keeps the title under a
+        // focused card visible at the bottom of the screen.
+        modifier = modifier.width(format.width).bringIntoViewOnFocus(),
         imageCard = { interactionSource ->
             Card(
                 onClick = onClick,

@@ -23,10 +23,12 @@ import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import ca.betterteleqc.tv.core.designsystem.FocusMemory
 import ca.betterteleqc.tv.core.designsystem.FocusStyle
+import ca.betterteleqc.tv.core.designsystem.SkeletonBlock
 import ca.betterteleqc.tv.core.designsystem.Spacing
 import ca.betterteleqc.tv.core.designsystem.TileCard
 import ca.betterteleqc.tv.core.designsystem.TileFormat
 import ca.betterteleqc.tv.core.designsystem.TvSafeArea
+import ca.betterteleqc.tv.core.designsystem.bringIntoViewOnFocus
 import ca.betterteleqc.tv.core.designsystem.focusMemory
 import ca.betterteleqc.tv.core.model.LoadState
 import ca.betterteleqc.tv.core.model.Season
@@ -125,7 +127,7 @@ internal fun EpisodesSkeleton(modifier: Modifier = Modifier) {
     ) {
         repeat(
             SKELETON_CARDS,
-        ) { PlaceholderBlock(Modifier.size(TileFormat.Landscape.width, TileFormat.Landscape.height)) }
+        ) { SkeletonBlock(Modifier.size(TileFormat.Landscape.width, TileFormat.Landscape.height)) }
     }
 }
 

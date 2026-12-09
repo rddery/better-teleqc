@@ -164,9 +164,10 @@ fun SkeletonRails(
     }
 }
 
+/** Placeholder shape; `surfaceVariant` so it shows on screens drawn on `surface` (tv-material's default). */
 @Composable
 fun SkeletonBlock(modifier: Modifier = Modifier) {
-    Box(modifier.background(MaterialTheme.colorScheme.surface, MaterialTheme.shapes.medium))
+    Box(modifier.background(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.shapes.medium))
 }
 
 object StateTestTags {

@@ -17,9 +17,11 @@ import androidx.tv.material3.Text
 import ca.betterteleqc.tv.core.designsystem.FocusMemory
 import ca.betterteleqc.tv.core.designsystem.LoadStateContent
 import ca.betterteleqc.tv.core.designsystem.RestoreFocus
+import ca.betterteleqc.tv.core.designsystem.SkeletonBlock
 import ca.betterteleqc.tv.core.designsystem.Spacing
 import ca.betterteleqc.tv.core.designsystem.TileRail
 import ca.betterteleqc.tv.core.designsystem.TvSafeArea
+import ca.betterteleqc.tv.core.designsystem.bringIntoViewOnFocus
 import ca.betterteleqc.tv.core.designsystem.rememberFocusMemory
 import ca.betterteleqc.tv.core.model.Credit
 import ca.betterteleqc.tv.core.model.Destination
@@ -120,7 +122,7 @@ private fun Credits(credits: List<Credit>) {
 @Composable
 private fun DetailsSkeleton() {
     Column(Modifier.fillMaxSize().testTag(DetailsTags.LOADING)) {
-        PlaceholderBlock(Modifier.fillMaxWidth().weight(HEADER_FRACTION))
+        SkeletonBlock(Modifier.fillMaxWidth().weight(HEADER_FRACTION))
         EpisodesSkeleton(Modifier.weight(1f - HEADER_FRACTION))
     }
 }
