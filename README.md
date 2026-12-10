@@ -101,3 +101,11 @@ benchmark/           Macrobenchmark and baseline profile (added in Phase 8)
 - [docs/PLAN.md](docs/PLAN.md): goals, architecture, phases, test plan, decisions log
 - [docs/api/ENDPOINTS.md](docs/api/ENDPOINTS.md): Télé-Québec backend notes (reverse engineering)
 - [docs/testing/device-checklist.md](docs/testing/device-checklist.md): manual checks on a real Fire TV before each release
+
+## Licence
+
+The source code is licensed under the [Apache License 2.0](LICENSE), copyright 2026 rddery (see [NOTICE](NOTICE)).
+
+The licence covers this repository's code only. The Télé-Québec name, logos, programmes, images and video
+streams belong to Télé-Québec and their respective owners; this project is not affiliated with or endorsed by
+Télé-Québec. Third-party libraries (AndroidX, Media3, OkHttp, Hilt, Coil, …) keep their own licences.
